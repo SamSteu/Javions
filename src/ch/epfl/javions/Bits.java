@@ -31,13 +31,22 @@ public static class Bits {
             return (int)l & mask;
         }
     }
+
+    /**
+     *
+     * @param value (long)
+     * @param index of the bit we want to test
+     * @return true if the bit at the index is 1
+     */
     public static boolean testBit(long value, int index){
         if ((index < 0) || (index > 63)){
             IndexOutOfBoundsException e = new IndexOutOfBoundsException();
             throw e;
         }
         else{
-            
+            long l = value >>> index;
+            int mask = 1;
+            return (l & mask) == 1;
         }
     }
 }
