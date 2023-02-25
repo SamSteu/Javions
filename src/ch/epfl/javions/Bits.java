@@ -8,8 +8,8 @@ package ch.epfl.javions;
  *	Date:        24.02.2023
  */
 
-//
-public static class Bits {
+public class Bits {
+    private Bits(){}
     /**
      * @param value from which we want to extract
      * @param start index
@@ -17,12 +17,12 @@ public static class Bits {
      * @return the extracted bits from start to start + size
      */
     public static int extractUInt(long value, int start, int size){
-        if (((size <= 0) || (size >= Integer.SIZE)) || ((start < 0) || (start >=63))){
-            IllegalArgumentException e = new IllegalArgumentException();
+        if ((start + size > Long.SIZE) || (start < 0)){
+            IndexOutOfBoundsException e = new IndexOutOfBoundsException();
             throw e;
         }
-        else if (start + size >= Long.SIZE){
-            IndexOutOfBoundsException e = new IndexOutOfBoundsException();
+        else if ((size <= 0) || (size >= Integer.SIZE)){
+            IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
         else{

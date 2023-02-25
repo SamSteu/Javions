@@ -24,7 +24,7 @@ final public class Units {
         public static final double METER = 1;
         public static final double CENTIMETER = CENTI * METER;
         public static final double KILOMETER = KILO * METER;
-        public static final double INCH = 254 * CENTI;
+        public static final double INCH = 2.54 * CENTI;
         public static final double FOOT = 12 * INCH;
         public static final double NAUTICAL_MILE = 1852 * METER;
     }
