@@ -25,14 +25,6 @@ public record GeoPos(int longitudeT32, int latitudeT32){
      * @return true if the latitude is betwween -2 * 10^30 and 2 * 10^30
      */
     public static boolean isValidLatitudeT32(int latT32){
-        /*
-        if (-Math.scalb(1, 30) > latT32){
-            return false;
-        }
-        if (latT32 > Math.scalb(1, 30)){
-            return false;
-        }
-        return true;*/
         // why Math.scalb(1, 30) is too big?
         return (-(1 << 30) <= latT32) && (latT32 <= (1 << 30));
     }

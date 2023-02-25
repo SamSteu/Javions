@@ -16,7 +16,6 @@ public final class ByteString {
     private final byte[] byteList;
     public ByteString(byte[] bytes){
         byteList = bytes.clone();
-        //Retourne une chaine d'octets?------------------------
     }
 
     /**
@@ -56,11 +55,6 @@ public final class ByteString {
      */
     public long bytesInRange(int fromIndex, int toIndex){
         Objects.checkFromToIndex(fromIndex, toIndex, byteList.length);
-        /*
-        if (((fromIndex < 0) || (fromIndex > byteList.length)) || ((toIndex < 0) || (toIndex > byteList.length))){
-            IndexOutOfBoundsException e = new IndexOutOfBoundsException();
-            throw e;
-        }*/
         if ((toIndex - fromIndex) > (Long.SIZE / 8)){
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
