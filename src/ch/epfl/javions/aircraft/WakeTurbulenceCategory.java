@@ -8,7 +8,7 @@ package ch.epfl.javions.aircraft;
  *	Date:        26.02.2023
  */
 
-enum WakeTurbulenceCategory {
+public enum WakeTurbulenceCategory {
     LIGHT,
     MEDIUM,
     HEAVY,
