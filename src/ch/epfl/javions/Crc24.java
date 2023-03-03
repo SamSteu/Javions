@@ -11,30 +11,32 @@ package ch.epfl.javions;
 import java.util.Collections;
 
 public final class Crc24 {
-    public static int GENERATOR = ByteString.ofHexadecimalString("FFF409").byteAt(0);
+    public static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
+    private int generator;
     public final static int N = 24;
     public Crc24(int generator){
-
+        this.generator = generator;
     }
     private static int crc_bitwise(int generator, byte[] octets){
-        int[] table = {0, Bits.extractUInt(generator, 23, 24)};
+        int[] table = {0, GENERATOR};
+        //crc algo on non-0 :
         int crc = 0;
-        int[] tabRetour = new int[octets.length * 8];
-        //Put all bits into a big list :
-        int compteur = 0;
-        for (byte octet : octets) {
-            for (int i = 7; i >= 0; i--) {
-                tabRetour[compteur] = Bits.extractUInt(octet, i, 1);
-                compteur++;
+        for (byte octet : octets){
+            System.out.println(crc);
+            for (int i = 7; i >= 0 ; i--) {
+                crc = (((crc << 1) | Bits.extractUInt(octet, i, 1)) ^ table[Bits.extractUInt(crc, N - 1, 1)]);
             }
         }
-        //crc algorithm :
-        for (int i = tabRetour.length - 1; i > 0; i--) {
-            crc = ((crc << 1) | tabRetour[i] ^ table[Bits.extractUInt(crc, N - 1, 1)]);
+        //crc algo on 0 :
+        for (int i = 0; i < 24; i++) {
+            System.out.println(crc);
+            crc = (crc << 1) ^ table[Bits.extractUInt(crc, N - 1, 1)];
         }
-        return crc;
+        return Bits.extractUInt(crc, 0, N);
     }
     public int crc(byte[] bytes){
+        return crc_bitwise(generator, bytes);
+        /*
         int[] table = new int[bytes.length];
         //Construction of the table :
         int compteur = 0;
@@ -47,7 +49,7 @@ public final class Crc24 {
         for (int octet : table){
             crc = ((crc << 8) | octet) ^ table[Bits.extractUInt(octet, N - 1, N - 8)];
         }
-        return Bits.extractUInt(crc, N - 1, N);
+        return Bits.extractUInt(crc, N - 1, N);*/
 
     }
     /*

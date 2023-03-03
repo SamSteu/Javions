@@ -40,7 +40,7 @@ public final class ByteString {
      * @return the octet at the index in the byteList
      */
     public int byteAt(int index){
-        if ((index < 0) || (index >= byteList.length)){
+        if ((index < 0) || (index >= 8)){
             IndexOutOfBoundsException e = new IndexOutOfBoundsException();
             throw e;
         }
