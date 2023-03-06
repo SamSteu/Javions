@@ -13,14 +13,17 @@ import java.io.InputStream;
 
 public final class PowerWindow {
     private PowerComputer power;
+    private int size;
     public PowerWindow(InputStream stream, int windowSize) throws IOException {
         if ((windowSize < 0) || (windowSize >= Math.scalb(1, 16))){
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
         power = new PowerComputer(stream, windowSize);
+        size = windowSize;
     }
-    public int size(){}
+    /*
+    public int size(){return size;}
 
     public long position(){}
 
@@ -30,5 +33,5 @@ public final class PowerWindow {
 
     public void advance() throws IOException{}
 
-    public void advanceBy(int offset) throws IOException {}
+    public void advanceBy(int offset) throws IOException {}*/
 }

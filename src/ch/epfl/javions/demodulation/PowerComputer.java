@@ -20,7 +20,7 @@ public final class PowerComputer {
         }
         decoder = new SamplesDecoder(stream, batchsize);
     }
-    public int readBatch(byte[] batch) throws IOException{
-
+    public int readBatch(int[] batch) throws IOException{
+        return -3;
     }
 }
