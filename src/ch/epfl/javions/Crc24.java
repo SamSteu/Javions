@@ -20,7 +20,7 @@ public final class Crc24 {
         bigTable = buildTable(generator).clone();
     }
     private static int crc_bitwise(int generator, byte[] octets){
-        int[] table = {0, GENERATOR};
+        int[] table = {0, generator};
         //crc algo on non-0 :
         int crc = 0;
         for (byte octet : octets){

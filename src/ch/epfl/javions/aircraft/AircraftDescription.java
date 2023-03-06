@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 public record AircraftDescription(String string) {
     private static Pattern numPattern = Pattern.compile("[ABDGHLPRSTV-][0123468][EJPT-]");
     public AircraftDescription {
-        if (!numPattern.matcher(string).matches()) {
+        if (!numPattern.matcher(string).matches() && string != "") {
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }

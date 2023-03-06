@@ -17,21 +17,40 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class AircraftDatabase {
     private String fileName;
-    public AircraftDatabase(String fileName){
+
+    public AircraftDatabase(String fileName) {
         Objects.requireNonNull(fileName);
         this.fileName = fileName;
     }
 
     public AircraftData get(IcaoAddress address) throws IOException {
-        String aircraftFile = getClass().getResource(fileName).getFile();
+        String aircraftFile = getClass().getResource("/" + fileName.split("/", -1)[fileName.split("/", -1).length - 1]).getFile();
         aircraftFile = URLDecoder.decode(aircraftFile, UTF_8);
-        try (ZipFile zip = new ZipFile(aircraftFile); InputStream stream = zip.getInputStream(zip.getEntry("00.csv"))
-             ; Reader reader = new InputStreamReader(stream, UTF_8); BufferedReader bufferedReader = new BufferedReader(reader)){
+        String aircraftLine = "";
+        //Take the 2 last elements
+        String insideFileName = address.getString().charAt(4) + "" + address.getString().charAt(5) + ".csv";
+        try (ZipFile zip = new ZipFile(aircraftFile); InputStream stream = zip.getInputStream(zip.getEntry(insideFileName))
+             ; Reader reader = new InputStreamReader(stream, UTF_8); BufferedReader bufferedReader = new BufferedReader(reader)) {
             String line = "";
-            while ((line = bufferedReader.readLine()) != null){
-                System.out.println(line);
+            boolean goAheadName = false;
+            while (((line = bufferedReader.readLine()) != null) && (!goAheadName)) {
+                if (address.getString().equals(line.split(",", -1)[0])) {
+                    aircraftLine = line;
+                    goAheadName = true;
+                } else if (line.split(",", -1)[0].charAt(0) > address.getString().charAt(0)) {
+                    goAheadName = true;
+                }
             }
         }
-        return null;
+        if (aircraftLine == ""){return null;}
+        else {
+            AircraftRegistration registration = new AircraftRegistration(aircraftLine.split(",", -1)[1]);
+            AircraftTypeDesignator type  = new AircraftTypeDesignator(aircraftLine.split(",", -1)[2]);
+            String model = aircraftLine.split(",", -1)[3];
+            AircraftDescription description = new AircraftDescription(aircraftLine.split(",", -1)[4]);
+            WakeTurbulenceCategory turbulence = WakeTurbulenceCategory.of(aircraftLine.split(",", -1)[5]);
+            AircraftData returnedDataAicraft = new AircraftData(registration, type, model, description, turbulence);
+            return returnedDataAicraft;
+        }
     }
 }

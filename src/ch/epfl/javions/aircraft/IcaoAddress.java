@@ -18,4 +18,4 @@ public record IcaoAddress(String string) {
             throw e;
         }
     }
-}
+    public String getString(){return string;}}
