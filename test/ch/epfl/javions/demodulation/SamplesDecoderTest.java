@@ -21,7 +21,7 @@ class SamplesDecoderTest {
     void SamplesDecoderTestWithFile() throws FileNotFoundException {
         //var sampleURL = getClass().getResource("/samples.bin");
         try (InputStream stream = new FileInputStream("resources/samples.bin")){
-            SamplesDecoder decode = new SamplesDecoder(stream, 20);
+            SamplesDecoder decode = new SamplesDecoder(stream, 10);
             short[] batch = new short[10];
             decode.readBatch(batch);
             short[] expected = {-3, 8, -9, -8, -5, -8, -12, -16, -23, -9};

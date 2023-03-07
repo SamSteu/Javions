@@ -35,14 +35,14 @@ public final class SamplesDecoder {
      * @throws IOException
      */
     public int readBatch(short[] batch) throws IOException {
-        if (batch.length != size / 2){
+        if (batch.length != size){
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
-        byte[] byteRead = new byte[size];
-        int numberByteRead = stream.readNBytes(byteRead, 0, size);
-        for (int i = 0 ; i < byteRead.length - 1 ; i++){
-            batch[i / 2] = (short)((((byteRead[i + 1] & 0xF) << 8) | byteRead[i]) % Math.scalb(1, 11));
+
+        int numberByteRead = stream.readNBytes(octetList, 0, size * 2);
+        for (int i = 0 ; i < octetList.length ; i++){       //-1??
+            batch[i / 2] = (short)((((octetList[i + 1] & 0xF) << 8) | octetList[i]) % Math.scalb(1, 11));
             i++;
         }
         if (numberByteRead == size){
