@@ -14,24 +14,119 @@ import java.io.InputStream;
 public final class PowerWindow {
     private PowerComputer power;
     private int size;
+    private int startIndex;                         //index of first element of the windowList
+    private long position;                          //number of times advance() has been called (reset when the 2 lists swaps)
+    private boolean notAtTheEndOfStream = true;     //tells if the window is full
+    private int[] pairList;
+    private int[] oddList;
+    private boolean pairListIsActualList = true;
+
+    /**
+     * @param stream of octets to read
+     * @param windowSize
+     * @throws IOException in case of illegal input
+     * @throws IllegalArgumentException if windowSize is negative or if it is bigger than 2^16
+     */
     public PowerWindow(InputStream stream, int windowSize) throws IOException {
         if ((windowSize < 0) || (windowSize >= Math.scalb(1, 16))){
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
-        power = new PowerComputer(stream, windowSize);
+        pairList = new int[(int)(Math.scalb(1, 16) / 2)];
+        oddList = new int[(int)(Math.scalb(1, 16) / 2)];
+        power = new PowerComputer(stream, (int)Math.scalb(1, 16));
+        power.readBatch(pairList);          //we fill pairList
         size = windowSize;
+        position = 0;
     }
-    /*
+
+    /**
+     * @return the size of the window
+     */
     public int size(){return size;}
 
-    public long position(){}
+    /**
+     * @return the number of time advance() has been called
+     */
+    public long position(){return position;}
 
-    public boolean isFull(){}
+    /**
+     * @return false if we reached the end of the stream
+     */
+    public boolean isFull(){return notAtTheEndOfStream;}
 
-    public int get(int i){}
+    /**
+     * @param i : index of the element to have
+     * @return the power element at index i
+     * @throws IllegalArgumentException if the index is negative of if the index is bigger than the size
+     * of the window
+     */
+    public int get(int i){
+        if ((i < 0) || (i >= size)){
+            IllegalArgumentException e = new IllegalArgumentException();
+            throw e;
+        }
+        //if the window is on one list :
+        if (!(startIndex + i >= pairList.length)){
+            if (pairListIsActualList){
+                return pairList[startIndex + i];
+            }
+            else return oddList[startIndex + i];
+        }
+        //If we are between 2 lists :
+        else{
+            if (pairListIsActualList){
+                return oddList[i - pairList.length + startIndex];
+            }
+            else return pairList[i - pairList.length + startIndex];
+        }
+    }
 
-    public void advance() throws IOException{}
+    /**
+     * shift the window on element
+     * @throws IOException
+     */
+    public void advance() throws IOException{
+        position++;
+        startIndex++;
+        //checks if we change list :
+        if (startIndex >= pairList.length){
+            if (pairListIsActualList){
+                int numElementsPlacedInPairBatch = power.readBatch(pairList);
+                //checks if pairList is full :
+                if (numElementsPlacedInPairBatch != pairList.length){
+                    notAtTheEndOfStream = false;
+                }
+                else notAtTheEndOfStream = true;
+                pairListIsActualList = false;
+            }
+            else{
+                int numElementsPlacedInOddBatch = power.readBatch(oddList);
+                //checks if pairList is full :
+                if (numElementsPlacedInOddBatch != pairList.length){
+                    notAtTheEndOfStream = false;
+                }
+                else notAtTheEndOfStream = true;
+                pairListIsActualList = true;
+            }
+            startIndex = 0;     //reinitialize the start index
+        }
+    }
 
-    public void advanceBy(int offset) throws IOException {}*/
+    /**
+     * shift the window by the number of offset
+     * @param offset
+     * @throws IOException
+     * @throws IllegalArgumentException is the offset is negative
+     */
+    public void advanceBy(int offset) throws IOException {
+        if (offset < 0){
+            IllegalArgumentException e = new IllegalArgumentException();
+            throw e;
+        }
+        //use advance "offset" times :
+        for (int i = 0; i < offset; i++) {
+            advance();
+        }
+    }
 }
