@@ -18,6 +18,11 @@ public final class SamplesDecoder {
     private byte[] octetList;
     private InputStream stream;
     private int size;
+
+    /**
+     * @param stream of octets to read
+     * @param batchsize : number of decoded shorts you want to have
+     */
     public SamplesDecoder(InputStream stream, int batchsize){
         Objects.requireNonNull(stream);
         if (batchsize <= 0){
@@ -32,7 +37,9 @@ public final class SamplesDecoder {
     /**
      * @param batch is the list of shorts in which the changes will be occuring
      * @return the number of bytes read
-     * @throws IOException
+     * @throws IOException in case of illegal InputStream
+     * @throws IllegalArgumentException if the length of the batch is not equal to batchsize put in
+     * the constructor argument
      */
     public int readBatch(short[] batch) throws IOException {
         if (batch.length != size){
@@ -40,14 +47,19 @@ public final class SamplesDecoder {
             throw e;
         }
 
+        //store the number of bytes that have been read in numberByteRead
+        //The store the bytes needed in octetList :
         int numberByteRead = stream.readNBytes(octetList, 0, size * 2);
+        //browse the octetList to produce the batch elements :
         for (int i = 0 ; i < octetList.length ; i++){       //-1??
             batch[i / 2] = (short)((((octetList[i + 1] & 0xF) << 8) | octetList[i]) % Math.scalb(1, 11));
             i++;
         }
+        //return the number of bytes read if the end of the flow hasn't been reached :
         if (numberByteRead == size){
             return numberByteRead;
         }
+        //else return the number of bytes that was needed to be read divided by 2 :
         else return Math.floorDiv(size, 2);
     }
 }
