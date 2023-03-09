@@ -17,7 +17,6 @@ final class SignatureChecks_3 {
         v05 = new ch.epfl.javions.demodulation.PowerComputer(v02, v03);
         v03 = v05.readBatch(v06);
     }
-/*
     void checkPowerWindow() throws Exception {
         v07 = new ch.epfl.javions.demodulation.PowerWindow(v02, v03);
         v07.advance();
@@ -26,7 +25,7 @@ final class SignatureChecks_3 {
         v08 = v07.isFull();
         v09 = v07.position();
         v03 = v07.size();
-    }*/
+    }
 
     ch.epfl.javions.demodulation.SamplesDecoder v01;
     java.io.InputStream v02;
