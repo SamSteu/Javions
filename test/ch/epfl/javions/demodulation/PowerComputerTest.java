@@ -27,6 +27,7 @@ class PowerComputerTest {
             int[] expectedBatch = {73, 292, 65, 745, 98, 4226, 12244, 25722};
             for (int i = 0; i < batch.length; i++) {
                 assertEquals(expectedBatch[i], batch[i]);
+                int i = 0;
             }
         }
     }
