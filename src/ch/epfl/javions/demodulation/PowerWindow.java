@@ -32,8 +32,8 @@ public final class PowerWindow {
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
-        pairList = new int[(int)(Math.scalb(1, 16) / 2)];
-        oddList = new int[(int)(Math.scalb(1, 16) / 2)];
+        pairList = new int[(int)(Math.scalb(1, 16))];
+        oddList = new int[(int)(Math.scalb(1, 16))];
         power = new PowerComputer(stream, (int)Math.scalb(1, 16));
         power.readBatch(pairList);          //we fill pairList
         size = windowSize;
