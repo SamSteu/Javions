@@ -20,15 +20,25 @@ import java.io.InputStream;
 class PowerComputerTest {
     @Test
     void PowerComputerTestWithSampleBin() throws IOException {
-        try (InputStream stream = new FileInputStream("resources/samples.bin")){
+        try (InputStream stream = new FileInputStream("resources/samples.bin")) {
             PowerComputer powerComp = new PowerComputer(stream, 64);
             int[] batch = new int[64];
             powerComp.readBatch(batch);
             int[] expectedBatch = {73, 292, 65, 745, 98, 4226, 12244, 25722};
-            for (int i = 0; i < batch.length; i++) {
+            for (int i = 0; i < 8; i++) {
                 assertEquals(expectedBatch[i], batch[i]);
-                int i = 0;
             }
+        }
+    }
+
+    @Test
+    void PowerComputerTest2Read() throws IOException {
+        try (InputStream stream = new FileInputStream("resources/samples.bin")) {
+            PowerComputer powerComp = new PowerComputer(stream, 64);
+            int[] batch1 = new int[64];
+            powerComp.readBatch(batch1);
+            powerComp.readBatch(batch1);
+            int i = 0;
         }
     }
 }

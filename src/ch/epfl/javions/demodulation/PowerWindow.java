@@ -28,7 +28,7 @@ public final class PowerWindow {
      * @throws IllegalArgumentException if windowSize is negative or if it is bigger than 2^16
      */
     public PowerWindow(InputStream stream, int windowSize) throws IOException {
-        if ((windowSize < 0) || (windowSize >= Math.scalb(1, 16))){
+        if ((windowSize <= 0) || (windowSize > Math.scalb(1, 16))){
             IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
@@ -90,26 +90,30 @@ public final class PowerWindow {
         position++;
         startIndex++;
         //checks if we change list :
-        if (startIndex >= pairList.length){
+        if (startIndex >= pairList.length - size){
             if (pairListIsActualList){
-                int numElementsPlacedInPairBatch = power.readBatch(pairList);
+                int numElementsPlacedInPairBatch = power.readBatch(oddList);
                 //checks if pairList is full :
                 if (numElementsPlacedInPairBatch != pairList.length){
                     notAtTheEndOfStream = false;
                 }
                 else notAtTheEndOfStream = true;
-                pairListIsActualList = false;
             }
             else{
-                int numElementsPlacedInOddBatch = power.readBatch(oddList);
+                int numElementsPlacedInOddBatch = power.readBatch(pairList);
                 //checks if pairList is full :
                 if (numElementsPlacedInOddBatch != pairList.length){
                     notAtTheEndOfStream = false;
                 }
                 else notAtTheEndOfStream = true;
-                pairListIsActualList = true;
             }
-            startIndex = 0;     //reinitialize the start index
+        }
+        else if (startIndex >= pairList.length){
+            if (pairListIsActualList){
+                pairListIsActualList = false;
+            }
+            else pairListIsActualList = true;
+            startIndex = 0;
         }
     }
 

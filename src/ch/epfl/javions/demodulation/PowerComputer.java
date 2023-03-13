@@ -16,6 +16,7 @@ public final class PowerComputer {
     private short[] powerOctetList;
     private int lastIndex = 0;                    //LastIndex will indicate the index according to powerOctetList of the first element of the 8 length list
     private short[] eightLastBatch = new short[8];
+    private boolean readBatchOnce = false;
 
     /**
      *
@@ -48,6 +49,10 @@ public final class PowerComputer {
             throw e;
         }
         //First 4 batch elements :
+        if (!readBatchOnce){
+            readBatchOnce = true;
+        }
+        else decoder.readBatch(powerOctetList);
         int indexEight = 0;                 //index of new element in the 8 length list
         int batchIndex = 0;                 //index of new powered element in the parameter batch
         int numberOfBatchPlaced = 0;        //number to return

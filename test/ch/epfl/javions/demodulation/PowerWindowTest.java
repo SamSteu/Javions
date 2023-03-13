@@ -28,4 +28,13 @@ class PowerWindowTest {
             throw new RuntimeException(e);
         }
     }
+    @Test
+    void PowerWindowTestAdvenceBetween2List() throws IOException {
+        try (InputStream stream = new FileInputStream("resources/samples.bin")){
+            PowerWindow window = new PowerWindow(stream, 64);
+            window.advanceBy((int)Math.scalb(1, 8) - 10);
+            int number = window.get(20);
+            assertEquals(8, number);
+        }
+    }
 }

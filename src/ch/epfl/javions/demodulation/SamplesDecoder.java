@@ -52,12 +52,12 @@ public final class SamplesDecoder {
         int numberByteRead = stream.readNBytes(octetList, 0, size * 2);
         //browse the octetList to produce the batch elements :
         for (int i = 0 ; i < octetList.length ; i++){       //-1??
-            batch[i / 2] = (short)((((octetList[i + 1] & 0xF) << 8) | octetList[i]) % Math.scalb(1, 11));
+            batch[i / 2] = (short)((((octetList[i + 1] & 0xFF) << 8) | octetList[i] & 0xFF) - Math.scalb(1, 11));
             i++;
         }
-        //return the number of bytes read if the end of the flow hasn't been reached :
-        if (numberByteRead == size){
-            return numberByteRead;
+        //return the number of decoded short produced if the end of the flow hasn't been reached :
+        if (numberByteRead == size * 2){
+            return size;
         }
         //else return the number of bytes that was needed to be read divided by 2 :
         else return Math.floorDiv(size, 2);
