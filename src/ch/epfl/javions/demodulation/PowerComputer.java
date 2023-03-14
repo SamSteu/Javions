@@ -17,6 +17,7 @@ public final class PowerComputer {
     private int lastIndex = 0;                    //LastIndex will indicate the index according to powerOctetList of the first element of the 8 length list
     private short[] eightLastBatch = new short[8];
     private boolean readBatchOnce = false;
+    private int decoderBatchRead = 0;
 
     /**
      *
@@ -32,7 +33,7 @@ public final class PowerComputer {
         }
         powerOctetList = new short[batchsize * 2];      //creates a list of size 2 times the batchsize to store the decoded octets
         decoder = new SamplesDecoder(stream, batchsize * 2);
-        decoder.readBatch(powerOctetList);      //store the decoded octets in powerOctetList
+        decoderBatchRead = decoder.readBatch(powerOctetList);      //store the decoded octets in powerOctetList
 
     }
 
@@ -52,7 +53,7 @@ public final class PowerComputer {
         if (!readBatchOnce){
             readBatchOnce = true;
         }
-        else decoder.readBatch(powerOctetList);
+        else decoderBatchRead = decoder.readBatch(powerOctetList);
         int indexEight = 0;                 //index of new element in the 8 length list
         int batchIndex = 0;                 //index of new powered element in the parameter batch
         int numberOfBatchPlaced = 0;        //number to return
@@ -79,11 +80,12 @@ public final class PowerComputer {
                 add++;
             }
             //calculation for the new batch element :
-            batch[actualBatchIndex] = (int)(Math.pow(eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6], 2) + Math.pow(eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7], 2));
+            batch[actualBatchIndex] = (int)(Math.pow(eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6], 2) +
+                    Math.pow(eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7], 2));
             numberOfBatchPlaced++;
             actualBatchIndex++;
             lastIndex += 2;     //we want to shift the 8 length list 2 elements to the right
         }
-        return numberOfBatchPlaced;
+        return decoderBatchRead / 2;
     }
 }

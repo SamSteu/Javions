@@ -20,6 +20,7 @@ public final class PowerWindow {
     private int[] pairList;
     private int[] oddList;
     private boolean pairListIsActualList = true;
+    private int lastIndex = -1;
 
     /**
      * @param stream of octets to read
@@ -89,13 +90,21 @@ public final class PowerWindow {
     public void advance() throws IOException{
         position++;
         startIndex++;
+        if (lastIndex != -1){
+            if (lastIndex == 0){
+                notAtTheEndOfStream = false;
+            }
+            lastIndex--;
+        }
+
         //checks if we change list :
-        if (startIndex >= pairList.length - size){
+        if (startIndex == pairList.length - size){
             if (pairListIsActualList){
                 int numElementsPlacedInPairBatch = power.readBatch(oddList);
                 //checks if pairList is full :
                 if (numElementsPlacedInPairBatch != pairList.length){
-                    notAtTheEndOfStream = false;
+                    lastIndex = numElementsPlacedInPairBatch;
+                    //notAtTheEndOfStream = false;
                 }
                 else notAtTheEndOfStream = true;
             }
@@ -103,18 +112,21 @@ public final class PowerWindow {
                 int numElementsPlacedInOddBatch = power.readBatch(pairList);
                 //checks if pairList is full :
                 if (numElementsPlacedInOddBatch != pairList.length){
-                    notAtTheEndOfStream = false;
+                    lastIndex = numElementsPlacedInOddBatch;
+                    //notAtTheEndOfStream = false;
                 }
                 else notAtTheEndOfStream = true;
             }
         }
-        else if (startIndex >= pairList.length){
+        if (startIndex >= pairList.length){
+            startIndex = 0;
             if (pairListIsActualList){
                 pairListIsActualList = false;
             }
             else pairListIsActualList = true;
-            startIndex = 0;
         }
+
+
     }
 
     /**
@@ -130,6 +142,9 @@ public final class PowerWindow {
         }
         //use advance "offset" times :
         for (int i = 0; i < offset; i++) {
+            if (i == offset - 5){
+                int u = 0;
+            }
             advance();
         }
     }

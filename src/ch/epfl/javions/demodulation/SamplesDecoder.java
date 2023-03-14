@@ -60,6 +60,6 @@ public final class SamplesDecoder {
             return size;
         }
         //else return the number of bytes that was needed to be read divided by 2 :
-        else return Math.floorDiv(size, 2);
+        else return Math.floorDiv(numberByteRead, 2);
     }
 }

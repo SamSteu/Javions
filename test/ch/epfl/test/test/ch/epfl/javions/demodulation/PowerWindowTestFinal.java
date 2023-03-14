@@ -82,7 +82,9 @@ class PowerWindowTestFinal {
             w.advanceBy(batchesToSkipOver * BATCH_SIZE);
             var expected = Arrays.copyOfRange(ch.epfl.javions.demodulation.PowerComputerTestFinal.POWER_SAMPLES, 0, STANDARD_WINDOW_SIZE);
             var actual = new int[STANDARD_WINDOW_SIZE];
-            for (var i = 0; i < STANDARD_WINDOW_SIZE; i += 1) actual[i] = w.get(i);
+            for (var i = 0; i < STANDARD_WINDOW_SIZE; i += 1){
+                actual[i] = w.get(i);
+            }
             assertArrayEquals(expected, actual);
         }
     }
