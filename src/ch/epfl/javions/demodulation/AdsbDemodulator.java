@@ -9,6 +9,7 @@ package ch.epfl.javions.demodulation;
  */
 
 import ch.epfl.javions.ByteString;
+import ch.epfl.javions.Crc24;
 import ch.epfl.javions.Units;
 import ch.epfl.javions.adsb.RawMessage;
 
@@ -18,6 +19,11 @@ import java.io.InputStream;
 public final class AdsbDemodulator {
     private PowerWindow window;
     private long actualTime = 0;
+    private int actualSum1 = 0;
+    private int nextSum1 = 0;
+    private int lastSum1 = 0;
+    private int actualSum2 = 0;
+    private boolean messageAlreadyRead = false;
 
     /**
      *
@@ -29,19 +35,20 @@ public final class AdsbDemodulator {
     }
 
     public RawMessage nextMessage() throws IOException{
+        if (messageAlreadyRead){
+            window.advanceBy(window.size());
+            actualTime += window.size() * 100;
+            lastSum1 = 0;
+            messageAlreadyRead = false;
+        }
         boolean continueLoop = true;
         //Continue while a message is found :
         while (continueLoop){
             boolean messageNotFound = true;
-            //int lastSum1 = window.get(0) + window.get(10) + window.get(35) + window.get(45);
-            int lastSum1 = 0;
-            int actualSum1 = 0;
-            int nextSum1 = 0;
-            int actualSum2 = 0;
-            window.advance();
-            actualTime += 100;          //add 0.1 micro-second = 100 nanosecond
+
             //Search for the beginning of the message :
             while (messageNotFound){
+
                 actualSum1 = window.get(0) + window.get(10) + window.get(35) + window.get(45);
                 nextSum1 = window.get(1) + window.get(11) + window.get(36) + window.get(46);
                 actualSum2 = window.get(5) + window.get(15) + window.get(20) + window.get(25) + window.get(30) + window.get(40);
@@ -53,7 +60,7 @@ public final class AdsbDemodulator {
                     //if the conditions for the beginning of a message is not fulfilled, advance the window,
                     //the time and put the last sum to the actual sum :
                     window.advance();
-                    actualTime += 100;
+                    actualTime += 100;      //add 0.1 micro-second = 100 nanosecond
                     lastSum1 = actualSum1;
                 }
             }
@@ -67,17 +74,18 @@ public final class AdsbDemodulator {
                 if (!((window.get(80 + 10 * actualIndex)) < window.get(85 + 10 * actualIndex))){
                     firstByte++;
                 }
-                firstByte = (byte)(firstByte << 1);     //shift left in all cases
+                //we don't shit the last one :
+                if (i != 7){
+                    firstByte = (byte)(firstByte << 1);     //shift left in all cases
+                }
                 actualIndex++;
             }
             //checks the DF :
-            if (actualTime == 8096200){
-                System.out.println("ATTENTION");
-            }
             if (RawMessage.size(firstByte) == RawMessage.LENGTH){
                 totalMessage[0] = (byte)(Integer.toUnsignedLong(firstByte));        //add the first byte to the message
                 //Loop on the list of bytes (except the first one) :
-                for (int indexInTotalMessage = 1; indexInTotalMessage < 13; indexInTotalMessage++) {
+                for (int indexInTotalMessage = 1; indexInTotalMessage < 14; indexInTotalMessage++) {
+
                     byte newByte = 0;       //set the new byte to 0 :
                     //Loop 8 times (for each bit in the byte) :
                     for (int byteIndex = 0; byteIndex < 8; byteIndex++) {
@@ -86,21 +94,27 @@ public final class AdsbDemodulator {
                             newByte++;
                         }
                         //shift it left :
-                        newByte = (byte)(newByte << 1);
+                        if (byteIndex != 7){
+                            newByte = (byte)(newByte << 1);
+                        }
                         actualIndex++;
                     }
                     //add the byte to the byte list :
                     totalMessage[indexInTotalMessage] = newByte;
                 }
-                window.advanceBy(window.size());
-                return new RawMessage(actualTime, new ByteString(totalMessage));
+                messageAlreadyRead = true;
+                if (RawMessage.of(actualTime, totalMessage) != null){
+                    return new RawMessage(actualTime, new ByteString(totalMessage));
+                }
             }
             //checks if we arrive at the end :
             if (!window.isFull()){
                 continueLoop = false;
             }
+            window.advance();
+            actualTime += 100;      //add 0.1 micro-second = 100 nanosecond
+            lastSum1 = actualSum1;
         }
         return null;
     }
-    void advance(int i) throws IOException {window.advanceBy(i);}
 }

@@ -29,18 +29,23 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
 
     /**
      *
-     * @param timeStampNs
-     * @param bytes
+     * @param timeStampNs : time of the message
+     * @param bytesList
      * @return a RawMessage with the timeStampNs and the byte list if the crc is equal to 0
      * if it is not equal to 0 it returns null
+     * @throws IllegalArgumentException if the time is negative or if there isn't 14 bytes in the byteList
      */
-    public static RawMessage of(long timeStampNs, byte[] bytes){
+    public static RawMessage of(long timeStampNs, byte[] bytesList){
+        if ((timeStampNs < 0) || (bytesList.length != LENGTH)){
+            IllegalArgumentException e = new IllegalArgumentException();
+            throw e;
+        }
         Crc24 crc = new Crc24(Crc24.GENERATOR);
-        if (crc.crc(bytes) != 0){
+        if (crc.crc(bytesList) != 0){
             return null;
         }
         else {
-            return new RawMessage(timeStampNs, new ByteString(bytes));
+            return new RawMessage(timeStampNs, new ByteString(bytesList));
         }
     }
 
@@ -76,7 +81,8 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      * @return the ICAO address of the message (bytes 1-3)
      */
     public IcaoAddress icaoAddress(){
-        return new IcaoAddress(Integer.toString((((bytes().byteAt(1) << 8) & (bytes().byteAt(2))) << 8) & (bytes().byteAt(3)), 16).toUpperCase());
+        //Integer.parseInt()
+        return new IcaoAddress(Integer.toString((((bytes().byteAt(1) << 8) | (bytes().byteAt(2))) << 8) | (bytes().byteAt(3)), 16).toUpperCase());
     }
 
     /**

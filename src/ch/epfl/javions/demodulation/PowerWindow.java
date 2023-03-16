@@ -148,4 +148,7 @@ public final class PowerWindow {
             advance();
         }
     }
+    public int indexInParList(int index){
+        return pairList[index];
+    }
 }

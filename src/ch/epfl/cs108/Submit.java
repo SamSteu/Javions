@@ -73,7 +73,7 @@ public final class Submit {
                 try {
                     Files.createDirectory(submissionsDir);
                 } catch (FileAlreadyExistsException e) {
-                    System.err.printf("Erreur : impossible de créer le dossier %s !\n", submissionsDir);
+                    System.err.printf("Erreur : impossible de créer le dossier %s !", submissionsDir);
                 }
             }
 
