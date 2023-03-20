@@ -82,7 +82,7 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      */
     public IcaoAddress icaoAddress(){
         //Integer.parseInt()
-        return new IcaoAddress(Integer.toString((((bytes().byteAt(1) << 8) | (bytes().byteAt(2))) << 8) | (bytes().byteAt(3)), 16).toUpperCase());
+        return new IcaoAddress("%06X".formatted((((bytes().byteAt(1) << 8) | (bytes().byteAt(2))) << 8) | (bytes().byteAt(3)), 16).toUpperCase());
     }
 
     /**

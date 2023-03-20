@@ -21,6 +21,7 @@ public final class PowerWindow {
     private int[] oddList;
     private boolean pairListIsActualList = true;
     private int lastIndex = -1;
+    private boolean streamNotNull = true;
 
     /**
      * @param stream of octets to read
@@ -36,7 +37,10 @@ public final class PowerWindow {
         pairList = new int[(int)(Math.scalb(1, 16))];
         oddList = new int[(int)(Math.scalb(1, 16))];
         power = new PowerComputer(stream, (int)Math.scalb(1, 16));
-        power.readBatch(pairList);          //we fill pairList
+        int isNull = power.readBatch(pairList);          //we fill pairList
+        if (isNull == 0){
+            streamNotNull = false;
+        }
         size = windowSize;
         position = 0;
     }
@@ -54,7 +58,7 @@ public final class PowerWindow {
     /**
      * @return false if we reached the end of the stream
      */
-    public boolean isFull(){return notAtTheEndOfStream;}
+    public boolean isFull(){return notAtTheEndOfStream && streamNotNull;}
 
     /**
      * @param i : index of the element to have
@@ -97,6 +101,7 @@ public final class PowerWindow {
             lastIndex--;
         }
 
+
         //checks if we change list :
         if (startIndex == pairList.length - size){
             if (pairListIsActualList){
@@ -104,7 +109,6 @@ public final class PowerWindow {
                 //checks if pairList is full :
                 if (numElementsPlacedInPairBatch != pairList.length){
                     lastIndex = numElementsPlacedInPairBatch;
-                    //notAtTheEndOfStream = false;
                 }
                 else notAtTheEndOfStream = true;
             }
@@ -113,7 +117,6 @@ public final class PowerWindow {
                 //checks if pairList is full :
                 if (numElementsPlacedInOddBatch != pairList.length){
                     lastIndex = numElementsPlacedInOddBatch;
-                    //notAtTheEndOfStream = false;
                 }
                 else notAtTheEndOfStream = true;
             }

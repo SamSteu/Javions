@@ -418,32 +418,30 @@ class AdsbDemodulationTest {
                     "RawMessage[timeStampNs=7465266700, bytes=8D4B17E5F8210002004BB8B1F1AC]"};
 
             int index2 = 0;
-            while ((m = d.nextMessage()) != null){
+            List<RawMessage> identificationMessage = new ArrayList<>();
+            List<RawMessage> positionMessage = new ArrayList<>();
+            while ((m = d.nextMessage()) != null) {
                 //System.out.println(m);
-                actualMessages[index2] = m.toString();
+                //actualMessages[index2] = m.toString();
+                /*
+                if ((m.typeCode() == 1) || (m.typeCode() == 2) || (m.typeCode() == 3) || (m.typeCode() == 4)){
+                    identificationMessage.add(m);
+                    //System.out.println("index : " + index2 + ", " + m);
+                }
+                if ((m.typeCode() == 9) || (m.typeCode() == 10) || (m.typeCode() == 11) || (m.typeCode() == 12) ||
+                        (m.typeCode() == 13) || (m.typeCode() == 14) || (m.typeCode() == 15) || (m.typeCode() == 16) ||
+                        (m.typeCode() == 17) || (m.typeCode() == 18) || (m.typeCode() == 20) || (m.typeCode() == 21) || (m.typeCode() == 22)){
+                    positionMessage.add(m);
+                    System.out.println("index : " + index2 + ", " + m);
+                }
                 index2++;
-            }
-            /*
-            System.out.println("expected list length : " + correctMessages.length);
-            System.out.println("actual list length : " + actualMessages.length);*/
-
-            for (int i = 0; i < correctMessages.length; i++) {
-                assertEquals(correctMessages[i], actualMessages[i]);
-            }
-            /*
-            for (int j = 0; j < 384; j++) {
-                boolean isTrue = true;
-                for (int i = 0; i < correctMessages[j].length(); i++) {
-                    if (!(correctMessages[j].charAt(i) == actualMessages[j].charAt(i))){
-                        isTrue = false;
-                    }
-                }
-                if (!isTrue){
-                    System.out.println("NOOO");
-                }
-                else System.out.println("YEEES");
             }*/
-            //System.out.println(m);
+
+
+                assertEquals(correctMessages[index2], m.toString());
+                index2++;
+
+            }
         }
     }
 }

@@ -15,6 +15,7 @@ import ch.epfl.javions.adsb.RawMessage;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Objects;
 
 public final class AdsbDemodulator {
     private PowerWindow window;
@@ -24,6 +25,7 @@ public final class AdsbDemodulator {
     private int lastSum1 = 0;
     private int actualSum2 = 0;
     private boolean messageAlreadyRead = false;
+    private InputStream stream;
 
     /**
      *
@@ -32,6 +34,7 @@ public final class AdsbDemodulator {
      */
     public AdsbDemodulator(InputStream samplesStream) throws IOException {
         window = new PowerWindow(samplesStream, 1200)  ;
+        stream = samplesStream;
     }
 
     public RawMessage nextMessage() throws IOException{
@@ -74,7 +77,7 @@ public final class AdsbDemodulator {
                 if (!((window.get(80 + 10 * actualIndex)) < window.get(85 + 10 * actualIndex))){
                     firstByte++;
                 }
-                //we don't shit the last one :
+                //we don't shift the last one :
                 if (i != 7){
                     firstByte = (byte)(firstByte << 1);     //shift left in all cases
                 }
