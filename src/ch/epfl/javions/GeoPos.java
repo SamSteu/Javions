@@ -33,15 +33,16 @@ public record GeoPos(int longitudeT32, int latitudeT32){
      * @return the longitude in radians
      */
     public double longitude(){
-        return Units.convertFrom(longitudeT32, Units.Angle.T32);
+        return Units.convert(longitudeT32, Units.Angle.T32, Units.Angle.DEGREE);
     }
 
     /**
      * @return the latitude in radians
      */
     public double latitude(){
-        return Units.convertFrom(latitudeT32, Units.Angle.T32);
-    }
+        return Units.convert(latitudeT32, Units.Angle.T32, Units.Angle.DEGREE);
+    };
+
     public String toString(){
         return "(" + Units.convert(longitudeT32, Units.Angle.T32, Units.Angle.DEGREE) + "°, " +
                 Units.convert(latitudeT32, Units.Angle.T32, Units.Angle.DEGREE) + "°)";

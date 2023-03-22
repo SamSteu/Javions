@@ -18,4 +18,5 @@ public record CallSign(String string) {
             throw e;
         }
     }
+    public String toString(){return string;}
 }
