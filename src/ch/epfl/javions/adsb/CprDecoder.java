@@ -37,8 +37,10 @@ public class CprDecoder {
             zoneLatitudeImpair = zoneLatitude;
         }
         //find the latitude :
-        double latitudePair = Units.convert(largeurZoneLatitudePair * (zoneLatitudePair + y0), Units.Angle.TURN, Units.Angle.DEGREE);
-        double latitudeImpair = Units.convert(largeurZoneLatitudeImpair * (zoneLatitudeImpair + y1), Units.Angle.TURN, Units.Angle.DEGREE);;
+        double latitudePair = largeurZoneLatitudePair * (zoneLatitudePair + y0);
+        double latitudeImpair = largeurZoneLatitudeImpair * (zoneLatitudeImpair + y1);
+        double longitudePair = 0;
+        double longitudeImpair = 0;
         //find the number of longitude area :
         double APair = Math.acos(1 - ((1 - Math.cos(2 * Math.PI * largeurZoneLatitudePair)) / (Math.cos(latitudePair) * Math.cos(latitudePair))));
         int numberZonesLongitudesPair = 0;
@@ -64,8 +66,32 @@ public class CprDecoder {
             zoneLongitudeImpair = zoneLongitudePair;
         }
         //find longitudes :
-        double longitudePair = Units.convert((1 / (double)numberZonesLongitudesPair) * (zoneLongitudePair + x0), Units.Angle.TURN, Units.Angle.DEGREE);
-        double longitudeImpair = Units.convert((1 / (double)numberZonesLongitudesImpair) * (zoneLongitudeImpair + x1), Units.Angle.TURN, Units.Angle.DEGREE);
+        if (numberZonesLongitudesPair == 1){
+            longitudePair = x0;
+            longitudeImpair = x1;
+        }
+        else{
+            longitudePair = (1 / (double)numberZonesLongitudesPair) * (zoneLongitudePair + x0);
+            longitudeImpair = (1 / (double)numberZonesLongitudesImpair) * (zoneLongitudeImpair + x1);
+        }
+        //rencenter the angles :
+        if (longitudePair >= 0.5){
+            longitudePair -= 1;
+        }
+        if (longitudeImpair >= 0.5){
+            longitudeImpair -= 1;
+        }
+        if (latitudePair >= 0.5){
+            latitudePair -= 1;
+        }
+        if (latitudeImpair >= 0.5){
+            latitudeImpair -= 1;
+        }
+        longitudePair = Units.convert(longitudePair, Units.Angle.TURN, Units.Angle.DEGREE);
+        longitudeImpair = Units.convert(longitudeImpair, Units.Angle.TURN, Units.Angle.DEGREE);
+        latitudePair = Units.convert(latitudePair, Units.Angle.TURN, Units.Angle.DEGREE);
+        latitudeImpair = Units.convert(latitudeImpair, Units.Angle.TURN, Units.Angle.DEGREE);
+
         switch (mostRecent){
             case 0 :
                 return new GeoPos((int)Units.convert(longitudePair, Units.Angle.DEGREE, Units.Angle.T32), (int)Units.convert(latitudePair, Units.Angle.DEGREE, Units.Angle.T32));
