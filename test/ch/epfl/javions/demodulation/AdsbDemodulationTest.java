@@ -437,7 +437,9 @@ class AdsbDemodulationTest {
                 index2++;
             }*/
 
-
+                if (m.typeCode() == 19){
+                    System.out.println(index2 + " : " + m);
+                }
                 assertEquals(correctMessages[index2], m.toString());
                 index2++;
 

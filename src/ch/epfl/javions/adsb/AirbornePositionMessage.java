@@ -57,8 +57,8 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
                     return null;
                 }
                 //replace by 7 if it is equal to 5 :
-                else if (multiple100Foots == 5){
-                    multiple100Foots = 7;
+                else if (multiple100Foots == 7){
+                    multiple100Foots = 5;
                 }
                 if (multiple500Foots % 2 != 0){
                     multiple100Foots = 6 - multiple100Foots;
