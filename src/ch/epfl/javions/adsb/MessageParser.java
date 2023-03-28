@@ -1,0 +1,25 @@
+/*
+ *	Author:      Samuel Steullet
+ *	Date:        28.03.2023
+ */
+package ch.epfl.javions.adsb;
+/*
+ *	Author:      Samuel Steullet
+ *	Date:        28.03.2023
+ */
+
+public class MessageParser {
+    private MessageParser(){}
+    public static Message parse(RawMessage rawMessage){
+        if (AircraftIdentificationMessage.of(rawMessage) != null){
+            return AircraftIdentificationMessage.of(rawMessage);
+        }
+        else if (AirbornePositionMessage.of(rawMessage) != null){
+            return AirbornePositionMessage.of(rawMessage);
+        }
+        else if (AirborneVelocityMessage.of(rawMessage) != null){
+            return AirborneVelocityMessage.of(rawMessage);
+        }
+        else return null;
+    }
+}

@@ -32,11 +32,11 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
         }
     }
     public static AirborneVelocityMessage of(RawMessage message){
-        if (!((message.typeCode() == 1) || (message.typeCode() == 2) || (message.typeCode() == 3) || (message.typeCode() == 4))){
+        if (!(((message.bytes().byteAt(4) & 0b00000111) == 1) || ((message.bytes().byteAt(4) & 0b00000111) == 2) || ((message.bytes().byteAt(4) & 0b00000111) == 3) || ((message.bytes().byteAt(4) & 0b00000111) == 4))){
             return null;
         }
         byte sousType = (byte)Bits.extractUInt(message.payload(), 48, 3);
-        int interestingPart = Bits.extractUInt(message.payload(), 20, 22);
+        int interestingPart = Bits.extractUInt(message.payload(), 21, 22);
 
         int[] horizontalVector = new int[2];
         int[] verticalVector = new int[2];
@@ -68,7 +68,24 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                         break;
                 }
                 int[] resultante = {horizontalVector[0] + verticalVector[0], horizontalVector[1] + verticalVector[1]};
-                double angleGround = Math.atan2(resultante[0], resultante[1]);
+                double angleGround = 0;
+                if ((resultante[0] == 0) && (resultante[1] == 0)){
+                    return null;
+                }
+
+                if (resultante[1] < 0){
+                    angleGround = -Math.atan2(resultante[1], resultante[0]) + (Math.PI / 2.);
+                }
+                else{
+                    if ((resultante[0] >= 0) && (resultante[1] >= 0)){
+                        angleGround = (Math.PI / 2.) - Math.atan2(resultante[1], resultante[0]);
+                    }
+                    else if ((resultante[0] < 0) && (resultante[1] >= 0)){
+                        angleGround = (3 * Math.PI) / 2. + (Math.PI - Math.atan2(resultante[1], resultante[0]));
+                        //angleGround = (2 * Math.PI) - Math.atan2(resultante[1], resultante[0]);
+                    }
+                }
+                //double angleGround = Math.atan2(resultante[0], resultante[1]);
                 double normeGround = Math.hypot(resultante[0], resultante[1]);
 
                 //knots or 4 knots :
@@ -106,4 +123,11 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
 
     @Override
     public IcaoAddress icaoAddress() {return icaoAddress;}
+
+    public String toString(){
+        return "AirborneVelocityMessage[timeStampNs=" + timeStampNs + ",\n" +
+                "icaoAddress=" + icaoAddress + ",\n" +
+                "speed=" + speed + ",\n" +
+                "trackOrHeading=" + trackOrHeading + "]";
+    }
 }
