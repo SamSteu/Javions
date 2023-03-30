@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="f12ec3fa-5d8c-4f10-9003-e40d3287ba65" name="Changes" comment="">
+    <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Javions/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Javions/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/Math2Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/Math2Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/TestRandomizer.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/TestRandomizer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirbornePositionMessageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirbornePositionMessageTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/MessageParserTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,21 +32,12 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Downloaded.Files.Path.Enabled": "false",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "last_opened_file_path": "C:/Users/gubli/Bureau/Javions/mp3",
+    "last_opened_file_path": "C:/Users/gubli/Bureau/EPFL/ba2/PPOO/Javions/mp3",
     "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
-    "project.structure.last.edited": "Artifacts",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"k
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -73,18 +46,7 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.AircraftStateAccumulatorTest">
-    <configuration name="AdsbDemodulatorTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.demodulation.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.demodulation" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.demodulation.AdsbDemodulatorTestFinal" />
-  <component name="RunManager" selected="JUnit.AirbornePositionMessageTest.AirbornePositionMessageAfficherTout">
+  <component name="RunManager" selected="JUnit.AirbornePositionMessageTest.AirbornePositionMessageAfficherTout (1)">
     <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Javions" />
       <extension name="coverage">
@@ -100,10 +62,9 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true" />
+    <configuration name="AirbornePositionMessageTest.AirbornePositionMessageAfficherTout (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
-    <configuration name="AirbornePositionMessageTest.AirbornePositionMessageAfficherTout" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Javions" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
@@ -112,7 +73,8 @@
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
       <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirbornePositionMessageTest" />
-      <option name="TEST_OBJECT" value="class" />
+      <option name="METHOD_NAME" value="AirbornePositionMessageAfficherTout" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -127,7 +89,6 @@
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
       <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AircraftIdentificationMessageTest" />
-      <option name="METHOD_NAME" value="AircraftIdentificationMessageTestWithRawMessages" />
       <option name="METHOD_NAME" value="AirbornePositionMessageAfficherTout" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
@@ -135,72 +96,24 @@
       </method>
     </configuration>
     <configuration name="AircraftStateAccumulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestWithValues" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Javions" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AircraftStateAccumulatorTest" />
       <option name="TEST_OBJECT" value="class" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
-      <option name="METHOD_NAME" value="AirborneVelocityMessageTestWithValues" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <configuration name="AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AircraftStateAccumulatorTest" />
-      <option name="METHOD_NAME" value="AircraftStateAccumulatorTestPrintAll" />
-    <configuration name="All in Javions" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Javions" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="TEST_OBJECT" value="package" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="GeoPosTest.geoPosIsValidLatitudeT32WorksOnPowersOfTwo" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Javions" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.GeoPosTest" />
-      <option name="METHOD_NAME" value="geoPosIsValidLatitudeT32WorksOnPowersOfTwo" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.AirbornePositionMessageTest.AirbornePositionMessageAfficherTout (1)" />
         <item itemvalue="JUnit.AircraftStateAccumulatorTest" />
         <item itemvalue="JUnit.AircraftIdentificationMessageTest.AircraftIdentificationMessageTestWithRawMessages" />
         <item itemvalue="JUnit.AirbornePositionMessageTest" />
-        <item itemvalue="JUnit.AdsbDemodulatorTestFinal" />
         <item itemvalue="JUnit.AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll" />
-        <item itemvalue="JUnit.AirbornePositionMessageTest.AirbornePositionMessageAfficherTout" />
-        <item itemvalue="JUnit.All in Javions" />
-        <item itemvalue="JUnit.AirbornePositionMessageTest" />
-        <item itemvalue="JUnit.GeoPosTest.geoPosIsValidLatitudeT32WorksOnPowersOfTwo" />
-        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestWithValues" />
       </list>
     </recent_temporary>
   </component>
