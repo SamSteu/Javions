@@ -2,17 +2,13 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="f12ec3fa-5d8c-4f10-9003-e40d3287ba65" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Javions/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Javions/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/MessageParserTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,7 +45,7 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "last_opened_file_path": "C:/Users/gubli/Bureau/EPFL/ba2/PPOO/ba2Series/serie5/LSYS/src",
+    "last_opened_file_path": "C:/Users/gubli/Bureau/Javions/mp3",
     "project.structure.last.edited": "Artifacts",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2"
