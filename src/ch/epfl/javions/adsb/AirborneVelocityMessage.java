@@ -38,15 +38,19 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
      * @return null if the speed message is invalid
      */
     public static AirborneVelocityMessage of(RawMessage message){
+<<<<<<< HEAD
         //checks that the typeCode is correct (19) :
         if (message.typeCode() != 19){return null;}
         //if the 3 bits at right of the typeCode are not 1, 2, 3 or 4, return null :
         if (!(((message.bytes().byteAt(4) & 0b00000111) == 1) || ((message.bytes().byteAt(4) & 0b00000111) == 2) || ((message.bytes().byteAt(4) & 0b00000111) == 3) || ((message.bytes().byteAt(4) & 0b00000111) == 4))){
+=======
+        if (!((message.typeCode() == 1) || (message.typeCode() == 2) || (message.typeCode() == 3) || (message.typeCode() == 4))){
+>>>>>>> parent of de303cb (mouais)
             return null;
         }
         //extracts the under-type (3 bits at right of the typeCode) and the part of the message that will be useful :
         byte sousType = (byte)Bits.extractUInt(message.payload(), 48, 3);
-        int interestingPart = Bits.extractUInt(message.payload(), 21, 22);
+        int interestingPart = Bits.extractUInt(message.payload(), 20, 22);
 
         //creates the horizontal vector (Est, West) and the vertical vector (North, South) :
         int[] horizontalVector = new int[2];
@@ -84,6 +88,7 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                 }
                 //add the two vectors together to find the resulting vector :
                 int[] resultante = {horizontalVector[0] + verticalVector[0], horizontalVector[1] + verticalVector[1]};
+<<<<<<< HEAD
 
                 double angleGround = 0;
                 //the angle cannot be defined if the norm is zero, so return null :
@@ -109,6 +114,9 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                     }
                 }
                 //calculates the norm of the resulting vector (indicates the speed) :
+=======
+                double angleGround = Math.atan2(resultante[0], resultante[1]);
+>>>>>>> parent of de303cb (mouais)
                 double normeGround = Math.hypot(resultante[0], resultante[1]);
 
                 //knots or 4 knots :
@@ -153,11 +161,4 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
 
     @Override
     public IcaoAddress icaoAddress() {return icaoAddress;}
-
-    public String toString(){
-        return "AirborneVelocityMessage[timeStampNs=" + timeStampNs + ",\n" +
-                "icaoAddress=" + icaoAddress + ",\n" +
-                "speed=" + speed + ",\n" +
-                "trackOrHeading=" + trackOrHeading + "]";
-    }
 }
