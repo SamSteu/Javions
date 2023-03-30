@@ -62,7 +62,7 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
                         (Bits.extractUInt(altitudeBrut, 6, 1))) << 1) |
                         Bits.extractUInt(altitudeBrut, 5, 1)) << 1) |
                         (Bits.extractUInt(altitudeBrut, 3, 1))) << 1) |
-                        (Bits.extractUInt(altitudeBrut, 1, 1));$
+                        (Bits.extractUInt(altitudeBrut, 1, 1));
                 //rearrangement of the bits for multiples of 100 foots :
                 int multiple100Foots = (((Bits.extractUInt(altitudeBrut, 11, 1) << 1) |
                         (Bits.extractUInt(altitudeBrut, 9, 1))) << 1) |
