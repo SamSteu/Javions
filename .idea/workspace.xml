@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="f12ec3fa-5d8c-4f10-9003-e40d3287ba65" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/GeoPos.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/GeoPos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectId" id="2M2Rz2mKnisoZqLoWNehNfcIABE" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Downloaded.Files.Path.Enabled": "false",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "last_opened_file_path": "C:/Users/gubli/Bureau/EPFL/ba2/PPOO/ba2Series/serie5/LSYS/src",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="ch.epfl.javions.demodulation" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll">
+    <configuration name="AirbornePositionMessageTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Javions" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirbornePositionMessageTestFinal" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AirborneVelocityMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Javions" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestWithValues" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Javions" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestWithValues" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Javions" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AircraftStateAccumulatorTest" />
+      <option name="METHOD_NAME" value="AircraftStateAccumulatorTestPrintAll" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageParserTest.MessageParserTestPrintAllMessages" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Javions" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.test.ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.test.ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.ch.epfl.javions.adsb.MessageParserTest" />
+      <option name="METHOD_NAME" value="MessageParserTestPrintAllMessages" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll" />
+        <item itemvalue="JUnit.MessageParserTest.MessageParserTestPrintAllMessages" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestWithValues" />
+        <item itemvalue="JUnit.AirbornePositionMessageTestFinal" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f12ec3fa-5d8c-4f10-9003-e40d3287ba65" name="Changes" comment="" />
+      <created>1676963950013</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1676963950013</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftDatabase.java</url>
+          <line>30</line>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/aircraft/AircraftDatabaseTest.java</url>
+          <line>20</line>
+          <option name="timeStamp" value="21" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/demodulation/PowerComputerTest.java</url>
+          <line>23</line>
+          <option name="timeStamp" value="77" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/demodulation/PowerWindowTest.java</url>
+          <line>33</line>
+          <option name="timeStamp" value="79" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.java</url>
+          <line>265</line>
+          <option name="timeStamp" value="108" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/adsb/RawMessageTest.java</url>
+          <line>36</line>
+          <option name="timeStamp" value="143" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/AdsbDemodulatorTestFinal.java</url>
+          <line>548</line>
+          <option name="timeStamp" value="153" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java</url>
+          <line>120</line>
+          <option name="timeStamp" value="154" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirbornePositionMessageTest.java</url>
+          <line>74</line>
+          <option name="timeStamp" value="169" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/AirbornePositionMessageTestFinal.java</url>
+          <line>81</line>
+          <option name="timeStamp" value="177" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/CprDecoderTestFinal.java</url>
+          <line>34</line>
+          <option name="timeStamp" value="178" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/CprDecoderTestFinal.java</url>
+          <line>49</line>
+          <option name="timeStamp" value="179" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java</url>
+          <line>19</line>
+          <option name="timeStamp" value="184" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java</url>
+          <line>63</line>
+          <option name="timeStamp" value="190" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java</url>
+          <line>87</line>
+          <option name="timeStamp" value="191" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+    <watches-manager>
+      <configuration name="JUnit">
+        <watch expression="(int)Units.convert(longitudePair, Units.Angle.DEGREE, Units.Angle.T32)" language="JAVA" />
+        <watch expression="resultante[1]" language="JAVA" />
+      </configuration>
+    </watches-manager>
+  </component>
+</project>

@@ -17,6 +17,17 @@ import java.nio.channels.IllegalChannelGroupException;
 public class CprDecoder {
     //Not instantiable :
     private CprDecoder(){}
+
+    /**
+     *
+     * @param x0 : normalized longitude of even message
+     * @param y0 : normalized latitude of even message
+     * @param x1 . normalized longitude of odd message
+     * @param y1 : normalized latitude of odd message
+     * @param mostRecent : 0 or 1, the last message sent by plane
+     * @return a GeoPos of the plane or null if the message is invalid
+     * @throws IllegalArgumentException if most recent is not equal to 0 or 1
+     */
     public static GeoPos decodePosition(double x0, double y0, double x1, double y1, int mostRecent) {
         if ((mostRecent != 0) && (mostRecent != 1)) {
             IllegalArgumentException e = new IllegalArgumentException();
@@ -75,7 +86,7 @@ public class CprDecoder {
             longitudePair = (1 / (double) numberZonesLongitudesPair) * (zoneLongitudePair + x0);
             longitudeImpair = (1 / (double) numberZonesLongitudesImpair) * (zoneLongitudeImpair + x1);
         }
-        //rencenter the angles :
+        //recenter the angles :
         if (longitudePair >= 0.5) {
             longitudePair -= 1;
         }
@@ -94,16 +105,20 @@ public class CprDecoder {
         latitudeImpair = Units.convert(latitudeImpair, Units.Angle.TURN, Units.Angle.DEGREE);
 
         switch (mostRecent) {
+            //return the pair longitudes and latitudes if the mostRecent is pair (the angles are converted from degree to T32) :
             case 0:
                 try {
                     new GeoPos((int) Units.convert(longitudePair, Units.Angle.DEGREE, Units.Angle.T32), (int) Units.convert(latitudePair, Units.Angle.DEGREE, Units.Angle.T32));
+                    //if can't create a new GeoPos because the arguments are false :
                 } catch (IllegalArgumentException e) {
                     return null;
                 }
                 return new GeoPos((int) Units.convert(longitudePair, Units.Angle.DEGREE, Units.Angle.T32), (int) Units.convert(latitudePair, Units.Angle.DEGREE, Units.Angle.T32));
+            //return the odd longitudes and latitudes if the mostRecent is odd :
             case 1:
                 try {
                     new GeoPos((int) Units.convert(longitudeImpair, Units.Angle.DEGREE, Units.Angle.T32), (int) Units.convert(latitudeImpair, Units.Angle.DEGREE, Units.Angle.T32));
+                //if can't create a new GeoPos because the arguments are false (the angles are converted from degree to T32) :
                 } catch (IllegalArgumentException e) {
                     return null;
                 }

@@ -17,6 +17,16 @@ import java.util.List;
 import java.util.Objects;
 
 public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress, double altitude, int parity, double x, double y) implements Message {
+    /**
+     * @param timeStampNs : time of the message
+     * @param icaoAddress : OACI address of the plane
+     * @param altitude of the plane
+     * @param parity of the message (0 or 1)
+     * @param x : normalized longitude
+     * @param y : normalized latitude
+     * @throws IllegalArgumentException of the time is negative, x or y is not between 0 and 1 or if the parity is not 0 or 1
+     * @throws NullPointerException if icaoAddress is null
+     */
     public AirbornePositionMessage{
         Objects.requireNonNull(icaoAddress);
         if ((timeStampNs < 0) || ((parity != 0) && (parity != 1)) || (x < 0) || (x >= 1) || (y < 0) || (y >= 1)){
@@ -24,7 +34,13 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
             throw e;
         }
     }
+
+    /**
+     * @param rawMessage to test if it is a position message
+     * @return a AirbornePositionMessage if the message is valid or null if it isn't
+     */
     public static AirbornePositionMessage of(RawMessage rawMessage){
+        //returns null is the typeCode of the message is incorrect (must be 9-19 or 20-22) :
         if ((rawMessage.typeCode() != 9) && (rawMessage.typeCode() != 10) && (rawMessage.typeCode() != 11) &&
                 (rawMessage.typeCode() != 12) && (rawMessage.typeCode() != 13) && (rawMessage.typeCode() != 14) &&
                 (rawMessage.typeCode() != 15) && (rawMessage.typeCode() != 16) && (rawMessage.typeCode() != 17) &&
@@ -38,6 +54,7 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
         int Q = Bits.extractUInt(altitudeBrut, 4, 1);
         switch (Q){
             case 0 :
+                //rearrangement of the bits for multiples of 500 foots :
                 int multiple500Foots = (((((((((((((((Q << 1) | (Bits.extractUInt(altitudeBrut, 2, 1))) << 1)
                         | (Bits.extractUInt(altitudeBrut, 0, 1))) << 1) |
                         (Bits.extractUInt(altitudeBrut, 10, 1))) << 1) |
@@ -45,11 +62,12 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
                         (Bits.extractUInt(altitudeBrut, 6, 1))) << 1) |
                         Bits.extractUInt(altitudeBrut, 5, 1)) << 1) |
                         (Bits.extractUInt(altitudeBrut, 3, 1))) << 1) |
-                        (Bits.extractUInt(altitudeBrut, 1, 1));
+                        (Bits.extractUInt(altitudeBrut, 1, 1));$
+                //rearrangement of the bits for multiples of 100 foots :
                 int multiple100Foots = (((Bits.extractUInt(altitudeBrut, 11, 1) << 1) |
                         (Bits.extractUInt(altitudeBrut, 9, 1))) << 1) |
                         (Bits.extractUInt(altitudeBrut, 7, 1));
-                //decodage gray code :
+                //decode gray code :
                 multiple500Foots = grayCode(multiple500Foots, 9);
                 multiple100Foots = grayCode(multiple100Foots, 3);
                 //invalide multiples :
@@ -60,6 +78,7 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
                 else if (multiple100Foots == 7){
                     multiple100Foots = 5;
                 }
+                //replace the multiple of 100 foots by 6 - itself if the multiple of 500 foot is odd :
                 if (multiple500Foots % 2 != 0){
                     multiple100Foots = 6 - multiple100Foots;
                 }
@@ -74,6 +93,12 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
                 Bits.extractUInt(rawMessage.payload(), 34, 1), Math.scalb(Bits.extractUInt(rawMessage.payload(), 0, 17), -17),
                 Math.scalb(Bits.extractUInt(rawMessage.payload(), 17, 17), -17));
     }
+
+    /**
+     * @param G : value of the code to decode using gray
+     * @param n : number of time gray code must be applied (same number of bits G contains)
+     * @return the decoded gray code
+     */
     private static int grayCode(int G, int n){
         List<Integer> listShifted = new ArrayList<>();
         for (int i = 0; i < n; i++) {

@@ -19,21 +19,33 @@ public class AircraftStateAccumulator <T> {
     private Message lastOddMessage;
     private T setter;
     boolean mostRecentPair;
+
+    /**
+     * @param stateSetter to set the state of the plane that we want to track
+     * @throws NullPointerException if the stateSetter is null
+     */
     public AircraftStateAccumulator(T stateSetter){
         Objects.requireNonNull(stateSetter);
         this.setter = stateSetter;
     }
-    public T stateSetter(){
-        return setter;
-    }
+    public T stateSetter(){return setter;}
+
+    /**
+     * use the setter passed in the constructor to set the different characteristics of a certain plane
+     * @param message to look at
+     */
     public void update(Message message) {
         switch (message) {
+            //if the message is a speed message, set the timeStampNs, the speed and the direction of the plane :
             case AirborneVelocityMessage aim:
                 ((AircraftStateSetter) setter).setLastMessageTimeStampNs(aim.timeStampNs());
                 ((AircraftStateSetter) setter).setVelocity(aim.speed());
                 ((AircraftStateSetter) setter).setTrackOrHeading(aim.trackOrHeading());
                 break;
+            //if the message is a position message :
             case AirbornePositionMessage aim:
+                //Set the actual message to the lastMessage in function of the parity of the message
+                //and set a boolean to know if the last message sent was pair or odd :
                 if (aim.parity() == 0) {
                     lastPairMessage = message;
                     mostRecentPair = true;
@@ -41,9 +53,13 @@ public class AircraftStateAccumulator <T> {
                     lastOddMessage = message;
                     mostRecentPair = false;
                 }
+                //set the altitude of the plane :
                 ((AircraftStateSetter) setter).setAltitude(aim.altitude());
                 try {
+                    //checks if at least 2 position message has been sent :
                     if (!((lastOddMessage == null) || (lastPairMessage == null))) {
+                        //Checks that the difference between this message and the last message of different parity is less or equals
+                        //then 10 seconds, if it is the case set the position of the plane using CprDecoder :
                         switch (aim.parity()) {
                             case 0:
                                 if (((aim.timeStampNs() - lastOddMessage.timeStampNs()) / 1000000000.) <= 10) {
@@ -57,9 +73,9 @@ public class AircraftStateAccumulator <T> {
                                 break;
                         }
                     }
-                } catch (IllegalArgumentException e) {
-                }
+                } catch (IllegalArgumentException e) {}
                 break;
+            //if the message is an identification message, set the category and the callSign of the plane :
             case AircraftIdentificationMessage aim:
                 ((AircraftStateSetter) setter).setCategory(aim.category());
                 ((AircraftStateSetter) setter).setCallSign(aim.callSign());

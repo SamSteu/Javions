@@ -19,6 +19,14 @@ import java.util.Map;
 import java.util.Objects;
 
 public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAddress, int category, CallSign callSign) implements Message {
+    /**
+     * @param timeStampNs : time of the message
+     * @param icaoAddress : ICAO address of the plane
+     * @param category of the plane
+     * @param callSign of the plane
+     * @throws NullPointerException if the icaoAddress or of the callsign is null
+     * @throws IllegalArgumentException if the time is negative
+     */
     public AircraftIdentificationMessage{
         Objects.requireNonNull(icaoAddress);
         Objects.requireNonNull(callSign);
@@ -27,7 +35,13 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
             throw e;
         }
     }
+
+    /**
+     * @param rawMessage to test if it is a identification message
+     * @return an AircraftIdentificationMessage or null depending on the validity of the message
+     */
     public static AircraftIdentificationMessage of(RawMessage rawMessage){
+        //checks the typeCode (must be 1, 2, 3 or 4) :
         if ((rawMessage.typeCode() != 1) && (rawMessage.typeCode() != 2) && (rawMessage.typeCode() != 3) && (rawMessage.typeCode() != 4)){
             return null;
         }
@@ -43,6 +57,7 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
         String callSignMessage = "";
         for (int i = 42 ; i  >= 0 ; i -= 6){
             if (wordDictionnary.containsKey(Bits.extractUInt(rawMessage.payload(), i, 6))){
+                //don't show the space characters :
                 if (wordDictionnary.get(Bits.extractUInt(rawMessage.payload(), i, 6)) != " "){
                     callSignMessage += wordDictionnary.get(Bits.extractUInt(rawMessage.payload(), i, 6));
                 }
