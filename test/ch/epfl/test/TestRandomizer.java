@@ -2,7 +2,7 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
 import java.util.random.RandomGenerator;
 import java.util.random.RandomGeneratorFactory;

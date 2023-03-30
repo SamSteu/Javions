@@ -1,7 +1,4 @@
-/*
- *	Author:      Samuel Steullet
- *	Date:        28.03.2023
- */
+
 package ch.epfl.javions.adsb;
 /*
  *	Author:      Samuel Steullet
