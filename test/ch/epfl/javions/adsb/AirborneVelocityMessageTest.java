@@ -34,8 +34,11 @@ class AirborneVelocityMessageTest {
             }
             //if the y coordinates is positive and the x coordinates is negative, the angle
             //will be (3 * pi) / 2 + pi - atan2 :
-            else if ((resultante[0] < 0) && (resultante[1] >= 0)){
+            else if ((resultante[0] < 0) && (resultante[1] > 0)){
                 angleGround = (3 * Math.PI) / 2. + (Math.PI - Math.atan2(resultante[1], resultante[0]));
+            }
+            else if ((resultante[0] < 0) && (resultante[1] == 0)){
+                angleGround = (3 * Math.PI) / 2.;
             }
         }
         double[] returnList = {angleGround};
@@ -67,10 +70,18 @@ class AirborneVelocityMessageTest {
         assertEquals(Math.PI, getTrackOrHeading(resultante)[0]);
     }
     @Test
-    void AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter(){
+    void AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarterAndFourthQuarter(){
         int[] resultante = {-15, -15};
         assertEquals((5 * Math.PI) / 4., getTrackOrHeading(resultante)[0]);
         resultante[0] = 0;
         assertEquals((3 * Math.PI) / 2., getTrackOrHeading(resultante)[0]);
+
+        resultante[0] = -2;
+        resultante[1] = -4;
+        assertEquals(3.6052, getTrackOrHeading(resultante)[0], 4);
+
+        resultante[0] = -15;
+        resultante[1] = 15;
+        assertEquals(5.4977, getTrackOrHeading(resultante)[0], 4);
     }
 }

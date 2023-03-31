@@ -3,10 +3,11 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AirborneVelocityMessageTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AirborneVelocityMessageTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/test/ch/epfl/javions/demodulation/PowerWindowTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/PowerWindowTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/test/ch/epfl/javions/demodulation/SamplesDecoderTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/SamplesDecoderTestFinal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,24 +51,8 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter">
+  <component name="RunManager" selected="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarterAndFourthQuarter">
     <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true" />
-    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeading" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
-      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeading" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithFirstQuarter" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
@@ -132,13 +117,29 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarterAndFourthQuarter" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarterAndFourthQuarter" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarterAndFourthQuarter" />
         <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter" />
         <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithSecondQuarter" />
         <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithFirstQuarter" />
         <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithOriginVector" />
-        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeading" />
       </list>
     </recent_temporary>
   </component>
@@ -188,7 +189,7 @@
           <option name="timeStamp" value="79" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/test/ch/epfl/test/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.java</url>
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.java</url>
           <line>265</line>
           <option name="timeStamp" value="108" />
         </line-breakpoint>
@@ -244,8 +245,8 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java</url>
-          <line>73</line>
-          <option name="timeStamp" value="195" />
+          <line>80</line>
+          <option name="timeStamp" value="196" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

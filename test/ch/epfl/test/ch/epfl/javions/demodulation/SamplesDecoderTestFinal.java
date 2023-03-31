@@ -1,5 +1,6 @@
-package ch.epfl.javions.demodulation;
+package ch.epfl.test.ch.epfl.javions.demodulation;
 
+import ch.epfl.javions.demodulation.SamplesDecoder;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
