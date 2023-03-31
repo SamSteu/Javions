@@ -46,7 +46,7 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
         }
         //extracts the under-type (3 bits at right of the typeCode) and the part of the message that will be useful :
         byte sousType = (byte)Bits.extractUInt(message.payload(), 48, 3);
-        int interestingPart = Bits.extractUInt(message.payload(), 20, 22);
+        int interestingPart = Bits.extractUInt(message.payload(), 21, 22);
 
         //creates the horizontal vector (Est, West) and the vertical vector (North, South) :
         int[] horizontalVector = new int[2];

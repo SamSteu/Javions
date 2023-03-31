@@ -3,6 +3,10 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,24 +50,9 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.AirbornePositionMessageTest.AirbornePositionMessageAfficherTout (1)">
-    <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Javions" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirbornePositionMessageTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter">
     <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true" />
-    <configuration name="AirbornePositionMessageTest.AirbornePositionMessageAfficherTout (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeading" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
@@ -72,14 +61,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirbornePositionMessageTest" />
-      <option name="METHOD_NAME" value="AirbornePositionMessageAfficherTout" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeading" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AircraftIdentificationMessageTest.AircraftIdentificationMessageTestWithRawMessages" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithFirstQuarter" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
@@ -88,32 +77,68 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AircraftIdentificationMessageTest" />
-      <option name="METHOD_NAME" value="AirbornePositionMessageAfficherTout" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeadingWithFirstQuarter" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AircraftStateAccumulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <option name="TEST_OBJECT" value="class" />
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithOriginVector" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeadingWithOriginVector" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <option name="TEST_OBJECT" value="class" />
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithSecondQuarter" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeadingWithSecondQuarter" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirborneVelocityMessageTest" />
+      <option name="METHOD_NAME" value="AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.AirbornePositionMessageTest.AirbornePositionMessageAfficherTout (1)" />
-        <item itemvalue="JUnit.AircraftStateAccumulatorTest" />
-        <item itemvalue="JUnit.AircraftIdentificationMessageTest.AircraftIdentificationMessageTestWithRawMessages" />
-        <item itemvalue="JUnit.AirbornePositionMessageTest" />
-        <item itemvalue="JUnit.AircraftStateAccumulatorTest.AircraftStateAccumulatorTestPrintAll" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithThirdQuarter" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithSecondQuarter" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithFirstQuarter" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeadingWithOriginVector" />
+        <item itemvalue="JUnit.AirborneVelocityMessageTest.AirborneVelocityMessageTestTrackOrHeading" />
       </list>
     </recent_temporary>
   </component>
@@ -206,6 +231,21 @@
           <url>file://$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java</url>
           <line>87</line>
           <option name="timeStamp" value="191" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java</url>
+          <line>111</line>
+          <option name="timeStamp" value="192" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java</url>
+          <line>59</line>
+          <option name="timeStamp" value="193" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java</url>
+          <line>73</line>
+          <option name="timeStamp" value="195" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

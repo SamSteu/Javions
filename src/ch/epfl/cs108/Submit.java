@@ -36,9 +36,9 @@ public final class Submit {
     // CONFIGURATION
     // -------------
     // Jeton du premier membre du groupe
-    private static final String TOKEN_1 = "Pei2ya7U";
+    private static final String TOKEN_1 = "ohsheo7G";
     // Jeton du second membre (identique au premier pour les personnes travaillant seules)
-    private static final String TOKEN_2 = "aes6eiGh";
+    private static final String TOKEN_2 = "oazai2Oo";
     // -------------
 
     private static final String ZIP_ENTRY_NAME_PREFIX = "Javions/";
