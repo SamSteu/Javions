@@ -74,14 +74,14 @@ class PowerWindowTestFinal {
         var batchesToSkipOver = 2;
         var inBatchOffset = 37;
         var offset = batchesToSkipOver * BATCH_SIZE + inBatchOffset;
-        var sampleBytes = Base64.getDecoder().decode(ch.epfl.javions.demodulation.PowerComputerTestFinal.SAMPLES_BIN_BASE64);
+        var sampleBytes = Base64.getDecoder().decode(PowerComputerTestFinal.SAMPLES_BIN_BASE64);
         System.arraycopy(sampleBytes, 0, bytes, bytesForPowerSamples(offset), sampleBytes.length);
 
         try (var s = new ByteArrayInputStream(bytes)) {
             var w = new PowerWindow(s, STANDARD_WINDOW_SIZE);
             w.advanceBy(inBatchOffset);
             w.advanceBy(batchesToSkipOver * BATCH_SIZE);
-            var expected = Arrays.copyOfRange(ch.epfl.javions.demodulation.PowerComputerTestFinal.POWER_SAMPLES, 0, STANDARD_WINDOW_SIZE);
+            var expected = Arrays.copyOfRange(PowerComputerTestFinal.POWER_SAMPLES, 0, STANDARD_WINDOW_SIZE);
             var actual = new int[STANDARD_WINDOW_SIZE];
             for (var i = 0; i < STANDARD_WINDOW_SIZE; i += 1){
                 actual[i] = w.get(i);
@@ -112,11 +112,11 @@ class PowerWindowTestFinal {
 
     @Test
     void powerWindowGetWorksOnGivenSamples() throws IOException {
-        try (var sampleStream = ch.epfl.javions.demodulation.PowerComputerTestFinal.getSamplesStream()) {
+        try (var sampleStream = PowerComputerTestFinal.getSamplesStream()) {
             var windowSize = 100;
             var w = new PowerWindow(sampleStream, windowSize);
             for (var offset = 0; offset < 100; offset += 1) {
-                var expected = Arrays.copyOfRange(ch.epfl.javions.demodulation.PowerComputerTestFinal.POWER_SAMPLES, offset, offset + windowSize);
+                var expected = Arrays.copyOfRange(PowerComputerTestFinal.POWER_SAMPLES, offset, offset + windowSize);
                 var actual = new int[windowSize];
                 for (var i = 0; i < windowSize; i += 1) actual[i] = w.get(i);
                 assertArrayEquals(expected, actual);
@@ -130,13 +130,13 @@ class PowerWindowTestFinal {
         byte[] bytes = bytesForZeroSamples(2);
         var firstBatchSamples = STANDARD_WINDOW_SIZE / 2 - 13;
         var offset = BATCH_SIZE_BYTES - bytesForPowerSamples(firstBatchSamples);
-        var sampleBytes = Base64.getDecoder().decode(ch.epfl.javions.demodulation.PowerComputerTestFinal.SAMPLES_BIN_BASE64);
+        var sampleBytes = Base64.getDecoder().decode(PowerComputerTestFinal.SAMPLES_BIN_BASE64);
         System.arraycopy(sampleBytes, 0, bytes, offset, sampleBytes.length);
         try (var s = new ByteArrayInputStream(bytes)) {
             var w = new PowerWindow(s, STANDARD_WINDOW_SIZE);
             w.advanceBy(BATCH_SIZE - firstBatchSamples);
             for (int i = 0; i < STANDARD_WINDOW_SIZE; i += 1)
-                assertEquals(ch.epfl.javions.demodulation.PowerComputerTestFinal.POWER_SAMPLES[i], w.get(i));
+                assertEquals(PowerComputerTestFinal.POWER_SAMPLES[i], w.get(i));
         }
     }
 

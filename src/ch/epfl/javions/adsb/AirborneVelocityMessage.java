@@ -56,6 +56,10 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
             //movement given the ground :
             case 1 :
             case 2 :
+                //Checks that the speed in not 0 :
+                if ((((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, 10)) == 0) || (int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, 10)) == 0)){
+                    return null;
+                }
                 //Est or West (remove 1 from the components) :
                 switch (Bits.extractUInt(interestingPart, 21, 1)) {     //DEW
                     //the horizontal vector must go from West to Est :
@@ -118,7 +122,7 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                         return new AirborneVelocityMessage(message.timeStampNs(), message.icaoAddress(), Units.convert(normeGround, Units.Speed.KNOT, Units.Speed.METER_PER_SECOND), angleGround);
                     //if the under-type is 2, the norm is in 4 * knots and must be converted to m/s :
                     case 2 :
-                        return new AirborneVelocityMessage(message.timeStampNs(), message.icaoAddress(), Units.convert(normeGround / 4., Units.Speed.KNOT, Units.Speed.METER_PER_SECOND), angleGround);
+                        return new AirborneVelocityMessage(message.timeStampNs(), message.icaoAddress(), Units.convert(normeGround * 4., Units.Speed.KNOT, Units.Speed.METER_PER_SECOND), angleGround);
                 }
             //movement in the air :
             case 3 :
@@ -131,7 +135,11 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                     case 1 :
                         //divides the unsigned direction by 2^10 (the result is in turn) and find the speed in the air :
                         angleAir = Integer.toUnsignedLong(Bits.extractUInt(interestingPart, 11, 10)) * Math.scalb(1, -10);
-                        speedAir = Bits.extractUInt(interestingPart, 0, 10);
+                        speedAir = Bits.extractUInt(interestingPart, 0, 10) - 1;
+                        //checks if the speed is not null :
+                        if (Bits.extractUInt(interestingPart, 0, 10) == 0){
+                            return null;
+                        }
                         break;
                     default :
                         return null;
@@ -142,7 +150,7 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                         return new AirborneVelocityMessage(message.timeStampNs(), message.icaoAddress(), Units.convert(speedAir, Units.Speed.KNOT, Units.Speed.METER_PER_SECOND), Units.convert(angleAir, Units.Angle.TURN, Units.Angle.RADIAN));
                     //if the under-type is 4, the norm is in 4 * knots and must be converted to m/s, the direction must be converted from turns to radians :
                     case 4 :
-                        return new AirborneVelocityMessage(message.timeStampNs(), message.icaoAddress(), Units.convert(speedAir / 4., Units.Speed.KNOT, Units.Speed.METER_PER_SECOND), Units.convert(angleAir, Units.Angle.TURN, Units.Angle.RADIAN));
+                        return new AirborneVelocityMessage(message.timeStampNs(), message.icaoAddress(), Units.convert(speedAir * 4., Units.Speed.KNOT, Units.Speed.METER_PER_SECOND), Units.convert(angleAir, Units.Angle.TURN, Units.Angle.RADIAN));
                 }
             default :
                 return null;

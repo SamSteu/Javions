@@ -14,7 +14,7 @@ import ch.epfl.javions.adsb.AircraftStateSetter;
 
 import java.util.Objects;
 
-public class AircraftStateAccumulator <T> {
+public class AircraftStateAccumulator <T extends AircraftStateSetter> {
     private Message lastPairMessage;
     private Message lastOddMessage;
     private T setter;
@@ -44,6 +44,8 @@ public class AircraftStateAccumulator <T> {
                 break;
             //if the message is a position message :
             case AirbornePositionMessage aim:
+                //set the time :
+                ((AircraftStateSetter) setter).setLastMessageTimeStampNs(aim.timeStampNs());
                 //Set the actual message to the lastMessage in function of the parity of the message
                 //and set a boolean to know if the last message sent was pair or odd :
                 if (aim.parity() == 0) {
@@ -63,20 +65,25 @@ public class AircraftStateAccumulator <T> {
                         switch (aim.parity()) {
                             case 0:
                                 if (((aim.timeStampNs() - lastOddMessage.timeStampNs()) / 1000000000.) <= 10) {
-                                    ((AircraftStateSetter) setter).setPosition(CprDecoder.decodePosition(aim.x(), aim.y(), ((AirbornePositionMessage) lastOddMessage).x(), ((AirbornePositionMessage) lastOddMessage).y(), 0));
+                                    if (CprDecoder.decodePosition(aim.x(), aim.y(), ((AirbornePositionMessage) lastOddMessage).x(), ((AirbornePositionMessage) lastOddMessage).y(), 0) != null){
+                                        ((AircraftStateSetter) setter).setPosition(CprDecoder.decodePosition(aim.x(), aim.y(), ((AirbornePositionMessage) lastOddMessage).x(), ((AirbornePositionMessage) lastOddMessage).y(), 0));
+                                    }
                                 }
                                 break;
                             case 1:
                                 if ((((aim.timeStampNs() - lastPairMessage.timeStampNs()) / 1000000000.) <= 10)) {
-                                    ((AircraftStateSetter) setter).setPosition(CprDecoder.decodePosition(((AirbornePositionMessage) lastPairMessage).x(), ((AirbornePositionMessage) lastPairMessage).y(), aim.x(), aim.y(), 1));
+                                    if (CprDecoder.decodePosition(((AirbornePositionMessage) lastPairMessage).x(), ((AirbornePositionMessage) lastPairMessage).y(), aim.x(), aim.y(), 1) != null){
+                                        ((AircraftStateSetter) setter).setPosition(CprDecoder.decodePosition(((AirbornePositionMessage) lastPairMessage).x(), ((AirbornePositionMessage) lastPairMessage).y(), aim.x(), aim.y(), 1));
+                                    }
                                 }
                                 break;
                         }
                     }
-                } catch (IllegalArgumentException e) {}
+                } catch (IllegalArgumentException e) {((AircraftStateSetter) setter).setPosition(new GeoPos((int)Double.NaN, (int)Double.NaN));}
                 break;
             //if the message is an identification message, set the category and the callSign of the plane :
             case AircraftIdentificationMessage aim:
+                ((AircraftStateSetter) setter).setLastMessageTimeStampNs(aim.timeStampNs());
                 ((AircraftStateSetter) setter).setCategory(aim.category());
                 ((AircraftStateSetter) setter).setCallSign(aim.callSign());
                 break;
