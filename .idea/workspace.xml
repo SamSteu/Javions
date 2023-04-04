@@ -3,27 +3,18 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal$1MessageAndCallSign.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal$1MessageAndCategory.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/CprDecoderTestFinal.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/RawMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/RawMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftIdentificationMessageTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftIdentificationMessageTestFinal.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/CprDecoderTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/CprDecoderTestFinal.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/RawMessageTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/RawMessageTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/AdsbDemodulator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/AdsbDemodulator.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerComputer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerComputer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/demodulation/AdsbDemodulatorTestFinal$RawMessageData.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/demodulation/AdsbDemodulatorTestFinal.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/ch/epfl/javions/demodulation/PowerWindowTestFinal.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerComputer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerComputer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/demodulation/AdsbDemodulatorTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/demodulation/AdsbDemodulatorTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/demodulation/PowerComputerTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/demodulation/PowerComputerTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/demodulation/PowerWindowTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/demodulation/PowerWindowTestFinal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,7 +58,22 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.RawMessageTestFinal">
+  <component name="RunManager" selected="JUnit.SamplesDecoderTestFinal">
+    <configuration name="AdsbDemodulatorTestFinal (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.AdsbDemodulatorTestFinal" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true" />
     <configuration name="AircraftStateAccumulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
@@ -84,76 +90,62 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AircraftStateAccumulatorTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="PowerComputerTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
+          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.AircraftStateAccumulatorTestFinal" />
+      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.PowerComputerTestFinal" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CallSignTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="PowerComputerTestFinal.powerComputerReadBatchWorksOnGivenSamples" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.CallSignTestFinal" />
+      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.PowerComputerTestFinal" />
+      <option name="METHOD_NAME" value="powerComputerReadBatchWorksOnGivenSamples" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PowerWindowTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.PowerWindowTestFinal" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CprDecoderTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="SamplesDecoderTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
+          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.CprDecoderTestFinal" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="MessageParserTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.MessageParserTestFinal" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RawMessageTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.RawMessageTestFinal" />
+      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.SamplesDecoderTestFinal" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -161,11 +153,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.RawMessageTestFinal" />
-        <item itemvalue="JUnit.MessageParserTestFinal" />
-        <item itemvalue="JUnit.CprDecoderTestFinal" />
-        <item itemvalue="JUnit.CallSignTestFinal" />
-        <item itemvalue="JUnit.AircraftStateAccumulatorTestFinal" />
+        <item itemvalue="JUnit.SamplesDecoderTestFinal" />
+        <item itemvalue="JUnit.PowerWindowTestFinal" />
+        <item itemvalue="JUnit.AdsbDemodulatorTestFinal (1)" />
+        <item itemvalue="JUnit.PowerComputerTestFinal" />
+        <item itemvalue="JUnit.PowerComputerTestFinal.powerComputerReadBatchWorksOnGivenSamples" />
       </list>
     </recent_temporary>
   </component>
@@ -195,16 +187,6 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftDatabase.java</url>
-          <line>30</line>
-          <option name="timeStamp" value="19" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/aircraft/AircraftDatabaseTest.java</url>
-          <line>20</line>
-          <option name="timeStamp" value="21" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/test/ch/epfl/javions/demodulation/PowerComputerTest.java</url>
           <line>23</line>
           <option name="timeStamp" value="77" />
@@ -231,7 +213,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java</url>
-          <line>120</line>
+          <line>123</line>
           <option name="timeStamp" value="154" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -273,6 +255,16 @@
           <url>file://$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftStateAccumulatorTestFinal.java</url>
           <line>174</line>
           <option name="timeStamp" value="212" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/aircraft/AircraftDatabaseTest.java</url>
+          <line>18</line>
+          <option name="timeStamp" value="214" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/test/ch/epfl/test/aircraft/AircraftDescriptionTestFinal.java</url>
+          <line>18</line>
+          <option name="timeStamp" value="215" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

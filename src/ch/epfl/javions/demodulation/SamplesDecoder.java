@@ -9,6 +9,7 @@ package ch.epfl.javions.demodulation;
  */
 
 import ch.epfl.javions.Bits;
+import ch.epfl.javions.Preconditions;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -25,10 +26,7 @@ public final class SamplesDecoder {
      */
     public SamplesDecoder(InputStream stream, int batchsize){
         Objects.requireNonNull(stream);
-        if (batchsize <= 0){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!(batchsize <= 0));
         octetList = new byte[batchsize * 2];
         this.stream = stream;
         size = batchsize;
@@ -42,10 +40,7 @@ public final class SamplesDecoder {
      * the constructor argument
      */
     public int readBatch(short[] batch) throws IOException {
-        if (batch.length != size){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!(batch.length != size));
 
         //store the number of bytes that have been read in numberByteRead
         //The store the bytes needed in octetList :

@@ -1,6 +1,7 @@
-package ch.epfl.test.ch.epfl.javions.demodulation;
+package ch.epfl.test.demodulation;
 
 import ch.epfl.javions.demodulation.PowerWindow;
+import ch.epfl.test.demodulation.PowerComputerTestFinal;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;

@@ -1,4 +1,4 @@
-package ch.epfl.test.ch.epfl.javions.demodulation;
+package ch.epfl.test.demodulation;
 
 import ch.epfl.javions.demodulation.SamplesDecoder;
 import org.junit.jupiter.api.Test;

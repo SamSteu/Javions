@@ -26,10 +26,10 @@ public final class AdsbDemodulator {
     private int actualSum2 = 0;
     private boolean messageAlreadyRead = false;
     private InputStream stream;
+    private byte[] totalMessage = new byte[14];     //raw message in it
 
     /**
-     *
-     * @param samplesStream
+     * @param samplesStream input stream
      * @throws IOException
      */
     public AdsbDemodulator(InputStream samplesStream) throws IOException {
@@ -37,6 +37,10 @@ public final class AdsbDemodulator {
         stream = samplesStream;
     }
 
+    /**
+     * @return the next valid rawMessage
+     * @throws IOException
+     */
     public RawMessage nextMessage() throws IOException{
         if (messageAlreadyRead){
             window.advanceBy(window.size());
@@ -68,7 +72,6 @@ public final class AdsbDemodulator {
                 }
             }
             //find the first octet :
-            byte[] totalMessage = new byte[14];
             int actualIndex = 0;
             byte firstByte = 0;
             //We search the 8 first bits :

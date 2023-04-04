@@ -8,6 +8,8 @@ package ch.epfl.javions.demodulation;
  *	Date:        06.03.2023
  */
 
+import ch.epfl.javions.Preconditions;
+
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -27,10 +29,7 @@ public final class PowerComputer {
      * @throws IllegalArgumentException if the batchsize is not a multiple of 8 or if the batchsize is negative
      */
     public PowerComputer(InputStream stream, int batchsize) throws IOException {
-        if ((batchsize % 8 != 0) || (batchsize <= 0)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((batchsize % 8 != 0) || (batchsize <= 0)));
         powerOctetList = new short[batchsize * 2];      //creates a list of size 2 times the batchsize to store the decoded octets
         decoder = new SamplesDecoder(stream, batchsize * 2);
         decoderBatchRead = decoder.readBatch(powerOctetList);      //store the decoded octets in powerOctetList
@@ -45,10 +44,7 @@ public final class PowerComputer {
      * @throws IllegalArgumentException if the batch list is not equal to the batchsize put in constructor argument
      */
     public int readBatch(int[] batch) throws IOException{
-        if (batch.length != powerOctetList.length / 2){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!(batch.length != powerOctetList.length / 2));
         //First 4 batch elements :
         if (!readBatchOnce){
             readBatchOnce = true;
@@ -62,8 +58,8 @@ public final class PowerComputer {
             eightLastBatch[indexEight] = powerOctetList[indexEight];
             eightLastBatch[indexEight + 1] = powerOctetList[indexEight + 1];
             //do the power calculation :
-            batch[batchIndex] = (int)(Math.pow(eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6], 2) +
-                    Math.pow(eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7], 2));
+            batch[batchIndex] = (int)(((eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6]) * (eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6])) +
+                    ((eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7]) * (eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7])));
             numberOfBatchPlaced++;
             indexEight += 2;        //we add 2 because we put 2 elements in the 8 length list and we don't want override
             batchIndex++;
@@ -80,8 +76,8 @@ public final class PowerComputer {
                 add++;
             }
             //calculation for the new batch element :
-            batch[actualBatchIndex] = (int)(Math.pow(eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6], 2) +
-                    Math.pow(eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7], 2));
+            batch[actualBatchIndex] = (int)(((eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6]) * (eightLastBatch[0] - eightLastBatch[2] + eightLastBatch[4] - eightLastBatch[6])) +
+                    ((eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7]) * (eightLastBatch[1] - eightLastBatch[3] + eightLastBatch[5] - eightLastBatch[7])));
             numberOfBatchPlaced++;
             actualBatchIndex++;
             lastIndex += 2;     //we want to shift the 8 length list 2 elements to the right

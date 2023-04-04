@@ -1,5 +1,6 @@
-package ch.epfl.javions.demodulation;
+package ch.epfl.test.demodulation;
 
+import ch.epfl.javions.demodulation.AdsbDemodulator;
 import ch.epfl.test.TestRandomizer;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;

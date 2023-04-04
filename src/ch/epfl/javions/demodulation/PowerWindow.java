@@ -8,6 +8,9 @@ package ch.epfl.javions.demodulation;
  *	Date:        06.03.2023
  */
 
+import ch.epfl.javions.Preconditions;
+
+import javax.naming.ldap.PagedResultsControl;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -30,10 +33,7 @@ public final class PowerWindow {
      * @throws IllegalArgumentException if windowSize is negative or if it is bigger than 2^16
      */
     public PowerWindow(InputStream stream, int windowSize) throws IOException {
-        if ((windowSize <= 0) || (windowSize > Math.scalb(1, 16))){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((windowSize <= 0) || (windowSize > Math.scalb(1, 16))));
         pairList = new int[(int)(Math.scalb(1, 16))];
         oddList = new int[(int)(Math.scalb(1, 16))];
         power = new PowerComputer(stream, (int)Math.scalb(1, 16));
@@ -67,10 +67,7 @@ public final class PowerWindow {
      * of the window
      */
     public int get(int i){
-        if ((i < 0) || (i >= size)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((i < 0) || (i >= size)));
         //if the window is on one list :
         if (!(startIndex + i >= pairList.length)){
             if (pairListIsActualList){
@@ -139,10 +136,7 @@ public final class PowerWindow {
      * @throws IllegalArgumentException is the offset is negative
      */
     public void advanceBy(int offset) throws IOException {
-        if (offset < 0){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!(offset < 0));
         //use advance "offset" times :
         for (int i = 0; i < offset; i++) {
             if (i == offset - 5){

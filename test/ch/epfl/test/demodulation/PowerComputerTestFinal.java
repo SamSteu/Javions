@@ -1,4 +1,4 @@
-package ch.epfl.test.ch.epfl.javions.demodulation;
+package ch.epfl.test.demodulation;
 
 import ch.epfl.javions.demodulation.PowerComputer;
 import org.junit.jupiter.api.Test;
@@ -11,7 +11,7 @@ import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PowerComputerTestFinal {
+public class PowerComputerTestFinal {
     //<editor-fold desc="Test data">
     // The given samples.bin file, base64-encoded
     static final String SAMPLES_BIN_BASE64 = """
