@@ -9,6 +9,7 @@ package ch.epfl.javions.adsb;
  */
 
 import ch.epfl.javions.Bits;
+import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.Units;
 import ch.epfl.javions.aircraft.IcaoAddress;
 
@@ -26,10 +27,7 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
      */
     public AirborneVelocityMessage{
         Objects.requireNonNull(icaoAddress);
-        if ((timeStampNs < 0) || (speed < 0) || (trackOrHeading < 0)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((timeStampNs < 0) || (speed < 0) || (trackOrHeading < 0)));
     }
 
     /**

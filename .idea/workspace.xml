@@ -3,28 +3,27 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftStateAccumulator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftStateAccumulator.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AirborneVelocityMessageTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AirborneVelocityMessageTest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftStateAccumulatorTest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/demodulation/PowerComputerTestFinal.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/demodulation/PowerWindowTestFinal.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/demodulation/SamplesDecoderTestFinal.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions_tests_4.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions_tests_5.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal$1MessageAndCallSign.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal$1MessageAndCategory.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/javions/adsb/CprDecoderTestFinal.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirborneVelocityMessageTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions_tests_4.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions_tests_5.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/AirbornePositionMessageTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/AircraftIdentificationMessageTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/CprDecoderTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/adsb/RawMessageTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/AdsbDemodulatorTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/PowerComputerTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/PowerWindowTestFinal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/ch/epfl/javions/demodulation/SamplesDecoderTestFinal.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/RawMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/RawMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftIdentificationMessageTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftIdentificationMessageTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/CprDecoderTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/CprDecoderTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/RawMessageTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/RawMessageTestFinal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,23 +67,8 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.MessageParserTestFinal">
+  <component name="RunManager" selected="JUnit.RawMessageTestFinal">
     <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true" />
-    <configuration name="AirborneVelocityMessageTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.AirborneVelocityMessageTestFinal" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="AircraftStateAccumulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
@@ -115,23 +99,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AircraftStateAccumulatorTestFinal.aircraftStateAccumulatorCorrectlyHandlesLatitudeBandChange" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CallSignTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.AircraftStateAccumulatorTestFinal" />
-      <option name="METHOD_NAME" value="aircraftStateAccumulatorCorrectlyHandlesLatitudeBandChange" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.CallSignTestFinal" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AircraftStateAccumulatorTestFinal.aircraftStateAccumulatorUpdateUpdatesAltitudeButNotPositionWhenMessagesTooFarApart" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CprDecoderTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
@@ -140,9 +123,8 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.AircraftStateAccumulatorTestFinal" />
-      <option name="METHOD_NAME" value="aircraftStateAccumulatorUpdateUpdatesAltitudeButNotPositionWhenMessagesTooFarApart" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.CprDecoderTestFinal" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -162,13 +144,28 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="RawMessageTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.test.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.test.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.adsb.RawMessageTestFinal" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.RawMessageTestFinal" />
         <item itemvalue="JUnit.MessageParserTestFinal" />
-        <item itemvalue="JUnit.AirborneVelocityMessageTestFinal" />
+        <item itemvalue="JUnit.CprDecoderTestFinal" />
+        <item itemvalue="JUnit.CallSignTestFinal" />
         <item itemvalue="JUnit.AircraftStateAccumulatorTestFinal" />
-        <item itemvalue="JUnit.AircraftStateAccumulatorTestFinal.aircraftStateAccumulatorCorrectlyHandlesLatitudeBandChange" />
-        <item itemvalue="JUnit.AircraftStateAccumulatorTestFinal.aircraftStateAccumulatorUpdateUpdatesAltitudeButNotPositionWhenMessagesTooFarApart" />
       </list>
     </recent_temporary>
   </component>

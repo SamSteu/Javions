@@ -10,6 +10,7 @@ package ch.epfl.javions.adsb;
 
 import ch.epfl.javions.ByteString;
 import ch.epfl.javions.Crc24;
+import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.aircraft.IcaoAddress;
 
 public record RawMessage(long timeStampNs, ByteString bytes) {
@@ -21,10 +22,7 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      * @throws IllegalArgumentException if the time is negative or if the size of the messsage is not equal to 14
      */
     public RawMessage{
-        if ((timeStampNs < 0) || (bytes.size() != LENGTH)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((timeStampNs < 0) || (bytes.size() != LENGTH)));
     }
 
     /**
@@ -36,10 +34,7 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      * @throws IllegalArgumentException if the time is negative or if there isn't 14 bytes in the byteList
      */
     public static RawMessage of(long timeStampNs, byte[] bytesList){
-        if ((timeStampNs < 0) || (bytesList.length != LENGTH)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((timeStampNs < 0) || (bytesList.length != LENGTH)));
         Crc24 crc = new Crc24(Crc24.GENERATOR);
         if (crc.crc(bytesList) != 0){
             return null;

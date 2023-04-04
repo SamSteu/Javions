@@ -1,6 +1,9 @@
-package ch.epfl.javions.adsb;
+package ch.epfl.test.adsb;
 
 import ch.epfl.javions.Crc24;
+import ch.epfl.javions.adsb.AircraftIdentificationMessage;
+import ch.epfl.javions.adsb.CallSign;
+import ch.epfl.javions.adsb.RawMessage;
 import ch.epfl.javions.aircraft.IcaoAddress;
 import org.junit.jupiter.api.Test;
 

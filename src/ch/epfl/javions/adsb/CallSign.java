@@ -8,20 +8,19 @@ package ch.epfl.javions.adsb;
  *	Date:        26.02.2023
  */
 
+import ch.epfl.javions.Preconditions;
+
 import java.util.regex.Pattern;
 
 public record CallSign(String string) {
-    private static Pattern numPattern = Pattern.compile("[A-Z0-9 ]{0,8}");
+    private final static Pattern numPattern = Pattern.compile("[A-Z0-9 ]{0,8}");
 
     /**
      * @param string of the callSign
      * @throws IllegalArgumentException if the string doesn't matches the regex
      */
     public CallSign {
-        if (!numPattern.matcher(string).matches()) {
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(numPattern.matcher(string).matches());
     }
     public String toString(){return string;}
 }

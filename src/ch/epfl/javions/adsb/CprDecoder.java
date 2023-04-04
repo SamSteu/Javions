@@ -10,6 +10,7 @@ package ch.epfl.javions.adsb;
 
 
 import ch.epfl.javions.GeoPos;
+import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.Units;
 
 import java.nio.channels.IllegalChannelGroupException;
@@ -29,10 +30,8 @@ public class CprDecoder {
      * @throws IllegalArgumentException if most recent is not equal to 0 or 1
      */
     public static GeoPos decodePosition(double x0, double y0, double x1, double y1, int mostRecent) {
-        if ((mostRecent != 0) && (mostRecent != 1)) {
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((mostRecent != 0) && (mostRecent != 1)));
+
         int zoneLatitude = (int) Math.rint(y0 * 59 - y1 * 60);
         int zoneLatitudePair = 0;
         int zoneLatitudeImpair = 0;

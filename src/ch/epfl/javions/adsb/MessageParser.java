@@ -7,6 +7,11 @@ package ch.epfl.javions.adsb;
 
 public class MessageParser {
     private MessageParser(){}
+
+    /**
+     * @param rawMessage to test
+     * @return the good message type
+     */
     public static Message parse(RawMessage rawMessage){
         if (AircraftIdentificationMessage.of(rawMessage) != null){
             return AircraftIdentificationMessage.of(rawMessage);

@@ -1,6 +1,7 @@
-package ch.epfl.javions.adsb;
+package ch.epfl.test.adsb;
 
 import ch.epfl.javions.ByteString;
+import ch.epfl.javions.adsb.RawMessage;
 import ch.epfl.javions.aircraft.IcaoAddress;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;

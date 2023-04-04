@@ -9,6 +9,7 @@ package ch.epfl.javions.adsb;
  */
 
 import ch.epfl.javions.Bits;
+import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.Units;
 import ch.epfl.javions.aircraft.IcaoAddress;
 
@@ -29,10 +30,7 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
      */
     public AirbornePositionMessage{
         Objects.requireNonNull(icaoAddress);
-        if ((timeStampNs < 0) || ((parity != 0) && (parity != 1)) || (x < 0) || (x >= 1) || (y < 0) || (y >= 1)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!((timeStampNs < 0) || ((parity != 0) && (parity != 1)) || (x < 0) || (x >= 1) || (y < 0) || (y >= 1)));
     }
 
     /**

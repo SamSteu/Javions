@@ -1,5 +1,6 @@
-package ch.epfl.javions.adsb;
+package ch.epfl.test.adsb;
 
+import ch.epfl.javions.adsb.CprDecoder;
 import org.junit.jupiter.api.Test;
 
 import static java.lang.Math.scalb;

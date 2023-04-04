@@ -10,6 +10,7 @@ package ch.epfl.javions.adsb;
 
 import ch.epfl.javions.Bits;
 import ch.epfl.javions.ByteString;
+import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.aircraft.AircraftData;
 import ch.epfl.javions.aircraft.IcaoAddress;
 
@@ -19,6 +20,14 @@ import java.util.Map;
 import java.util.Objects;
 
 public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAddress, int category, CallSign callSign) implements Message {
+    //Map to get the good values for the callSign :
+    private final static Map<Integer, String> wordDictionnary = new HashMap<Integer, String>(){{
+        put(1, "A");put(2, "B");put(3, "C");put(4, "D");put(5, "E");put(6, "F");put(7, "G");put(8, "H");put(9, "I");
+        put(10, "J");put(11, "K");put(12, "L");put(13, "M");put(14, "N");put(15, "O");put(16, "P");put(17, "Q");put(18, "R");
+        put(19, "S");put(20, "T");put(21, "U");put(22, "V");put(23, "W");put(24, "X");put(25, "Y");put(26, "Z");put(48, "0");
+        put(49, "1");put(50, "2");put(51, "3");put(52, "4");put(53, "5");put(54, "6");put(55, "7");put(56, "8");put(57, "9");
+        put(32, " ");
+    }};
     /**
      * @param timeStampNs : time of the message
      * @param icaoAddress : ICAO address of the plane
@@ -30,10 +39,7 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
     public AircraftIdentificationMessage{
         Objects.requireNonNull(icaoAddress);
         Objects.requireNonNull(callSign);
-        if (timeStampNs < 0){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!(timeStampNs < 0));
     }
 
     /**
@@ -45,14 +51,6 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
         if ((rawMessage.typeCode() != 1) && (rawMessage.typeCode() != 2) && (rawMessage.typeCode() != 3) && (rawMessage.typeCode() != 4)){
             return null;
         }
-        //Map to get the good values for the callSign :
-        Map<Integer, String> wordDictionnary = new HashMap<Integer, String>(){{
-            put(1, "A");put(2, "B");put(3, "C");put(4, "D");put(5, "E");put(6, "F");put(7, "G");put(8, "H");put(9, "I");
-            put(10, "J");put(11, "K");put(12, "L");put(13, "M");put(14, "N");put(15, "O");put(16, "P");put(17, "Q");put(18, "R");
-            put(19, "S");put(20, "T");put(21, "U");put(22, "V");put(23, "W");put(24, "X");put(25, "Y");put(26, "Z");put(48, "0");
-            put(49, "1");put(50, "2");put(51, "3");put(52, "4");put(53, "5");put(54, "6");put(55, "7");put(56, "8");put(57, "9");
-            put(32, " ");
-        }};
         //create the callSign string :
         String callSignMessage = "";
         for (int i = 42 ; i  >= 0 ; i -= 6){
