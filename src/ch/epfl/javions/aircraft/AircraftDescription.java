@@ -8,14 +8,13 @@ package ch.epfl.javions.aircraft;
  *	Date:        26.02.2023
  */
 
+import ch.epfl.javions.Preconditions;
+
 import java.util.regex.Pattern;
 
 public record AircraftDescription(String string) {
-    private static Pattern numPattern = Pattern.compile("[ABDGHLPRSTV-][0123468][EJPT-]");
+    private final static Pattern numPattern = Pattern.compile("[ABDGHLPRSTV-][0123468][EJPT-]");
     public AircraftDescription {
-        if (!numPattern.matcher(string).matches() && string != "") {
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument((numPattern.matcher(string).matches()) || (string == ""));
     }
 }

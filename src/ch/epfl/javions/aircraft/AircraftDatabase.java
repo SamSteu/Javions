@@ -18,11 +18,20 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 public final class AircraftDatabase {
     private String fileName;
 
+    /**
+     * @param fileName to read
+     * @throws NullPointerException if fileName is null
+     */
     public AircraftDatabase(String fileName) {
         Objects.requireNonNull(fileName);
         this.fileName = fileName;
     }
 
+    /**
+     * @param address of the plane to search
+     * @return the AircraftData of the plane with the icao address
+     * @throws IOException
+     */
     public AircraftData get(IcaoAddress address) throws IOException {
         String aircraftFile = getClass().getResource("/" + fileName.split("/", -1)[fileName.split("/", -1).length - 1]).getFile();
         aircraftFile = URLDecoder.decode(aircraftFile, UTF_8);

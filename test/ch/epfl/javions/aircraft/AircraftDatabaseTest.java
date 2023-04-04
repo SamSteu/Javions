@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AircraftDatabaseTest {
     private AircraftDatabase getDatabase() {
         // Try to get the database from the resources
-        var aircraftResourceUrl = getClass().getResource("/aircraft.zip");
+        var aircraftResourceUrl = getClass().getResource("/resources/aircraft.zip");
         if (aircraftResourceUrl != null)
             return new AircraftDatabase(URLDecoder.decode(aircraftResourceUrl.getFile(), UTF_8));
 

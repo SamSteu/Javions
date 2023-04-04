@@ -8,14 +8,13 @@ package ch.epfl.javions.aircraft;
  *	Date:        26.02.2023
  */
 
+import ch.epfl.javions.Preconditions;
+
 import java.util.regex.Pattern;
 
 public record IcaoAddress(String string) {
-    private static Pattern numPattern = Pattern.compile(	"[0-9A-F]{6}");
+    private final static Pattern numPattern = Pattern.compile(	"[0-9A-F]{6}");
     public IcaoAddress{
-        if (!numPattern.matcher(string).matches() || string == ""){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(!(!numPattern.matcher(string).matches() || string == ""));
     }
     public String getString(){return string;}}
