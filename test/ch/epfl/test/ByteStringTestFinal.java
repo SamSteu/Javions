@@ -2,13 +2,14 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
+import ch.epfl.javions.ByteString;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ByteStringTest {
+class ByteStringTestFinal {
     @Test
     void byteStringOfHexadecimalStringThrowsIfStringHasOddSize() {
         assertThrows(IllegalArgumentException.class, () -> ByteString.ofHexadecimalString("1"));

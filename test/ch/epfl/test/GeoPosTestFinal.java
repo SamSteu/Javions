@@ -2,20 +2,22 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
+import ch.epfl.javions.GeoPos;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class GeoPosTest {
+class GeoPosTestFinal {
     private static final double DELTA = 1e-7;
 
     @Test
     void geoPosIsValidLatitudeT32WorksOnPowersOfTwo() {
         for (var i = 0; i <= 30; i += 1) {
             var twoToTheI = 1 << i;
-            assertTrue(GeoPos.isValidLatitudeT32(twoToTheI));
+            Assertions.assertTrue(GeoPos.isValidLatitudeT32(twoToTheI));
             assertTrue(GeoPos.isValidLatitudeT32(-twoToTheI));
         }
         assertFalse(GeoPos.isValidLatitudeT32(1 << 31));

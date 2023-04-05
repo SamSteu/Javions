@@ -17,12 +17,9 @@ public class Bits {
      * @return the extracted bits from start to start + size
      */
     public static int extractUInt(long value, int start, int size){
+        Preconditions.checkArgument(!((size <= 0) || (size >= Integer.SIZE)));
         if ((start + size > Long.SIZE) || (start < 0)){
             IndexOutOfBoundsException e = new IndexOutOfBoundsException();
-            throw e;
-        }
-        else if ((size <= 0) || (size >= Integer.SIZE)){
-            IllegalArgumentException e = new IllegalArgumentException();
             throw e;
         }
         else{

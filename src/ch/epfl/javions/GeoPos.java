@@ -13,10 +13,7 @@ public record GeoPos(int longitudeT32, int latitudeT32){
      * @throws IllegalArgumentException if the latitude is not between -2 * 10^30 and 2 * 10^30
      */
     public GeoPos{
-        if (!isValidLatitudeT32(latitudeT32)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
+        Preconditions.checkArgument(isValidLatitudeT32(latitudeT32));
     }
 
     /**

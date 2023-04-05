@@ -1,5 +1,6 @@
-package ch.epfl.javions;
+package ch.epfl.test;
 
+import ch.epfl.javions.Crc24;
 import org.junit.jupiter.api.Test;
 
 import java.util.HexFormat;

@@ -2,20 +2,18 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
+import ch.epfl.javions.Math2;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 
-/*
 import static ch.epfl.test.TestRandomizer.RANDOM_ITERATIONS;
 import static ch.epfl.test.TestRandomizer.newRandom;
 import static org.junit.jupiter.api.Assertions.*;
 
-class Math2Test {
+class Math2TestFinal {
     private static final double DELTA = 1e-7;
 
 
@@ -26,7 +24,7 @@ class Math2Test {
             var min = rng.nextInt(-100_000, 100_000);
             var max = min + rng.nextInt(100_000);
             var v = min - rng.nextInt(500);
-            assertEquals(min, Math2.clamp(min, v, max));
+            Assertions.assertEquals(min, Math2.clamp(min, v, max));
         }
     }
 
@@ -74,4 +72,4 @@ class Math2Test {
         var expected5 = -1.0379112743027366;
         assertEquals(expected5, actual5, DELTA);
     }
-}*/
+}

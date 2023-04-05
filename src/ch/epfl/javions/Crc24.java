@@ -11,7 +11,7 @@ package ch.epfl.javions;
 import java.util.Collections;
 
 public final class Crc24 {
-    public static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
+    public final static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
     private int generator;
     private static byte[] bigTable = new byte[256];
     public final static int N = 24;
@@ -19,6 +19,12 @@ public final class Crc24 {
         this.generator = generator;
         bigTable = buildTable(generator).clone();
     }
+
+    /**
+     * @param generator used to check crc
+     * @param octets to apply crc
+     * @return the crc of the octets using the generator
+     */
     private static int crc_bitwise(int generator, byte[] octets){
         int[] table = {0, generator};
         //crc algo on non-0 :

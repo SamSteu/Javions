@@ -2,17 +2,14 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
+import ch.epfl.javions.Units;
 import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class UnitsTest {
+class UnitsTestFinal {
     private static final double DELTA = 1e-7;
 
 

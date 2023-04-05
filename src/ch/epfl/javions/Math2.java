@@ -12,10 +12,7 @@ package ch.epfl.javions;
 final public class Math2 {
     private Math2(){}
     public static int clamp(int min, int v, int max){
-        if (min > max){
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException();
-            throw illegalArgumentException;
-        }
+        Preconditions.checkArgument(!(min > max));
         if (v <= min){return min;}
         else if (v >= max){return max;}
         else return v;

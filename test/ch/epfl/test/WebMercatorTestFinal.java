@@ -2,7 +2,7 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
 import ch.epfl.javions.WebMercator;
 import org.junit.jupiter.api.AfterAll;
@@ -13,7 +13,7 @@ import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class WebMercatorTest {
+class WebMercatorTestFinal {
 
     private static final double DELTA = 1e-7;
 

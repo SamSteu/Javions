@@ -2,13 +2,14 @@
  *	Author:      Samuel Steullet
  *	Date:
  */
-package ch.epfl.javions;
+package ch.epfl.test;
 
+import ch.epfl.javions.Bits;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BitsTest {
+class BitsTestFinal {
     @Test
     void bitsExtractUIntThrowsIfSizeIsInvalid() {
         assertThrows(IllegalArgumentException.class, () -> Bits.extractUInt(0, 0, -1));

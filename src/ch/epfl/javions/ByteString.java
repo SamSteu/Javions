@@ -23,7 +23,6 @@ public final class ByteString {
      * @return the convertion of the HexString into octet
      */
     public static ByteString ofHexadecimalString(String HexString){
-        //Test si les exceptions fonctionnent ----------------------------
         HexFormat hexStringFormat = HexFormat.of().withUpperCase();
         return new ByteString(hexStringFormat.parseHex(HexString));
     }
@@ -40,7 +39,7 @@ public final class ByteString {
      * @return the octet at the index in the byteList
      */
     public int byteAt(int index){
-        if ((index < 0) || (index >= 8)){
+        if ((index < 0) || (index >= byteList.length)){
             IndexOutOfBoundsException e = new IndexOutOfBoundsException();
             throw e;
         }
@@ -55,11 +54,8 @@ public final class ByteString {
      */
     public long bytesInRange(int fromIndex, int toIndex){
         Objects.checkFromToIndex(fromIndex, toIndex, byteList.length);
-        if ((toIndex - fromIndex) > (Long.SIZE / 8)){
-            IllegalArgumentException e = new IllegalArgumentException();
-            throw e;
-        }
-        int compteur = toIndex - fromIndex - 1; //-1?
+        Preconditions.checkArgument(!((toIndex - fromIndex) > (Long.SIZE / 8)));
+        int compteur = toIndex - fromIndex - 1;
         long retour = 0;
         for (int i = fromIndex; i < toIndex; i++) {
             long inter = Byte.toUnsignedLong(byteList[i]);
@@ -69,7 +65,6 @@ public final class ByteString {
         }
         return retour;
     }
-    //Utiliser equals de Array au lieu?--------------------
     public boolean equals(Object obj0){
         if (obj0 instanceof ByteString obj){
             if (size() == obj.size()){
