@@ -3,8 +3,35 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Crc24.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Bits.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Bits.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/ByteString.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/ByteString.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Crc24.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Crc24.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/GeoPos.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/GeoPos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Math2.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Math2.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Preconditions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Preconditions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Units.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Units.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/WebMercator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/WebMercator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirbornePositionMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AirborneVelocityMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftIdentificationMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateAccumulator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateSetter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateSetter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CallSign.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/CprDecoder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/Message.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/MessageParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/RawMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/RawMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftDatabase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftDescription.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftDescription.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftRegistration.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftRegistration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftTypeDesignator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/AircraftTypeDesignator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/IcaoAddress.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/IcaoAddress.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/WakeTurbulenceCategory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/aircraft/WakeTurbulenceCategory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerComputer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerComputer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/PowerWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/SamplesDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/demodulation/SamplesDecoder.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -203,7 +230,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/ch/epfl/javions/demodulation/AdsbDemodulator.java</url>
-          <line>123</line>
+          <line>125</line>
           <option name="timeStamp" value="154" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">

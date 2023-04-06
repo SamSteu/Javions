@@ -6,6 +6,8 @@ package ch.epfl.javions;
 /*
  *	Author:      Samuel Steullet
  *	Date:        26.02.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import java.util.ArrayList;
@@ -15,11 +17,16 @@ import java.util.List;
 public final class Crc24 {
     public final static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
     private int generator;
-    private static int[] bigTable = new int[256];
+    private static int[] BIG_TABLE = new int[256];
     public final static int N = 24;
+
+    /**
+     * builds the table used for optimized crc algorithm
+     * @param generator used for crc calculations
+     */
     public Crc24(int generator){
         this.generator = generator;
-        bigTable = buildTable(generator).clone();
+        BIG_TABLE = buildTable(generator).clone();
     }
 
     /**
@@ -45,47 +52,36 @@ public final class Crc24 {
 
 
     }
+
+    /**
+     * @param generator used in the crc calculations
+     * @param octets : list of octets representing the message
+     * @return the crc of the message
+     */
     private static int crc_octet(int generator, byte[] octets){
         long crc = 0;
         for (int i = 0; i < octets.length; i++) {
-            crc = ((crc << 8) | Byte.toUnsignedInt(octets[i])) ^ bigTable[Bits.extractUInt(crc, N - 8, 8)];
+            crc = ((crc << 8) | Byte.toUnsignedInt(octets[i])) ^ BIG_TABLE[Bits.extractUInt(crc, N - 8, 8)];
         }
         for (int i = 0; i < 3; i++) {
-            crc = (crc << 8) ^ bigTable[Bits.extractUInt(crc, N - 8, 8)];
+            crc = (crc << 8) ^ BIG_TABLE[Bits.extractUInt(crc, N - 8, 8)];
         }
         return Bits.extractUInt(crc, 0, N);
-
-
-
-        /*
-        byte[] newOctets = new byte[octets.length + 3];
-        for (int i = 0; i < octets.length; i++) {
-            newOctets[i] = octets[i];
-        }
-        long crc = 0;
-        for (int i = 0; i < newOctets.length; i++) {
-            long temp = ((crc << 8) | newOctets[i]);
-            System.out.println("index : " + i);
-            crc = temp ^ bigTable[Bits.extractUInt(temp, 8 * i, 8)];
-        }
-        return Bits.extractUInt(crc, 0, N);*/
-
-
-        /*
-        byte[] newOctets = new byte[octets.length + 3];
-        for (int i = 0; i < octets.length; i++) {
-            newOctets[i] = octets[i];
-        }
-        long crc = 0;
-        for (int i = 0; i < newOctets.length; i++) {
-            crc = ((crc << 8) | newOctets[i]) ^ bigTable[Bits.extractUInt(crc, 16, 8)];
-        }
-        return Bits.extractUInt(crc, 0, N);*/
     }
+
+    /**
+     * use the optimized octet by octet algorithm
+     * @param bytes : list of bytes that composes the message
+     * @return the crc of the message
+     */
     public int crc(byte[] bytes){
         return crc_octet(generator, bytes);
     }
 
+    /**
+     * @param generator used to calulate the crc
+     * @return the table used in the crc algorithm
+     */
     private static int[] buildTable(int generator){
         int[] table = new int[256];
         //we fill the table with numbers from 0-255 :

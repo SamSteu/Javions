@@ -6,6 +6,8 @@ package ch.epfl.javions;
 /*
  *	Author:      Samuel Steullet
  *	Date:        24.02.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import java.util.Arrays;
@@ -14,6 +16,11 @@ import java.util.Objects;
 
 public final class ByteString {
     private final byte[] byteList;
+
+    /**
+     * clones the bytes into the ByteString
+     * @param bytes that forms the byteString
+     */
     public ByteString(byte[] bytes){
         byteList = bytes.clone();
     }
@@ -65,6 +72,12 @@ public final class ByteString {
         }
         return retour;
     }
+
+    /**
+     * @param obj0 : object to test equallity
+     * @return true if the instance of this object is ByteString
+     */
+    @Override
     public boolean equals(Object obj0){
         if (obj0 instanceof ByteString obj){
             if (size() == obj.size()){
@@ -81,6 +94,7 @@ public final class ByteString {
     public int hashCode(){
         return Arrays.hashCode(byteList);
     }
+    @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
         for (byte b : byteList) {

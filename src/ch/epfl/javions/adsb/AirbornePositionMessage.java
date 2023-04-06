@@ -6,6 +6,8 @@ package ch.epfl.javions.adsb;
 /*
  *	Author:      Samuel Steullet
  *	Date:        16.03.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import ch.epfl.javions.Bits;
@@ -117,6 +119,7 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
     public IcaoAddress icaoAddress() {
         return icaoAddress;
     }
+    @Override
     public String toString(){
         return "AirbornePositionMessage[\n" +
                 "timeStampNs=" + timeStampNs + ",\n" +

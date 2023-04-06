@@ -6,6 +6,8 @@ package ch.epfl.javions.demodulation;
 /*
  *	Author:      Samuel Steullet
  *	Date:        06.03.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import ch.epfl.javions.Preconditions;
@@ -144,8 +146,5 @@ public final class PowerWindow {
             }
             advance();
         }
-    }
-    public int indexInParList(int index){
-        return pairList[index];
     }
 }

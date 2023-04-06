@@ -6,6 +6,8 @@ package ch.epfl.javions;
 /*
  *	Author:      Samuel Steullet
  *	Date:        24.02.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 public record GeoPos(int longitudeT32, int latitudeT32){
@@ -38,6 +40,7 @@ public record GeoPos(int longitudeT32, int latitudeT32){
     public double latitude(){
         return Units.convert(latitudeT32, Units.Angle.T32, Units.Angle.RADIAN);
     };
+    @Override
 
     public String toString(){
         return "(" + Units.convert(longitudeT32, Units.Angle.T32, Units.Angle.DEGREE) + "°, " +

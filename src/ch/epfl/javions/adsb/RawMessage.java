@@ -6,6 +6,8 @@ package ch.epfl.javions.adsb;
 /*
  *	Author:      Samuel Steullet
  *	Date:        10.03.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import ch.epfl.javions.ByteString;
@@ -93,6 +95,7 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
     public int typeCode(){
         return (bytes().byteAt(4) >>> 3) & 0b00011111;
     }
+    @Override
     public String toString(){
         return "RawMessage[timeStampNs=" + timeStampNs + ", bytes=" + bytes.toString() + "]";
     }

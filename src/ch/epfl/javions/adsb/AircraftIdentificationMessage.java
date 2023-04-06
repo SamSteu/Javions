@@ -6,6 +6,8 @@ package ch.epfl.javions.adsb;
 /*
  *	Author:      Samuel Steullet
  *	Date:        16.03.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import ch.epfl.javions.Bits;
@@ -21,7 +23,7 @@ import java.util.Objects;
 
 public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAddress, int category, CallSign callSign) implements Message {
     //Map to get the good values for the callSign :
-    private final static Map<Integer, String> wordDictionnary = new HashMap<Integer, String>(){{
+    private final static Map<Integer, String> WORD_DICTIONNARY = new HashMap<Integer, String>(){{
         put(1, "A");put(2, "B");put(3, "C");put(4, "D");put(5, "E");put(6, "F");put(7, "G");put(8, "H");put(9, "I");
         put(10, "J");put(11, "K");put(12, "L");put(13, "M");put(14, "N");put(15, "O");put(16, "P");put(17, "Q");put(18, "R");
         put(19, "S");put(20, "T");put(21, "U");put(22, "V");put(23, "W");put(24, "X");put(25, "Y");put(26, "Z");put(48, "0");
@@ -54,10 +56,10 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
         //create the callSign string :
         String callSignMessage = "";
         for (int i = 42 ; i  >= 0 ; i -= 6){
-            if (wordDictionnary.containsKey(Bits.extractUInt(rawMessage.payload(), i, 6))){
+            if (WORD_DICTIONNARY.containsKey(Bits.extractUInt(rawMessage.payload(), i, 6))){
                 //don't show the space characters :
-                if (wordDictionnary.get(Bits.extractUInt(rawMessage.payload(), i, 6)) != " "){
-                    callSignMessage += wordDictionnary.get(Bits.extractUInt(rawMessage.payload(), i, 6));
+                if (WORD_DICTIONNARY.get(Bits.extractUInt(rawMessage.payload(), i, 6)) != " "){
+                    callSignMessage += WORD_DICTIONNARY.get(Bits.extractUInt(rawMessage.payload(), i, 6));
                 }
             }
             //returns null if one of the key is invalid :
@@ -74,6 +76,7 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
     public IcaoAddress icaoAddress() {
         return icaoAddress;
     }
+    @Override
     public String toString(){
         return "AircraftIdentificationMessage[\n" +
                 "timeStampNs=" + timeStampNs + ",\n" +

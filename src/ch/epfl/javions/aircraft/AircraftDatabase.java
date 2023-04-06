@@ -6,6 +6,8 @@ package ch.epfl.javions.aircraft;
 /*
  *	Author:      Samuel Steullet
  *	Date:        26.02.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import java.io.*;
@@ -16,7 +18,7 @@ import java.util.zip.ZipFile;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class AircraftDatabase {
-    private String fileName;
+    private final String fileName;
 
     /**
      * @param fileName to read
