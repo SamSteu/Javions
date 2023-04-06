@@ -18,7 +18,8 @@ public final class Crc24 {
     public final static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
     private int generator;
     private static int[] BIG_TABLE = new int[256];
-    public final static int N = 24;
+    private final static int N = 24;
+    private static byte[] arbitrairySingleton = new byte[1];            //used to build the table
 
     /**
      * builds the table used for optimized crc algorithm
@@ -26,7 +27,7 @@ public final class Crc24 {
      */
     public Crc24(int generator){
         this.generator = generator;
-        BIG_TABLE = buildTable(generator).clone();
+        buildTable(generator);
     }
 
     /**
@@ -82,14 +83,11 @@ public final class Crc24 {
      * @param generator used to calulate the crc
      * @return the table used in the crc algorithm
      */
-    private static int[] buildTable(int generator){
-        int[] table = new int[256];
+    private static void buildTable(int generator){
         //we fill the table with numbers from 0-255 :
         for (int i = 0; i < 256; i++) {
-            byte[] arbitraryByteList = {(byte)i};
-            table[i] = crc_bitwise(generator, arbitraryByteList);
-            //System.out.println("i = " + i + " : " + table[i]);
+            arbitrairySingleton[0] = (byte)i;
+            BIG_TABLE[i] = crc_bitwise(generator, arbitrairySingleton);
         }
-        return table;
     }
 }
