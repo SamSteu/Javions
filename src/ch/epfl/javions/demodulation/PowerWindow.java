@@ -4,7 +4,7 @@
  */
 package ch.epfl.javions.demodulation;
 /*
- *	Author:      Samuel Steullet
+ *	Author:      Samuel Steullet, Dàniel Hliva
  *	Date:        06.03.2023
  *  Samuel Steullet SCIPER      363873
  *  Dàniel Hliva SCIPER         364034

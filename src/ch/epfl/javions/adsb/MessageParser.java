@@ -1,7 +1,7 @@
 
 package ch.epfl.javions.adsb;
 /*
- *	Author:      Samuel Steullet
+ *	Author:      Samuel Steullet, Dàniel Hliva
  *	Date:        28.03.2023
  *  Samuel Steullet SCIPER      363873
  *  Dàniel Hliva SCIPER         364034
