@@ -10,9 +10,7 @@ package ch.epfl.javions;
  *  Dàniel Hliva SCIPER         364034
  */
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public final class Crc24 {
     public final static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
@@ -86,7 +84,7 @@ public final class Crc24 {
     private static void buildTable(int generator){
         //we fill the table with numbers from 0-255 :
         for (int i = 0; i < 256; i++) {
-            arbitrairySingleton[0] = (byte)i;
+            arbitrairySingleton[0] = (byte) i;
             BIG_TABLE[i] = crc_bitwise(generator, arbitrairySingleton);
         }
     }

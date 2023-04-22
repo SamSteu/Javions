@@ -3,41 +3,10 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Bits.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Bits.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/ByteString.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/ByteString.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Crc24.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Crc24.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/GeoPos.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/GeoPos.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Math2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Math2.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Preconditions.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Preconditions.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Angle.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Angle.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Length.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Length.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Speed.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Speed.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Time.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Time.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/WebMercator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/WebMercator.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftStateAccumulator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftStateAccumulator.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/RawMessage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/RawMessage.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftData.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftData.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftDatabase.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftDatabase.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftDescription.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftDescription.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftRegistration.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftRegistration.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftTypeDesignator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftTypeDesignator.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/IcaoAddress.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/IcaoAddress.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/WakeTurbulenceCategory.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/WakeTurbulenceCategory.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/AdsbDemodulator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/AdsbDemodulator.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerComputer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerComputer.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerWindow.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/SamplesDecoder.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/SamplesDecoder.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/BitsTestFinal.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/BitsTestFinal.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Crc24.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Crc24.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/BitsTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/BitsTestFinal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +38,7 @@
   "keyToString": {
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "C:/Users/gubli/Bureau/EPFL/ba2/PPOO/ba2Series/serie7/SPRD",
+    "last_opened_file_path": "C:/Users/gubli/Bureau/programmation/minecraftSourceCode",
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0"
@@ -81,7 +50,20 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.AdsbDemodulatorTestFinal">
+  <component name="RunManager" selected="JUnit.BitsTestFinal.testDSD">
+    <configuration name="Submit" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.cs108.Submit" />
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.cs108.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="AdsbDemodulatorTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
@@ -92,6 +74,21 @@
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
       <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.AdsbDemodulatorTestFinal" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="mp3" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirbornePositionMessageTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -113,7 +110,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Crc24TestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="BitsTestFinal.testDSD" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
@@ -122,44 +119,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.test" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.Crc24TestFinal" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Crc24TestFinal.crc24CrcWorksOnAdsbMessages" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.test.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.Crc24TestFinal" />
-      <option name="METHOD_NAME" value="crc24CrcWorksOnAdsbMessages" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.BitsTestFinal" />
+      <option name="METHOD_NAME" value="testDSD" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="WebMercatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.WebMercatorTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="WebMercatorTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ch.epfl.test in mp3" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
@@ -168,19 +135,18 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="ch.epfl.test" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.WebMercatorTestFinal" />
-      <option name="TEST_OBJECT" value="class" />
+      <option name="TEST_OBJECT" value="package" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BitsTestFinal.testDSD" />
         <item itemvalue="JUnit.AdsbDemodulatorTestFinal" />
-        <item itemvalue="JUnit.Crc24TestFinal" />
-        <item itemvalue="JUnit.Crc24TestFinal.crc24CrcWorksOnAdsbMessages" />
-        <item itemvalue="JUnit.WebMercatorTestFinal" />
-        <item itemvalue="JUnit.WebMercatorTest" />
+        <item itemvalue="JUnit.ch.epfl.test in mp3" />
+        <item itemvalue="JUnit.AirbornePositionMessageTest" />
+        <item itemvalue="Application.Submit" />
       </list>
     </recent_temporary>
   </component>
