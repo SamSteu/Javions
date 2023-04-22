@@ -3,9 +3,6 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Crc24.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Crc24.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/BitsTestFinal.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/BitsTestFinal.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/Crc24.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/Crc24.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/BitsTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/BitsTestFinal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -38,10 +35,11 @@
   "keyToString": {
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "C:/Users/gubli/Bureau/programmation/minecraftSourceCode",
+    "last_opened_file_path": "C:/Users/gubli/Bureau/EPFL/ba2/PPOO/Javions/mp3",
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0"
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -50,7 +48,7 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.BitsTestFinal.testDSD">
+  <component name="RunManager" selected="JUnit.ch.epfl.test in mp3">
     <configuration name="Submit" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="ch.epfl.cs108.Submit" />
       <module name="mp3" />
@@ -142,9 +140,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.ch.epfl.test in mp3" />
         <item itemvalue="JUnit.BitsTestFinal.testDSD" />
         <item itemvalue="JUnit.AdsbDemodulatorTestFinal" />
-        <item itemvalue="JUnit.ch.epfl.test in mp3" />
         <item itemvalue="JUnit.AirbornePositionMessageTest" />
         <item itemvalue="Application.Submit" />
       </list>
@@ -153,7 +151,7 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="f12ec3fa-5d8c-4f10-9003-e40d3287ba65" name="Changes" comment="" />
+      <changelist id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="" />
       <created>1676963950013</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
