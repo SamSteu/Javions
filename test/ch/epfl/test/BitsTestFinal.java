@@ -22,7 +22,6 @@ class BitsTestFinal {
         assertThrows(IndexOutOfBoundsException.class, () -> Bits.extractUInt(0, -1, 1));
         assertThrows(IndexOutOfBoundsException.class, () -> Bits.extractUInt(0, 64, 1));
     }
-
     @Test
     void bitsExtractUIntCanExtractAllNibbles() {
         var v = 0xFEDCBA9876543210L;

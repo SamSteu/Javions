@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/mp3.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mp3.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/BitsTestFinal.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/mp3/ch/epfl/test/BitsTestFinal.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/BitsTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/BitsTestFinal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -37,9 +43,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "last_opened_file_path": "C:/Users/gubli/Bureau/EPFL/ba2/PPOO/Javions/mp3",
     "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "vcs.Subversion"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -48,13 +54,13 @@
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.ch.epfl.test in mp3">
-    <configuration name="Submit" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.cs108.Submit" />
+  <component name="RunManager" selected="Application.TextUI">
+    <configuration name="TextUI" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.TextUI" />
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.cs108.*" />
+          <option name="PATTERN" value="ch.epfl.javions.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -77,33 +83,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="mp3" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AirbornePositionMessageTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="AirbornePositionMessageTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true" />
-    <configuration name="AircraftStateAccumulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="AircraftStateManagerTest.littleTestAircraftStateManager" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.javions.adsb.*" />
+          <option name="PATTERN" value="ch.epfl.javions.gui.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.javions.adsb" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.adsb.AircraftStateAccumulatorTest" />
-      <option name="TEST_OBJECT" value="class" />
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.gui" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.gui.AircraftStateManagerTest" />
+      <option name="METHOD_NAME" value="littleTestAircraftStateManager" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -140,15 +132,18 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.TextUI" />
+        <item itemvalue="JUnit.AircraftStateManagerTest.littleTestAircraftStateManager" />
         <item itemvalue="JUnit.ch.epfl.test in mp3" />
         <item itemvalue="JUnit.BitsTestFinal.testDSD" />
         <item itemvalue="JUnit.AdsbDemodulatorTestFinal" />
-        <item itemvalue="JUnit.AirbornePositionMessageTest" />
-        <item itemvalue="Application.Submit" />
       </list>
     </recent_temporary>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration">
+    <configuration>C:\Users\gubli\AppData\Roaming\Subversion</configuration>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="" />
@@ -271,5 +266,9 @@
         <watch expression="resultante[1]" language="JAVA" />
       </configuration>
     </watches-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
