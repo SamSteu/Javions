@@ -18,7 +18,7 @@ import java.util.*;
 
 public class TextUI {
     public static void main(String[] args) throws IOException {
-        AircraftStateManager manager = new AircraftStateManager(new AircraftDatabase("aircraft.zip"));
+        AircraftStateManager manager = new AircraftStateManager(new AircraftDatabase("resources/aircraft.zip"));
         List<RawMessage> allMessages = new ArrayList<>(getAllMessages());
         List<ObservableAircraftState> AllCorrectStates = new LinkedList<>();
         AddressComparator comparator = new AddressComparator();
@@ -38,7 +38,7 @@ public class TextUI {
         List<RawMessage> rawMessageList = new LinkedList<>();
         try (DataInputStream s = new DataInputStream(
                 new BufferedInputStream(
-                        new FileInputStream("messages_20230318_0915.bin")))){
+                        new FileInputStream("resources/messages_20230318_0915.bin")))){
             byte[] bytes = new byte[RawMessage.LENGTH];
             while (true) {
                 long timeStampNs = s.readLong();
@@ -71,8 +71,8 @@ public class TextUI {
         System.out.println("――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――");
         for (ObservableAircraftState state : stateList){
             System.out.println(state.getAddress() + "  " + state.getCallSign() + "     " + state.getRegistration() + "  " +
-                    String.format("%d17", state.getModel()) + "    " + Units.convert(state.getPosition().longitude(), Units.Angle.RADIAN, Units.Angle.DEGREE) +
-                    "   " + Units.convert(state.getPosition().latitude(), Units.Angle.RADIAN, Units.Angle.DEGREE) + String.format("%d5", state.getAltitude()) +
+                    state.getModel() + "    " + Units.convert(state.getPosition().longitude(), Units.Angle.RADIAN, Units.Angle.DEGREE) +
+                    "   " + Units.convert(state.getPosition().latitude(), Units.Angle.RADIAN, Units.Angle.DEGREE) + state.getAltitude() +
                     "   " + state.getVelocity() + " " + getArrow(state));
         }
     }

@@ -35,8 +35,9 @@ public final class AircraftDatabase {
      * @throws IOException
      */
     public AircraftData get(IcaoAddress address) throws IOException {
-        String aircraftFile = getClass().getResource("/" + fileName.split("/", -1)[fileName.split("/", -1).length - 1]).getFile();
-        aircraftFile = URLDecoder.decode(aircraftFile, UTF_8);
+        //String aircraftFile = getClass().getResource("/" + fileName.split("/", -1)[fileName.split("/", -1).length - 1]).getFile();
+        //String aircraftFile = "/" + fileName.split("/", -1)[fileName.split("/", -1).length - 1];
+        String aircraftFile = URLDecoder.decode(fileName, UTF_8);
         String aircraftLine = "";
         //Take the 2 last elements
         String insideFileName = address.getString().charAt(4) + "" + address.getString().charAt(5) + ".csv";
