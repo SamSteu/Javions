@@ -211,6 +211,7 @@ public final class ObservableAircraftState implements AircraftStateSetter {
      * @return the turbullences around the plane
      */
     public WakeTurbulenceCategory getTurbulenceCategory(){return aircraftData.get().wakeTurbulenceCategory();}
+    public AircraftData getAircraftData(){return aircraftData.get();}
     public IcaoAddress getAddress(){
         return OACIAddress.get();
     }
