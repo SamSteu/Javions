@@ -93,8 +93,8 @@ public final class TileManager {
 
             //put in the cach memory :
             cachMemory.put(tile, SwingFXUtils.toFXImage(bufferedImage, null));
+            return SwingFXUtils.toFXImage(bufferedImage, null);
         }
-        return null;
     }
     public record TileId(int zoom, int x, int y){
         public TileId{

@@ -33,13 +33,12 @@ public final class BaseMapController {
     public BaseMapController(TileManager manager, MapParameters parameters){
         tileManager = manager;
         mapParameters = parameters;
-        redrawNeeded = true;
+        redrawNeeded = false;
         positionMouseLastTimePressed = new SimpleObjectProperty<>();
 
         //set the canvas as children to pane :
         canvas = new Canvas();
         pane = new Pane(canvas);
-        pane.resize(1000, 1000);
         //bind canvas and pane :
         canvas.widthProperty().bind(pane.widthProperty());
         canvas.heightProperty().bind(pane.heightProperty());
@@ -61,12 +60,8 @@ public final class BaseMapController {
             minScrollTime.set(currentTime + 200);
 
             mapParameters.scroll(e.getX() - mapParameters.getMinX(), e.getY() - mapParameters.getminY());
-            if (e.getDeltaY() > 0){
-                mapParameters.changeZoomLevel(1);
-            }
-            else {mapParameters.changeZoomLevel(-1);}
+            mapParameters.changeZoomLevel(zoomDelta);
             mapParameters.scroll(-pane.getWidth() / 2., -pane.getHeight() / 2.);
-
 
         });
 
@@ -79,21 +74,15 @@ public final class BaseMapController {
         //set on dragged :
         pane.setOnMouseDragged(e -> {
             mapParameters.scroll(positionMouseLastTimePressed.get().getX() - e.getX(), positionMouseLastTimePressed.get().getY() - e.getY());
+            positionMouseLastTimePressed.set(new Point2D(e.getX(), e.getY()));
         });
 
         //add listeners :
-        mapParameters.zoomProperty().addListener((o, Ov, Nv) -> {
-            redrawNeeded = true;
-            redrawIfNeeded();
-        });
-        mapParameters.minXProperty().addListener((o, Ov, Nv) -> {
-            redrawNeeded = true;
-            redrawIfNeeded();
-        });
-        mapParameters.minYProperty().addListener((o, Ov, Nv) -> {
-            redrawNeeded = true;
-            redrawIfNeeded();
-        });
+        mapParameters.zoomProperty().addListener((o, Ov, Nv) -> redrawOnNextPulse());
+        mapParameters.minXProperty().addListener((o, Ov, Nv) -> redrawOnNextPulse());
+        mapParameters.minYProperty().addListener((o, Ov, Nv) -> redrawOnNextPulse());
+        pane.widthProperty().addListener((o, oV, nV) -> redrawOnNextPulse());
+        pane.heightProperty().addListener((o, oV, nV) -> redrawIfNeeded());
     }
 
     /**
@@ -101,8 +90,8 @@ public final class BaseMapController {
      */
     public Pane pane(){
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
-        for (int width = Math.floorDiv((int)mapParameters.getMinX(), 256) ; width < Math.floorDiv((int)(mapParameters.getMinX() + pane.getWidth()), 256); width++){
-            for (int height = Math.floorDiv((int)mapParameters.getminY(), 256) ; height < Math.floorDiv((int)(mapParameters.getminY() + pane.getHeight()), 256) ; height++){
+        for (int width = Math.floorDiv((int)mapParameters.getMinX(), 256) ; width <= Math.floorDiv((int)(mapParameters.getMinX() + pane.getWidth()), 256); width++){
+            for (int height = Math.floorDiv((int)mapParameters.getminY(), 256) ; height <= Math.floorDiv((int)(mapParameters.getminY() + pane.getHeight()), 256) ; height++){
                 try{
                     Image newTileImage = tileManager.imageForTileAt(new TileManager.TileId(mapParameters.getZoom(), width, height));
                     graphicsContext.drawImage(newTileImage, (width * 256) - mapParameters.getMinX(), (height * 256) - mapParameters.getminY());
@@ -128,7 +117,6 @@ public final class BaseMapController {
         redrawNeeded = false;
 
         pane();
-        redrawOnNextPulse();
     }
 
     private void redrawOnNextPulse() {

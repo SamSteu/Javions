@@ -5,61 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/mp3.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mp3.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/cs108/Submit.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Bits.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/ByteString.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Crc24.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/GeoPos.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Math2.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Preconditions.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/TextUI$AddressComparator.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/TextUI.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Angle.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Length.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Speed.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units$Time.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/Units.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/WebMercator.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirbornePositionMessage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AirborneVelocityMessage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftIdentificationMessage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftStateAccumulator.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/AircraftStateSetter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CallSign.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/CprDecoder.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/Message.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/MessageParser.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/adsb/RawMessage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftData.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftDatabase.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftDescription.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftRegistration.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/AircraftTypeDesignator.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/IcaoAddress.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/aircraft/WakeTurbulenceCategory.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/AdsbDemodulator.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerComputer.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/PowerWindow.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/demodulation/SamplesDecoder.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/gui/AircraftStateManager.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/sigcheck/SignatureChecks_1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/sigcheck/SignatureChecks_2.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/sigcheck/SignatureChecks_3.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/ch/epfl/sigcheck/SignatureChecks_4.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/mp3/mp3.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/TextUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/TextUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirbornePositionMessageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AirbornePositionMessageTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/Tiles/17/46357/67927.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/BaseMapController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/BaseMapController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/TileManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/TileManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46343/67920.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46343/67920.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/tile-cache/17/46343/67920.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/17/46343/67920.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/TileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/TileManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/gui/BaseMapControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/gui/BaseMapControllerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -319,8 +273,8 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java</url>
-          <line>55</line>
-          <option name="timeStamp" value="239" />
+          <line>54</line>
+          <option name="timeStamp" value="244" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
