@@ -22,6 +22,7 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 
 public final class TileManager {
@@ -56,7 +57,7 @@ public final class TileManager {
             BufferedImage im = ImageIO.read(new File(new StringBuilder("resources/").append(path.toString())
                     .append(tile.zoom).append("/").append(tile.y).append("/").append(tile.x).append(".png").toString()));
             //add Image to the cach memory :
-            cachMemory.put(tile, SwingFXUtils.toFXImage(im, null));
+            addToCach(tile, SwingFXUtils.toFXImage(im, null));
             return SwingFXUtils.toFXImage(im, null);
         }else{
             //If the image is not in the cach and not in the disc memory, get it from the internet and
@@ -92,8 +93,17 @@ public final class TileManager {
             ImageIO.write(bufferedImage, "png", outputFile);
 
             //put in the cach memory :
-            cachMemory.put(tile, SwingFXUtils.toFXImage(bufferedImage, null));
+            addToCach(tile, SwingFXUtils.toFXImage(bufferedImage, null));
             return SwingFXUtils.toFXImage(bufferedImage, null);
+        }
+    }
+    private void addToCach(TileId tile, Image image){
+        if (cachMemory.size() < 100){
+            cachMemory.put(tile, image);
+        }
+        else{
+            cachMemory.remove(cachMemory.entrySet().iterator().next().getKey());
+            cachMemory.put(tile, image);
         }
     }
     public record TileId(int zoom, int x, int y){

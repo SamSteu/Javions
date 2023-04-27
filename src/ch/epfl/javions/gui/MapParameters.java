@@ -43,10 +43,12 @@ public final class MapParameters {
         Math2.clamp(6, zoom.get() + deltaZoom, 19);
         zoom.set(zoom.get() + deltaZoom);
         if (deltaZoom > 0){
-            scroll(Math.scalb(minX.get(), deltaZoom), Math.scalb(minY.get(), deltaZoom));
+            scroll(minX.get(), minY.get());
+            //scroll(Math.scalb(minX.get(), deltaZoom), Math.scalb(minY.get(), deltaZoom));
         }
         else if (deltaZoom < 0){
-            scroll(-Math.scalb(minX.get(), deltaZoom), -Math.scalb(minY.get(), -deltaZoom));
+            scroll(-minX.get() / 2., -minY.get() / 2.);
+            //scroll(-Math.scalb(minX.get(), deltaZoom), -Math.scalb(minY.get(), -deltaZoom));
         }
     }
 

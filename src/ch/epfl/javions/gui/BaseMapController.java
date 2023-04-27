@@ -9,6 +9,7 @@ package ch.epfl.javions.gui;
  */
 
 import ch.epfl.javions.GeoPos;
+import ch.epfl.javions.Math2;
 import ch.epfl.javions.WebMercator;
 import javafx.application.Platform;
 import javafx.beans.property.LongProperty;
@@ -59,9 +60,12 @@ public final class BaseMapController {
             if (currentTime < minScrollTime.get()) return;
             minScrollTime.set(currentTime + 200);
 
-            mapParameters.scroll(e.getX() - mapParameters.getMinX(), e.getY() - mapParameters.getminY());
-            mapParameters.changeZoomLevel(zoomDelta);
-            mapParameters.scroll(-pane.getWidth() / 2., -pane.getHeight() / 2.);
+            if (Math2.clamp(6, parameters.getZoom() + zoomDelta, 19) != parameters.getZoom()){
+                mapParameters.scroll(e.getX(), e.getY());
+                mapParameters.changeZoomLevel(zoomDelta);
+                mapParameters.scroll(-pane.getWidth() / 2., -pane.getHeight() / 2.);
+            }
+            System.out.println("zoom : " + parameters.getZoom() + ", x : " + mapParameters.getMinX() + ", y : " + parameters.getminY());
 
         });
 
@@ -85,9 +89,11 @@ public final class BaseMapController {
         pane.heightProperty().addListener((o, oV, nV) -> redrawIfNeeded());
     }
 
+
     /**
      * @return the pane of the map
      */
+
     public Pane pane(){
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
         for (int width = Math.floorDiv((int)mapParameters.getMinX(), 256) ; width <= Math.floorDiv((int)(mapParameters.getMinX() + pane.getWidth()), 256); width++){
@@ -101,6 +107,7 @@ public final class BaseMapController {
         }
         return pane;
     }
+
 
     /**
      * scroll the map to center the position
