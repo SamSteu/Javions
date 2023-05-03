@@ -9,35 +9,51 @@ package ch.epfl.javions;
 
 final public class Units {
     private Units(){}
-    public static final double CENTI = 1e-2;
-    public static final double KILO = 1e3;
+    public static final double CENTI = 1e-2;        //centimeter constant
+    public static final double KILO = 1e3;          //kilometer constant
+
+    /**
+     * class used to represent angle constants
+     */
     public static class Angle{
         private Angle(){}
-        public static final double RADIAN = 1;
-        public static final double TURN = 2 * Math.PI * RADIAN;
-        public static final double DEGREE = TURN / 360;
-        public static final double T32 = TURN / Math.scalb(1, 32);
+        public static final double RADIAN = 1;                          //radian constant
+        public static final double TURN = 2 * Math.PI * RADIAN;         //turn constant
+        public static final double DEGREE = TURN / 360;                 //degree constant
+        public static final double T32 = TURN / Math.scalb(1, 32);      //T32 constant
     }
+
+    /**
+     * class used to represent length constants
+     */
     public static class Length{
         private Length(){}
-        public static final double METER = 1;
-        public static final double CENTIMETER = CENTI * METER;
-        public static final double KILOMETER = KILO * METER;
-        public static final double INCH = 2.54 * CENTI;
-        public static final double FOOT = 12 * INCH;
-        public static final double NAUTICAL_MILE = 1852 * METER;
+        public static final double METER = 1;                           //meter constant
+        public static final double CENTIMETER = CENTI * METER;          //centimeter constant
+        public static final double KILOMETER = KILO * METER;            //kilometer constant
+        public static final double INCH = 2.54 * CENTIMETER;            //inch constant
+        public static final double FOOT = 12 * INCH;                    //foot constant
+        public static final double NAUTICAL_MILE = 1852 * METER;        //mile constant
     }
+
+    /**
+     * class used to represent time constants
+     */
     public static class Time{
         private Time(){}
-        public static final double SECOND = 1;
-        public static final double MINUTE = 60 * SECOND;
-        public static final double HOUR = 60 * MINUTE;
+        public static final double SECOND = 1;              //second constant
+        public static final double MINUTE = 60 * SECOND;    //minute constant
+        public static final double HOUR = 60 * MINUTE;      //hour constant
     }
+
+    /**
+     * class used to represent speed constants
+     */
     public static class Speed{
         private Speed(){}
-        public static final double METER_PER_SECOND = Length.METER / Time.SECOND;
-        public static final double KNOT = Length.NAUTICAL_MILE / Time.HOUR;
-        public static final double KILOMETER_PER_HOUR = Length.KILOMETER / Time.HOUR;
+        public static final double METER_PER_SECOND = Length.METER / Time.SECOND;           //m/s constant
+        public static final double KNOT = Length.NAUTICAL_MILE / Time.HOUR;                 //knot constant
+        public static final double KILOMETER_PER_HOUR = Length.KILOMETER / Time.HOUR;       //km/h constant
     }
 
     /**

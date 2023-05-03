@@ -20,7 +20,7 @@ import java.io.InputStream;
 import java.util.Objects;
 
 public final class AdsbDemodulator {
-    private PowerWindow window;
+    private final PowerWindow window;
     private long actualTime = 0;
     private int actualSum1 = 0;
     private int nextSum1 = 0;
@@ -28,7 +28,8 @@ public final class AdsbDemodulator {
     private int actualSum2 = 0;
     private boolean messageAlreadyRead = false;
     private InputStream stream;
-    private byte[] totalMessage = new byte[14];     //raw message in it
+    private final static int TIME_TO_ADD = 100;
+    private byte[] totalMessage = new byte[RawMessage.LENGTH];     //raw message in it
 
     /**
      * @param samplesStream input stream
@@ -46,7 +47,7 @@ public final class AdsbDemodulator {
     public RawMessage nextMessage() throws IOException{
         if (messageAlreadyRead){
             window.advanceBy(window.size());
-            actualTime += window.size() * 100;
+            actualTime += window.size() * TIME_TO_ADD;
             lastSum1 = 0;
             messageAlreadyRead = false;
         }
@@ -57,6 +58,9 @@ public final class AdsbDemodulator {
 
             //Search for the beginning of the message :
             while (messageNotFound){
+                if (window.isNull()){
+                    return null;
+                }
 
                 actualSum1 = window.get(0) + window.get(10) + window.get(35) + window.get(45);
                 nextSum1 = window.get(1) + window.get(11) + window.get(36) + window.get(46);
@@ -69,7 +73,7 @@ public final class AdsbDemodulator {
                     //if the conditions for the beginning of a message is not fulfilled, advance the window,
                     //the time and put the last sum to the actual sum :
                     window.advance();
-                    actualTime += 100;      //add 0.1 micro-second = 100 nanosecond
+                    actualTime += TIME_TO_ADD;      //add 0.1 micro-second = 100 nanosecond
                     lastSum1 = actualSum1;
                 }
             }
@@ -77,7 +81,7 @@ public final class AdsbDemodulator {
             int actualIndex = 0;
             byte firstByte = 0;
             //We search the 8 first bits :
-            for (int i = 0; i < 8; i++) {
+            for (int i = 0; i < Byte.SIZE; i++) {
                 //add one if the conditions is fulfilled :
                 if (!((window.get(80 + 10 * actualIndex)) < window.get(85 + 10 * actualIndex))){
                     firstByte++;
@@ -120,7 +124,7 @@ public final class AdsbDemodulator {
                 continueLoop = false;
             }
             window.advance();
-            actualTime += 100;      //add 0.1 micro-second = 100 nanosecond
+            actualTime += TIME_TO_ADD;      //add 0.1 micro-second = 100 nanosecond
             lastSum1 = actualSum1;
         }
         return null;

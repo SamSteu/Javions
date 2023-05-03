@@ -19,6 +19,7 @@ import java.util.Objects;
 import java.util.Vector;
 
 public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress, double speed, double trackOrHeading) implements Message {
+    private final static int SIZE_OF_INTERESTING_PART = 10;
     /**
      * @param timeStampNs : time of the message in nanoseconds
      * @param icaoAddress : OACI address of the sender
@@ -57,33 +58,33 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
             case 1 :
             case 2 :
                 //Checks that the speed in not 0 :
-                if ((((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, 10)) == 0) || (int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, 10)) == 0)){
+                if ((((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, SIZE_OF_INTERESTING_PART)) == 0) || (int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, SIZE_OF_INTERESTING_PART)) == 0)){
                     return null;
                 }
                 //Est or West (remove 1 from the components) :
                 switch (Bits.extractUInt(interestingPart, 21, 1)) {     //DEW
                     //the horizontal vector must go from West to Est :
                     case 0:
-                        horizontalVector[0] = ((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, 10))) - 1;
+                        horizontalVector[0] = ((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, SIZE_OF_INTERESTING_PART))) - 1;
                         horizontalVector[1] = 0;
                         break;
                     //the horizontal vector must go from Est to West :
                     case 1 :
-                        horizontalVector[0] = -(((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, 10))) - 1);
+                        horizontalVector[0] = -(((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 11, SIZE_OF_INTERESTING_PART))) - 1);
                         horizontalVector[1] = 0;
                         break;
                 }
                 //North or South (remove 1 from the components):
-                switch (Bits.extractUInt(interestingPart, 10, 1)){      //DNS
+                switch (Bits.extractUInt(interestingPart, SIZE_OF_INTERESTING_PART, 1)){      //DNS
                     //the vertical vector must go from South to North :
                     case 0 :
                         verticalVector[0] =  0;
-                        verticalVector[1] = ((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, 10))) - 1;
+                        verticalVector[1] = ((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, SIZE_OF_INTERESTING_PART))) - 1;
                         break;
                     //the vertical vector must go from North to South :
                     case 1 :
                         verticalVector[0] = 0;
-                        verticalVector[1] = -(((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, 10))) - 1);
+                        verticalVector[1] = -(((int)Integer.toUnsignedLong((int)Bits.extractUInt(interestingPart, 0, SIZE_OF_INTERESTING_PART))) - 1);
                         break;
                 }
                 //add the two vectors together to find the resulting vector :
@@ -134,10 +135,10 @@ public record AirborneVelocityMessage(long timeStampNs, IcaoAddress icaoAddress,
                 switch (Bits.extractUInt(interestingPart, 21, 1)){
                     case 1 :
                         //divides the unsigned direction by 2^10 (the result is in turn) and find the speed in the air :
-                        angleAir = Integer.toUnsignedLong(Bits.extractUInt(interestingPart, 11, 10)) * Math.scalb(1, -10);
-                        speedAir = Bits.extractUInt(interestingPart, 0, 10) - 1;
+                        angleAir = Integer.toUnsignedLong(Bits.extractUInt(interestingPart, 11, SIZE_OF_INTERESTING_PART)) * Math.scalb(1, -10);
+                        speedAir = Bits.extractUInt(interestingPart, 0, SIZE_OF_INTERESTING_PART) - 1;
                         //checks if the speed is not null :
-                        if (Bits.extractUInt(interestingPart, 0, 10) == 0){
+                        if (Bits.extractUInt(interestingPart, 0, SIZE_OF_INTERESTING_PART) == 0){
                             return null;
                         }
                         break;

@@ -1,5 +1,6 @@
-package ch.epfl.javions.adsb;
+package ch.epfl.test.adsb;
 
+import ch.epfl.javions.adsb.CallSign;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;

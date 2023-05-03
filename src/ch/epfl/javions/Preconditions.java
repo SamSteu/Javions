@@ -19,8 +19,7 @@ public final class Preconditions {
      */
     public static void checkArgument(boolean shouldBeTrue){
         if (!shouldBeTrue){
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException();
-            throw illegalArgumentException;
+            throw new IllegalArgumentException();
         }
     }
 }

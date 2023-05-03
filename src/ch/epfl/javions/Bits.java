@@ -10,6 +10,8 @@ package ch.epfl.javions;
  *  Dàniel Hliva SCIPER         364034
  */
 
+import java.util.Objects;
+
 public class Bits {
     private Bits(){}
     /**
@@ -17,18 +19,17 @@ public class Bits {
      * @param start index
      * @param size of the extraction
      * @return the extracted bits from start to start + size
+     * @throws IllegalArgumentException if the size is smaller or equals to 0 or if the size
+     * is bigger or equal than the max size of integer
+     * @throws IndexOutOfBoundsException if start is smaller than 0 or if start + size is bigger than
+     * the size of long value
      */
     public static int extractUInt(long value, int start, int size){
         Preconditions.checkArgument(!((size <= 0) || (size >= Integer.SIZE)));
-        if ((start + size > Long.SIZE) || (start < 0)){
-            IndexOutOfBoundsException e = new IndexOutOfBoundsException();
-            throw e;
-        }
-        else{
-            long l = value >>> start;
-            int mask = (int)(Math.scalb(1, size) - 1);
-            return (int)l & mask;
-        }
+        Objects.checkFromIndexSize(start, size, Long.SIZE);
+        long l = value >>> start;
+        int mask = (int)(Math.scalb(1, size) - 1);
+        return (int)l & mask;
     }
 
     /**
@@ -36,16 +37,13 @@ public class Bits {
      * @param value (long)
      * @param index of the bit we want to test
      * @return true if the bit at the index is 1
+     * @throws IndexOutOfBoundsException if the index is smaller than 0 or if the index is bigger
+     * or equal than the max size of long value
      */
     public static boolean testBit(long value, int index){
-        if ((index < 0) || (index > 63)){
-            IndexOutOfBoundsException e = new IndexOutOfBoundsException();
-            throw e;
-        }
-        else{
-            long l = value >>> index;
-            int mask = 1;
-            return (l & mask) == 1;
-        }
+        Objects.checkIndex(index, Long.SIZE);
+        long l = value >>> index;
+        int mask = 1;
+        return (l & mask) == 1;
     }
 }

@@ -22,6 +22,9 @@ import java.util.Map;
 import java.util.Objects;
 
 public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAddress, int category, CallSign callSign) implements Message {
+    public static final int SIZE_OF_CHARACTER = 6;
+    public static final int START_OF_CATEGORY = 48;
+    public static final int SIZE_OF_CATEGORY = 3;
     //Map to get the good values for the callSign :
     private final static Map<Integer, String> WORD_DICTIONNARY = new HashMap<Integer, String>(){{
         put(1, "A");put(2, "B");put(3, "C");put(4, "D");put(5, "E");put(6, "F");put(7, "G");put(8, "H");put(9, "I");
@@ -55,17 +58,17 @@ public record AircraftIdentificationMessage(long timeStampNs, IcaoAddress icaoAd
         }
         //create the callSign string :
         String callSignMessage = "";
-        for (int i = 42 ; i  >= 0 ; i -= 6){
-            if (WORD_DICTIONNARY.containsKey(Bits.extractUInt(rawMessage.payload(), i, 6))){
+        for (int i = 42 ; i  >= 0 ; i -= SIZE_OF_CHARACTER){
+            if (WORD_DICTIONNARY.containsKey(Bits.extractUInt(rawMessage.payload(), i, SIZE_OF_CHARACTER))){
                 //don't show the space characters :
-                if (WORD_DICTIONNARY.get(Bits.extractUInt(rawMessage.payload(), i, 6)) != " "){
-                    callSignMessage += WORD_DICTIONNARY.get(Bits.extractUInt(rawMessage.payload(), i, 6));
+                if (WORD_DICTIONNARY.get(Bits.extractUInt(rawMessage.payload(), i, SIZE_OF_CHARACTER)) != " "){
+                    callSignMessage += WORD_DICTIONNARY.get(Bits.extractUInt(rawMessage.payload(), i, SIZE_OF_CHARACTER));
                 }
             }
             //returns null if one of the key is invalid :
             else return null;
         }
-        return new AircraftIdentificationMessage(rawMessage.timeStampNs(), rawMessage.icaoAddress(), (14 - rawMessage.typeCode()) * 16 + Bits.extractUInt(rawMessage.payload(), 48, 3), new CallSign(callSignMessage));
+        return new AircraftIdentificationMessage(rawMessage.timeStampNs(), rawMessage.icaoAddress(), (14 - rawMessage.typeCode()) * 16 + Bits.extractUInt(rawMessage.payload(), START_OF_CATEGORY, SIZE_OF_CATEGORY), new CallSign(callSignMessage));
     }
     @Override
     public long timeStampNs() {

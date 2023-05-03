@@ -10,7 +10,13 @@ package ch.epfl.javions;
  *  Dàniel Hliva SCIPER         364034
  */
 
+/**
+ * class that represents a position on the earth
+ * @param longitudeT32 : longitude of position in T32
+ * @param latitudeT32 : latitude of position in T32
+ */
 public record GeoPos(int longitudeT32, int latitudeT32){
+    private final static int minMaxLatitude32 = 1 << 30;
     /**
      * @throws IllegalArgumentException if the latitude is not between -2 * 10^30 and 2 * 10^30
      */
@@ -24,7 +30,7 @@ public record GeoPos(int longitudeT32, int latitudeT32){
      * @return true if the latitude is betwween -2 * 10^30 and 2 * 10^30
      */
     public static boolean isValidLatitudeT32(int latT32){
-        return (-(1 << 30) <= latT32) && (latT32 <= (1 << 30));
+        return (-minMaxLatitude32 <= latT32) && (latT32 <= minMaxLatitude32);
     }
 
     /**

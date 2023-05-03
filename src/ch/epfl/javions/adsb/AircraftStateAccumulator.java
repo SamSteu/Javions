@@ -19,7 +19,7 @@ import java.util.Objects;
 public class AircraftStateAccumulator <T extends AircraftStateSetter> {
     private Message lastPairMessage;
     private Message lastOddMessage;
-    private T setter;
+    private final T setter;
     boolean mostRecentPair;
 
     /**

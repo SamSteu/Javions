@@ -9,6 +9,7 @@ package ch.epfl.javions.gui;
  */
 
 import ch.epfl.javions.GeoPos;
+import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.adsb.AircraftStateSetter;
 import ch.epfl.javions.adsb.CallSign;
 import ch.epfl.javions.aircraft.*;
@@ -25,7 +26,6 @@ public final class ObservableAircraftState implements AircraftStateSetter {
     private IntegerProperty category;
     private ObjectProperty<CallSign> callSign;
     private ObjectProperty<GeoPos> position;
-    private AirbornePos trajectory;
     private DoubleProperty altitude;
     private DoubleProperty velocity;
     private DoubleProperty trackOrHeading;
@@ -68,6 +68,7 @@ public final class ObservableAircraftState implements AircraftStateSetter {
         else{
             messageBeforeTimeStamps = lastMessageTimeStampNs.get();
             lastMessageTimeStampNs.set(timeStampNs);
+            timeHasntChange = true;
         }
     }
 
@@ -216,6 +217,8 @@ public final class ObservableAircraftState implements AircraftStateSetter {
         return OACIAddress.get();
     }
     public record AirbornePos(GeoPos pos, double altitude){
-
+        public AirbornePos{
+            Preconditions.checkArgument(altitude > 0);
+        }
     }
 }

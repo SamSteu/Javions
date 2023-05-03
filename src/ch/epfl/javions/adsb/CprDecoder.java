@@ -18,6 +18,10 @@ import ch.epfl.javions.Units;
 import java.nio.channels.IllegalChannelGroupException;
 
 public class CprDecoder {
+    private static final int NUMBER_LATITUDE_EVEN = 60;
+    private static final int NUMBER_LATITUDE_ODD = 59;
+    private static final double WIDTH_LATITUDE_EVEN = 1 / (double)NUMBER_LATITUDE_EVEN;
+    private static final double WIDTH_LATITUDE_ODD = 1 / (double)NUMBER_LATITUDE_ODD;
     //Not instantiable :
     private CprDecoder(){}
 
@@ -119,7 +123,7 @@ public class CprDecoder {
             case 1:
                 try {
                     new GeoPos((int) Units.convert(longitudeImpair, Units.Angle.DEGREE, Units.Angle.T32), (int) Units.convert(latitudeImpair, Units.Angle.DEGREE, Units.Angle.T32));
-                //if can't create a new GeoPos because the arguments are false (the angles are converted from degree to T32) :
+                    //if can't create a new GeoPos because the arguments are false (the angles are converted from degree to T32) :
                 } catch (IllegalArgumentException e) {
                     return null;
                 }

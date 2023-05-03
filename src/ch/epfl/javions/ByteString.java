@@ -30,8 +30,7 @@ public final class ByteString {
      * @return the convertion of the HexString into octet
      */
     public static ByteString ofHexadecimalString(String HexString){
-        HexFormat hexStringFormat = HexFormat.of().withUpperCase();
-        return new ByteString(hexStringFormat.parseHex(HexString));
+        return new ByteString(HexFormat.of().withUpperCase().parseHex(HexString));
     }
 
     /**
@@ -44,12 +43,9 @@ public final class ByteString {
     /**
      * @param index of octet
      * @return the octet at the index in the byteList
+     * @throws ArrayIndexOutOfBoundsException if the index is out of bound
      */
     public int byteAt(int index){
-        if ((index < 0) || (index >= byteList.length)){
-            IndexOutOfBoundsException e = new IndexOutOfBoundsException();
-            throw e;
-        }
         return Byte.toUnsignedInt(byteList[index]);
     }
 
@@ -58,15 +54,18 @@ public final class ByteString {
      * @param toIndex : index of the last octet (not included)
      * @return the concat of the octets from "fromIndex" to "toIndex" not included into a long
      * the toIndex octet will be in the weak point of the long
+     * @throws IndexOutOfBoundsException if fromIndex is smaller than 0 or if
+     * toIndex is bigger than the length of byteList
+     * @throws IllegalArgumentException if toIndex - fromIndex is bigger than 8 (Long.BYTES)
      */
     public long bytesInRange(int fromIndex, int toIndex){
         Objects.checkFromToIndex(fromIndex, toIndex, byteList.length);
-        Preconditions.checkArgument(!((toIndex - fromIndex) > (Long.SIZE / 8)));
+        Preconditions.checkArgument(!((toIndex - fromIndex) > (Long.BYTES)));
         int compteur = toIndex - fromIndex - 1;
         long retour = 0;
         for (int i = fromIndex; i < toIndex; i++) {
-            long inter = Byte.toUnsignedLong(byteList[i]);
-            inter = inter << compteur * 8;
+            long inter = byteAt(i);
+            inter = inter << compteur * Byte.SIZE;
             retour += inter;
             compteur--;
         }
@@ -79,27 +78,13 @@ public final class ByteString {
      */
     @Override
     public boolean equals(Object obj0){
-        if (obj0 instanceof ByteString obj){
-            if (size() == obj.size()){
-                for (int i = 0; i < size(); i++) {
-                    if (byteAt(i) != obj.byteAt(i)){
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+        return (obj0 instanceof ByteString) && Arrays.equals(((ByteString) obj0).byteList, byteList);
     }
     public int hashCode(){
         return Arrays.hashCode(byteList);
     }
     @Override
     public String toString(){
-        StringBuilder sb = new StringBuilder();
-        for (byte b : byteList) {
-            sb.append(String.format("%02X", b));
-        }
-        return sb.toString();
+        return HexFormat.of().formatHex(byteList).toUpperCase();
     }
 }

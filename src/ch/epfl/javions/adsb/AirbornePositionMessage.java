@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Objects;
 
 public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress, double altitude, int parity, double x, double y) implements Message {
+    private static final int ALTITUDE_START = 36;
+    private static final int SIZE_OF_XY = 17;
     /**
      * @param timeStampNs : time of the message
      * @param icaoAddress : OACI address of the plane
@@ -49,14 +51,14 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
             return null;
         }
         //Checks the altitude :
-        int altitudeBrut = Bits.extractUInt(rawMessage.payload(), 36, 12);
+        int altitudeBrut = Bits.extractUInt(rawMessage.payload(), ALTITUDE_START, 12);
         double altitudeReelle = 0;
         int Q = Bits.extractUInt(altitudeBrut, 4, 1);
         switch (Q){
             case 0 :
                 //rearrangement of the bits for multiples of 500 foots :
-                int multiple500Foots = (((((((((((((((Q << 1) | (Bits.extractUInt(altitudeBrut, 2, 1))) << 1)
-                        | (Bits.extractUInt(altitudeBrut, 0, 1))) << 1) |
+                int multiple500Foots = (((((((((((((((Q << 1) | (Bits.extractUInt(altitudeBrut, 2, 1))) << 1) |
+                        (Bits.extractUInt(altitudeBrut, 0, 1))) << 1) |
                         (Bits.extractUInt(altitudeBrut, 10, 1))) << 1) |
                         (Bits.extractUInt(altitudeBrut, 8, 1))) << 1) |
                         (Bits.extractUInt(altitudeBrut, 6, 1))) << 1) |
@@ -90,8 +92,8 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
         }
 
         return new AirbornePositionMessage(rawMessage.timeStampNs(), rawMessage.icaoAddress(), altitudeReelle,
-                Bits.extractUInt(rawMessage.payload(), 34, 1), Math.scalb(Bits.extractUInt(rawMessage.payload(), 0, 17), -17),
-                Math.scalb(Bits.extractUInt(rawMessage.payload(), 17, 17), -17));
+                Bits.extractUInt(rawMessage.payload(), 34, 1), Math.scalb(Bits.extractUInt(rawMessage.payload(), 0, 17), -SIZE_OF_XY),
+                Math.scalb(Bits.extractUInt(rawMessage.payload(), SIZE_OF_XY, SIZE_OF_XY), -SIZE_OF_XY));
     }
 
     /**
@@ -110,22 +112,5 @@ public record AirbornePositionMessage(long timeStampNs, IcaoAddress icaoAddress,
         }
         return newGValue;
     }
-    @Override
-    public long timeStampNs() {
-        return timeStampNs;
-    }
 
-    @Override
-    public IcaoAddress icaoAddress() {
-        return icaoAddress;
-    }
-    @Override
-    public String toString(){
-        return "AirbornePositionMessage[\n" +
-                "timeStampNs=" + timeStampNs + ",\n" +
-                "icaoAddress=" + icaoAddress + ",\n" +
-                "altitude=" + altitude + ",\n" +
-                "parity=" + parity + ",\n" +
-                "x=" + x + ", y=" + y + "]";
-    }
 }

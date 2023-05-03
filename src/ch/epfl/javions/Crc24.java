@@ -13,11 +13,11 @@ package ch.epfl.javions;
 import java.util.*;
 
 public final class Crc24 {
-    public final static int GENERATOR = (int)ByteString.ofHexadecimalString("FFF409").bytesInRange(0, 3);
+    public final static int GENERATOR = 0xff_f4_09;                     //crc24 generator that we use
     private int generator;
-    private static int[] BIG_TABLE = new int[256];
+    private int numberElementsInTable = 256;
+    private int[] bigTable;
     private final static int N = 24;
-    private static byte[] arbitrairySingleton = new byte[1];            //used to build the table
 
     /**
      * builds the table used for optimized crc algorithm
@@ -25,6 +25,7 @@ public final class Crc24 {
      */
     public Crc24(int generator){
         this.generator = generator;
+        bigTable = new int[numberElementsInTable];
         buildTable(generator);
     }
 
@@ -44,7 +45,7 @@ public final class Crc24 {
             }
         }
         //crc algo on 0 :
-        for (int i = 0; i < 24; i++) {
+        for (int i = 0; i < N; i++) {
             crc = (crc << 1) ^ table[Bits.extractUInt(crc, N - 1, 1)];
         }
         return Bits.extractUInt(crc, 0, N);
@@ -57,13 +58,14 @@ public final class Crc24 {
      * @param octets : list of octets representing the message
      * @return the crc of the message
      */
-    private static int crc_octet(int generator, byte[] octets){
+    private int crc_octet(int generator, byte[] octets){
+        buildTable(generator);
         long crc = 0;
         for (int i = 0; i < octets.length; i++) {
-            crc = ((crc << 8) | Byte.toUnsignedInt(octets[i])) ^ BIG_TABLE[Bits.extractUInt(crc, N - 8, 8)];
+            crc = ((crc << Byte.SIZE) | Byte.toUnsignedInt(octets[i])) ^ bigTable[Bits.extractUInt(crc, N - Byte.SIZE, Byte.SIZE)];
         }
         for (int i = 0; i < 3; i++) {
-            crc = (crc << 8) ^ BIG_TABLE[Bits.extractUInt(crc, N - 8, 8)];
+            crc = (crc << Byte.SIZE) ^ bigTable[Bits.extractUInt(crc, N - Byte.SIZE, Byte.SIZE)];
         }
         return Bits.extractUInt(crc, 0, N);
     }
@@ -81,11 +83,12 @@ public final class Crc24 {
      * @param generator used to calulate the crc
      * @return the table used in the crc algorithm
      */
-    private static void buildTable(int generator){
+    private void buildTable(int generator){
+        byte[] arbitrairySingleton = new byte[1];
         //we fill the table with numbers from 0-255 :
-        for (int i = 0; i < 256; i++) {
+        for (int i = 0; i < numberElementsInTable; i++) {
             arbitrairySingleton[0] = (byte) i;
-            BIG_TABLE[i] = crc_bitwise(generator, arbitrairySingleton);
+            bigTable[i] = crc_bitwise(generator, arbitrairySingleton);
         }
     }
 }

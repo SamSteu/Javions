@@ -16,9 +16,12 @@ import javax.naming.ldap.PagedResultsControl;
 import java.io.IOException;
 import java.io.InputStream;
 
+/**
+ * class used to represent a fixed size window placed on the power batch given by PowerComputer
+ */
 public final class PowerWindow {
-    private PowerComputer power;
-    private int size;
+    private final PowerComputer power;
+    private final int size;
     private int startIndex;                         //index of first element of the windowList
     private long position;                          //number of times advance() has been called (reset when the 2 lists swaps)
     private boolean notAtTheEndOfStream = true;     //tells if the window is full
@@ -27,6 +30,7 @@ public final class PowerWindow {
     private boolean pairListIsActualList = true;
     private int lastIndex = -1;
     private boolean streamNotNull = true;
+    private final static int SIZE_OF_LIST = (int)Math.scalb(1, 16);
 
     /**
      * @param stream of octets to read
@@ -36,9 +40,9 @@ public final class PowerWindow {
      */
     public PowerWindow(InputStream stream, int windowSize) throws IOException {
         Preconditions.checkArgument(!((windowSize <= 0) || (windowSize > Math.scalb(1, 16))));
-        pairList = new int[(int)(Math.scalb(1, 16))];
-        oddList = new int[(int)(Math.scalb(1, 16))];
-        power = new PowerComputer(stream, (int)Math.scalb(1, 16));
+        pairList = new int[(int)(SIZE_OF_LIST)];
+        oddList = new int[(int)(SIZE_OF_LIST)];
+        power = new PowerComputer(stream, (int)SIZE_OF_LIST);
         int isNull = power.readBatch(pairList);          //we fill pairList
         if (isNull == 0){
             streamNotNull = false;
@@ -65,11 +69,13 @@ public final class PowerWindow {
     /**
      * @param i : index of the element to have
      * @return the power element at index i
-     * @throws IllegalArgumentException if the index is negative of if the index is bigger than the size
+     * @throws IndexOutOfBoundsException if the index is negative of if the index is bigger than the size
      * of the window
      */
     public int get(int i){
-        Preconditions.checkArgument(!((i < 0) || (i >= size)));
+        if ((i < 0) || (i >= size)){
+            throw new IndexOutOfBoundsException();
+        }
         //if the window is on one list :
         if (!(startIndex + i >= pairList.length)){
             if (pairListIsActualList){
@@ -141,10 +147,8 @@ public final class PowerWindow {
         Preconditions.checkArgument(!(offset < 0));
         //use advance "offset" times :
         for (int i = 0; i < offset; i++) {
-            if (i == offset - 5){
-                int u = 0;
-            }
             advance();
         }
     }
+    public boolean isNull(){return !streamNotNull;}
 }

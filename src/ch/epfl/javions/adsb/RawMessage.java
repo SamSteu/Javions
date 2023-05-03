@@ -10,13 +10,17 @@ package ch.epfl.javions.adsb;
  *  Dàniel Hliva SCIPER         364034
  */
 
+import ch.epfl.javions.Bits;
 import ch.epfl.javions.ByteString;
 import ch.epfl.javions.Crc24;
 import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.aircraft.IcaoAddress;
 
+import java.util.HexFormat;
+
 public record RawMessage(long timeStampNs, ByteString bytes) {
     public final static int LENGTH = 14;
+    public final static Crc24 CRC_24 = new Crc24(Crc24.GENERATOR);
 
     /**
      * @param timeStampNs : date in nanosecond of the message
@@ -24,7 +28,8 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      * @throws IllegalArgumentException if the time is negative or if the size of the messsage is not equal to 14
      */
     public RawMessage{
-        Preconditions.checkArgument(!((timeStampNs < 0) || (bytes.size() != LENGTH)));
+        Preconditions.checkArgument(timeStampNs >= 0);
+        Preconditions.checkArgument(bytes.size() == LENGTH);
     }
 
     /**
@@ -36,9 +41,7 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      * @throws IllegalArgumentException if the time is negative or if there isn't 14 bytes in the byteList
      */
     public static RawMessage of(long timeStampNs, byte[] bytesList){
-        Preconditions.checkArgument(!((timeStampNs < 0) || (bytesList.length != LENGTH)));
-        Crc24 crc = new Crc24(Crc24.GENERATOR);
-        if (crc.crc(bytesList) != 0){
+        if (CRC_24.crc(bytesList) != 0){
             return null;
         }
         else {
@@ -64,22 +67,19 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      * @return the typeCode of the message (5 big endian)
      */
     public static int typeCode(long payload){
-        return (int)(payload >>> 51) & 0b00011111;
+        return Bits.extractUInt(payload, 51, 5);
     }
 
     /**
      * @return the DF attribute in the first octet
      */
-    public int downLinkFormat(){
-        return (bytes().byteAt(0) >>> 3) & 0b00011111;
-    }
+    public int downLinkFormat(){return (bytes().byteAt(0) >>> 3) & 0b00011111;}
 
     /**
      * @return the ICAO address of the message (bytes 1-3)
      */
     public IcaoAddress icaoAddress(){
-        //Integer.parseInt()
-        return new IcaoAddress("%06X".formatted((((bytes().byteAt(1) << 8) | (bytes().byteAt(2))) << 8) | (bytes().byteAt(3)), 16).toUpperCase());
+        return new IcaoAddress(HexFormat.of().toHexDigits((((bytes().byteAt(1) << 8) | (bytes().byteAt(2))) << 8) | (bytes().byteAt(3)), 6).toUpperCase());
     }
 
     /**
@@ -94,9 +94,5 @@ public record RawMessage(long timeStampNs, ByteString bytes) {
      */
     public int typeCode(){
         return (bytes().byteAt(4) >>> 3) & 0b00011111;
-    }
-    @Override
-    public String toString(){
-        return "RawMessage[timeStampNs=" + timeStampNs + ", bytes=" + bytes.toString() + "]";
     }
 }

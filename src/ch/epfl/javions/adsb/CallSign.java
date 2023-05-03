@@ -24,6 +24,4 @@ public record CallSign(String string) {
     public CallSign {
         Preconditions.checkArgument(NUM_PATTERN.matcher(string).matches());
     }
-    @Override
-    public String toString(){return string;}
 }
