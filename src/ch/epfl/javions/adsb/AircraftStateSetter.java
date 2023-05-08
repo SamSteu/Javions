@@ -20,7 +20,7 @@ public interface AircraftStateSetter {
     void setLastMessageTimeStampNs(long timeStampNs);
 
     /**
-     * change the category of an plane
+     * change the category of a plane
      * @param category : new category
      */
     void setCategory(int category);
@@ -45,7 +45,9 @@ public interface AircraftStateSetter {
 
     /**
      * change the speed of the plane
+     *
      * @param velocity : new speed
+     * @return
      */
     void setVelocity(double velocity);
 

@@ -54,7 +54,7 @@ public final class TileManager {
         if (Files.exists(Path.of("resources").resolve(path).resolve(Integer.toString(tile.zoom))
                 .resolve(Integer.toString(tile.x))
                 .resolve(Integer.toString(tile.y)))){
-            BufferedImage im = ImageIO.read(new File(new StringBuilder("resources/").append(path.toString())
+            BufferedImage im = ImageIO.read(new File(new StringBuilder("resources/").append(path)
                     .append(tile.zoom).append("/").append(tile.y).append("/").append(tile.x).append(".png").toString()));
             //add Image to the cach memory :
             addToCach(tile, SwingFXUtils.toFXImage(im, null));
@@ -76,21 +76,16 @@ public final class TileManager {
                 try (ByteArrayInputStream byteArray = new ByteArrayInputStream(byteListImage)){
                     bufferedImage = ImageIO.read(byteArray);
                 }
-                //write in the cach disc :
-                //if the zoom path hasn't been created :
-                if (!Files.exists(Path.of("resources").resolve(path).resolve(Integer.toString(tile.zoom)))){
-                    Files.createDirectory(Path.of("resources").resolve(path).resolve(Integer.toString(tile.zoom)));
-                    Files.createDirectory(Path.of("resources").resolve(path).resolve(Integer.toString(tile.zoom)).resolve(Integer.toString(tile.y)));
-                }
-                //If the x path doesn't exists :
-                else if (!Files.exists(Path.of("resources").resolve(path).resolve(Integer.toString(tile.zoom)).resolve(Integer.toString(tile.y)))){
-                    Files.createDirectory(Path.of("resources").resolve(path).resolve(Integer.toString(tile.zoom)).resolve(Integer.toString(tile.y)));
-                }
             }
+            //write in the cach disc :
             //create png file :
-            File outputFile = new File(new StringBuilder("resources/").append(path).append("/").append(tile.zoom)
-                    .append("/").append(tile.y).append("/").append(tile.x).append(".png").toString());
-            ImageIO.write(bufferedImage, "png", outputFile);
+            String pathName = new StringBuilder("resources/").append(path).append("/").append(tile.zoom)
+                    .append("/").append(tile.y).append("/").append(tile.x).append(".png").toString();
+            File outputFile = new File(pathName);
+
+            if (outputFile.getParentFile().mkdirs()){
+                ImageIO.write(bufferedImage, "png", outputFile);
+            }
 
             //put in the cach memory :
             addToCach(tile, SwingFXUtils.toFXImage(bufferedImage, null));

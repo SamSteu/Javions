@@ -65,7 +65,6 @@ public final class BaseMapController {
                 mapParameters.changeZoomLevel(zoomDelta);
                 mapParameters.scroll(-pane.getWidth() / 2., -pane.getHeight() / 2.);
             }
-            System.out.println("zoom : " + parameters.getZoom() + ", x : " + mapParameters.getMinX() + ", y : " + parameters.getminY());
 
         });
 
@@ -97,10 +96,10 @@ public final class BaseMapController {
     public Pane pane(){
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
         for (int width = Math.floorDiv((int)mapParameters.getMinX(), 256) ; width <= Math.floorDiv((int)(mapParameters.getMinX() + pane.getWidth()), 256); width++){
-            for (int height = Math.floorDiv((int)mapParameters.getminY(), 256) ; height <= Math.floorDiv((int)(mapParameters.getminY() + pane.getHeight()), 256) ; height++){
+            for (int height = Math.floorDiv((int)mapParameters.getMinY(), 256) ; height <= Math.floorDiv((int)(mapParameters.getMinY() + pane.getHeight()), 256) ; height++){
                 try{
                     Image newTileImage = tileManager.imageForTileAt(new TileManager.TileId(mapParameters.getZoom(), width, height));
-                    graphicsContext.drawImage(newTileImage, (width * 256) - mapParameters.getMinX(), (height * 256) - mapParameters.getminY());
+                    graphicsContext.drawImage(newTileImage, (width * 256) - mapParameters.getMinX(), (height * 256) - mapParameters.getMinY());
                 }catch (IOException e){}
                 catch (IllegalArgumentException e){};
             }
@@ -116,7 +115,7 @@ public final class BaseMapController {
     public void centerOn(GeoPos position){
         double xInTopLeft = WebMercator.x(mapParameters.getZoom(), position.longitude()) - pane.getWidth();
         double yInTopLeft = WebMercator.y(mapParameters.getZoom(), position.latitude()) - pane.getHeight();
-        mapParameters.scroll(xInTopLeft - mapParameters.getMinX(), yInTopLeft - mapParameters.getminY());
+        mapParameters.scroll(xInTopLeft - mapParameters.getMinX(), yInTopLeft - mapParameters.getMinY());
     }
 
     private void redrawIfNeeded() {

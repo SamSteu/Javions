@@ -220,9 +220,7 @@ class AircraftStateAccumulatorTestFinal {
         }
 
         @Override
-        public void setVelocity(double velocity) {
-            this.velocity = velocity;
-        }
+        public void setVelocity(double velocity) {this.velocity = velocity;}
 
         @Override
         public void setTrackOrHeading(double trackOrHeading) {

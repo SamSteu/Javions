@@ -13,10 +13,8 @@ import ch.epfl.javions.Preconditions;
 import ch.epfl.javions.adsb.AircraftStateSetter;
 import ch.epfl.javions.adsb.CallSign;
 import ch.epfl.javions.aircraft.*;
-import com.sun.javafx.UnmodifiableArrayList;
 import javafx.beans.property.*;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableArray;
 import javafx.collections.ObservableList;
 
 public final class ObservableAircraftState implements AircraftStateSetter {
@@ -56,7 +54,7 @@ public final class ObservableAircraftState implements AircraftStateSetter {
         unmodifiableTrajectoryList = FXCollections.unmodifiableObservableList(modifiableTrajectoryList);
     }
 
-    public ObservableList getTrajectory(){
+    public ObservableList<AirbornePos> getTrajectory(){
         return unmodifiableTrajectoryList;
     }
     @Override
@@ -191,27 +189,27 @@ public final class ObservableAircraftState implements AircraftStateSetter {
     /**
      * @return the registration of the plane
      */
-    public AircraftRegistration getRegistration(){return aircraftData.get().registration();}
+    public AircraftRegistration getRegistration(){return aircraftData.get() == null ? null : aircraftData.get().registration();}
 
     /**
      * @return the type designator of the plane
      */
-    public AircraftTypeDesignator getTypeDesignator(){return aircraftData.get().typeDesignator();}
+    public AircraftTypeDesignator getTypeDesignator(){return aircraftData.get() == null ? new AircraftTypeDesignator("") : aircraftData.get().typeDesignator();}
 
     /**
      * @return the model of the plane
      */
-    public String getModel(){return aircraftData.get().model();}
+    public String getModel(){return aircraftData.get() == null ? null : aircraftData.get().model();}
 
     /**
      * @return the description of the plane
      */
-    public AircraftDescription getDescription(){return aircraftData.get().description();}
+    public AircraftDescription getDescription(){return aircraftData.get() == null ? new AircraftDescription("") : aircraftData.get().description();}
 
     /**
      * @return the turbullences around the plane
      */
-    public WakeTurbulenceCategory getTurbulenceCategory(){return aircraftData.get().wakeTurbulenceCategory();}
+    public WakeTurbulenceCategory getTurbulenceCategory(){return aircraftData.get() == null ? WakeTurbulenceCategory.UNKNOWN : aircraftData.get().wakeTurbulenceCategory();}
     public AircraftData getAircraftData(){return aircraftData.get();}
     public IcaoAddress getAddress(){
         return OACIAddress.get();

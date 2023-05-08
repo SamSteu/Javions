@@ -101,7 +101,7 @@ public final class MapParameters {
     /**
      * @return the value of minY
      */
-    public double getminY(){
+    public double getMinY(){
         return minY.get();
     }
 }

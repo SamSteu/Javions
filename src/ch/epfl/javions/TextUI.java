@@ -8,6 +8,7 @@ package ch.epfl.javions;
  *	Date:        23.04.2023
  */
 
+import ch.epfl.javions.adsb.MessageParser;
 import ch.epfl.javions.adsb.RawMessage;
 import ch.epfl.javions.aircraft.AircraftDatabase;
 import ch.epfl.javions.gui.AircraftStateManager;
@@ -25,7 +26,7 @@ public class TextUI {
         int index = 0;
 
         for (RawMessage message : allMessages) {
-            manager.updateWithMessage(message);
+            manager.updateWithMessage(MessageParser.parse(message));
             AllCorrectStates.clear();
             for (ObservableAircraftState state : manager.states()) {
                 AllCorrectStates.add(state);

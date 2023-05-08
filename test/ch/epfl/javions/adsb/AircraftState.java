@@ -41,6 +41,7 @@ class AircraftState implements AircraftStateSetter {
     public void setVelocity(double velocity) {
         addition += "vitesse : " + velocity + "\n";
         System.out.println("vitesse : " + velocity);
+        //return velocity;
     }
 
     @Override

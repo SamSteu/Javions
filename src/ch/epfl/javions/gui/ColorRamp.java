@@ -16,7 +16,17 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * class used to represent a color gradiant. You can have a color based on the
+ * colors entered the contructor by entering a number between 0 and 1 or use the
+ * public constant that represents a color gradiant from blue to yellow (used in our
+ * project)
+ */
 public final class ColorRamp {
+    /**
+     * attribute used in the project for the color gradiant of the altitude
+     * it is an instance of this class with colors going from blue to yellow
+     */
     public static final ColorRamp PLASMA = new ColorRamp(
             Color.valueOf("0x0d0887ff"), Color.valueOf("0x220690ff"),
             Color.valueOf("0x320597ff"), Color.valueOf("0x40049dff"),
@@ -39,6 +49,9 @@ public final class ColorRamp {
     private final int numberOfColor;
 
     /**
+     * space all the colors entered in argument in the value of a map, connect these colors to
+     * numbers equally spaced between 0 and 1. The first color will be connected to 0 and the last
+     * color will be connected to 1
      * @param color : enter the different colors
      * @throws IllegalArgumentException if the number of color is smaller than 2
      */
@@ -46,7 +59,7 @@ public final class ColorRamp {
         numberOfColor = color.length;
         Preconditions.checkArgument(numberOfColor >= 2);
         distanceBetweenColor = 1 / (double)(numberOfColor - 1);
-        colorMap = new LinkedHashMap<>(numberOfColor, 0.75f, true);
+        colorMap = new LinkedHashMap<>(numberOfColor, 0.75f, false);
         double number = 0;
         //add color and number corresponding to the map :
         for (Color c : color){
@@ -56,6 +69,9 @@ public final class ColorRamp {
     }
 
     /**
+     * if the number is between 2 numbers in the color map, takes a mix of these
+     * two colors with the right proportions and return it. If the number is smaller than 0,
+     * returns the first color and if the number is bigger than 1 returns the last color
      * @param number to get color
      * @return the mix of color according to the number
      */
@@ -66,10 +82,13 @@ public final class ColorRamp {
             return colorMap.get(iterator.next());
         }
         //if the number is bigger than 1, return the last color :
-        if (number > 0){
+        if (number >= 1){
             Color c = null;
-            while (iterator.hasNext()){
-                c = iterator.next().getValue();
+            for (int i = 0 ; i < numberOfColor ; i++){
+                if (i == numberOfColor - 1){
+                    c = iterator.next().getValue();
+                }
+                else iterator.next();
             }
             return c;
         }
@@ -78,8 +97,9 @@ public final class ColorRamp {
         while (iterator.hasNext()){
             double v = iterator.next().getKey();
             if (v <= number && number <= v + distanceBetweenColor){
-                pourcentCloseOfFirstColor =  (number - v) * 100 / distanceBetweenColor;
+                pourcentCloseOfFirstColor =  (number - v) / distanceBetweenColor;
                 firstColorNumber = v;
+                break;
             }
         }
         return colorMap.get(firstColorNumber).interpolate(colorMap.get(firstColorNumber + distanceBetweenColor), 1 - pourcentCloseOfFirstColor);
