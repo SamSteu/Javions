@@ -7,9 +7,12 @@
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftTableController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftTableController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main$1.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

@@ -172,7 +172,8 @@ public final class AircraftTableController {
         column.setCellValueFactory(e -> {
             StringProperty longitudeStringProperty = new SimpleStringProperty();
             longitudeStringProperty.bind(Bindings.createStringBinding(() ->
-                            numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)),
+                            numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)).equals("0") ? null :
+                                    numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)),
                     function.apply(e.getValue()))
             );
             return longitudeStringProperty;

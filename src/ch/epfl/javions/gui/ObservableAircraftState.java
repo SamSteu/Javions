@@ -116,21 +116,6 @@ public final class ObservableAircraftState implements AircraftStateSetter {
         if (!(Math.abs(altitude.get()) < 0.00001)){
             modifiableTrajectoryList.add(new AirbornePos(position, altitude.get()));
         }
-
-        /*
-        this.position.set(position);
-        //if the trajectory list is null or the position is different than the last position, add a new arbornePos :
-        if (modifiableTrajectoryList.size() == 0){
-            modifiableTrajectoryList.add(new AirbornePos(position, altitude.get()));
-        }
-        else if (!((Math.abs(position.latitude() - modifiableTrajectoryList.get(modifiableTrajectoryList.size() - 1).pos.latitude()) < 0.0000000001) &&
-            (Math.abs(position.longitude() - modifiableTrajectoryList.get(modifiableTrajectoryList.size() - 1).pos.longitude()) < 0.0000000001))){
-            modifiableTrajectoryList.add(new AirbornePos(position, altitude.get()));
-        }
-        //if the last message timeStamp is the same than the actual timeStampMessage, change the last trajectory :
-        if (lastMessageTimeStampNs.get() == messageBeforeTimeStamps){
-            modifiableTrajectoryList.set(modifiableTrajectoryList.size() - 1, new AirbornePos(position, altitude.get()));
-        }*/
     }
 
     /**
@@ -155,14 +140,6 @@ public final class ObservableAircraftState implements AircraftStateSetter {
                 modifiableTrajectoryList.set(modifiableTrajectoryList.size() - 1, new AirbornePos(position.get(), altitude));
             }
         }
-
-
-        /*
-        this.altitude.set(altitude);
-        //if the last message timeStamp is the same than the actual timeStampMessage, change the last trajectory :
-        if (lastMessageTimeStampNs.get() == messageBeforeTimeStamps){
-            modifiableTrajectoryList.set(modifiableTrajectoryList.size() - 1, new AirbornePos(position.get(), altitude));
-        }*/
     }
 
     /**

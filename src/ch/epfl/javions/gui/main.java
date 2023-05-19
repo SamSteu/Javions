@@ -54,7 +54,6 @@ public final class main extends Application {
     private ObjectProperty<ObservableAircraftState> actualAircraftState;
     private long lastTimePurge;
     private boolean alreadyPurged = false;
-    private int numberPurged = 0;
     private ConcurrentLinkedQueue<RawMessage> sharedQueue;
     public static void main(String[] args) {launch(args);}
     public void start(Stage primaryStage) throws URISyntaxException, IOException {
@@ -112,12 +111,20 @@ public final class main extends Application {
             isReadByRadio = false;
         }
 
-        tableController.setOnDoubleClick(aircraftState -> mapController.centerOn(aircraftState.getPosition()));
+        tableController.setOnDoubleClick(aircraftState -> {
+            if (aircraftState != null){
+                mapController.centerOn(aircraftState.getPosition());
+            }
+        });
 
-        new Thread(() -> {
-            try {startAdsbThread();}
+        Thread adbsThread = new Thread(() -> {
+            try {
+                startAdsbThread();
+            }
             catch (IOException | InterruptedException e) {throw new RuntimeException(e);}
-        }).start();
+        });
+        adbsThread.setDaemon(true);
+        adbsThread.start();
 
 
         new AnimationTimer() {
