@@ -52,6 +52,9 @@ public final class main extends Application {
     private long startTime = 0;
     private boolean programIsRunning = true;
     private ObjectProperty<ObservableAircraftState> actualAircraftState;
+    private long lastTimePurge;
+    private boolean alreadyPurged = false;
+    private int numberPurged = 0;
     private ConcurrentLinkedQueue<RawMessage> sharedQueue;
     public static void main(String[] args) {launch(args);}
     public void start(Stage primaryStage) throws URISyntaxException, IOException {
@@ -132,8 +135,16 @@ public final class main extends Application {
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-                    //clear the planes if needed :
-                stateManager.purge();
+                if (!alreadyPurged){
+                    lastTimePurge = System.currentTimeMillis();
+                    alreadyPurged = true;
+                }
+                //clear the planes if needed :
+                if ((System.currentTimeMillis() - lastTimePurge) / 1000 >= 1){
+                    stateManager.purge();
+                    lastTimePurge = System.currentTimeMillis();
+                    numberPurged++;
+                }
             }
         }.start();
     }

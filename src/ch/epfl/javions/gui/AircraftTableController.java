@@ -84,8 +84,7 @@ public final class AircraftTableController {
 
         //take care of doubleClicking :
         tableView.setOnMouseClicked((e) -> {
-            if ((e.getClickCount() == 2) && (e.getButton() == MouseButton.PRIMARY) && (aircraftStateConsumer != null)){
-                setOnDoubleClick(aircraftStateConsumer);
+            if ((e.getClickCount() == 2) && (e.getButton() == MouseButton.PRIMARY) && (aircraftStateConsumer != null) && (actualAircraftState != null)){
                 aircraftStateConsumer.accept(actualAircraftState.get());
             }
         });
