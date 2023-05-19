@@ -6,333 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/TextUI$AddressComparator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/TextUI$AddressComparator.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/TextUI.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/TextUI.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftStateManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftStateManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftTableController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftTableController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/BaseMapController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/BaseMapController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/MapParameters.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/MapParameters.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/TileManager$TileId.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/TileManager$TileId.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/TileManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/TileManager.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/528.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/360/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/361/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/362/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/528.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/528.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/363/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/528.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/528.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/10/364/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/723/1058.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/723/1058.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/723/1061.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/723/1061.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/724/1061.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/724/1061.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/725/1057.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/725/1057.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/725/1062.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/725/1062.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/725/1063.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/725/1063.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1057.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1057.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1058.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1058.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1059.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1059.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1060.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1060.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1062.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1062.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1063.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/11/726/1063.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2121.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2121.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2124.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2124.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2125.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1447/2125.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2121.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2121.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2122.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1448/2122.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2121.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2121.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2122.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2122.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2123.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1449/2123.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2118.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2118.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2122.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2122.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2124.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2124.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2125.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/12/1450/2125.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4244.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4244.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4245.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4245.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4246.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4246.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4247.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2895/4247.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4245.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4245.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4246.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4246.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4247.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2896/4247.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4244.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4244.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4245.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4245.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4246.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4246.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4247.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2897/4247.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2898/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2898/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2898/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2898/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2899/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2899/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2899/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2899/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2899/4244.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/13/2899/4244.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5793/8488.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5793/8488.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5793/8492.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5793/8492.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5793/8493.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5793/8493.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5794/8490.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5794/8490.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5794/8492.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5794/8492.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5795/8492.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5795/8492.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5795/8493.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/14/5795/8493.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11588/16979.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11588/16979.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11588/16982.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11588/16982.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11588/16984.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11588/16984.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11589/16979.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11589/16979.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11589/16984.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/15/11589/16984.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/16/23180/33962.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/16/23180/33962.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/16/23180/33964.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/16/23180/33964.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46356/67927.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46356/67927.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46357/67925.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46357/67925.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46358/67926.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46358/67926.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46359/67928.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/17/46359/67928.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/64.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/64.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/65.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/65.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/66.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/66.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/67.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/67.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/68.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/43/68.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/44/67.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/44/67.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/44/68.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/7/44/68.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/89/130.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/89/130.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/127.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/127.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/128.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/128.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/129.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/129.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/130.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/90/130.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/91/126.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/91/126.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/91/127.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/91/127.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/92/128.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/92/128.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/92/130.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/92/130.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/92/132.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/92/132.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/94/138.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/94/138.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/94/139.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/94/139.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/94/140.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/8/94/140.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/180/262.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/180/262.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/180/263.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/180/263.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/180/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/180/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/181/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/181/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/181/266.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/181/266.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/182/262.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/182/262.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/182/263.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/182/263.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/182/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/182/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/183/263.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/183/263.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/183/264.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/183/264.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/183/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/tile-cache/9/183/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/528.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/360/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/528.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/361/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/528.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/362/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/528.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/534.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/535.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/536.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/363/537.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/527.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/528.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/529.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/530.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/531.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/532.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/10/364/533.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/723/1058.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/723/1058.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/723/1061.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/723/1061.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/724/1061.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/724/1061.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/725/1057.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/725/1057.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/725/1062.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/725/1062.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/725/1063.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/725/1063.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/726/1057.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/726/1057.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/726/1058.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/726/1058.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/726/1059.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/726/1059.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/726/1060.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/726/1060.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/726/1062.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/726/1062.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/11/726/1063.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/11/726/1063.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1447/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1447/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1447/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1447/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1447/2121.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1447/2121.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1447/2124.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1447/2124.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1447/2125.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1447/2125.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1448/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1448/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1448/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1448/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1448/2121.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1448/2121.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1448/2122.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1448/2122.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1449/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1449/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1449/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1449/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1449/2121.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1449/2121.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1449/2122.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1449/2122.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1449/2123.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1449/2123.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1450/2118.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1450/2118.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1450/2119.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1450/2119.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1450/2120.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1450/2120.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1450/2122.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1450/2122.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1450/2124.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1450/2124.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/12/1450/2125.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/12/1450/2125.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2895/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2895/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2895/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2895/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2895/4244.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2895/4244.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2895/4245.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2895/4245.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2895/4246.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2895/4246.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2895/4247.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2895/4247.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2896/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2896/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2896/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2896/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2896/4245.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2896/4245.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2896/4246.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2896/4246.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2896/4247.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2896/4247.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2897/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2897/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2897/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2897/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2897/4244.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2897/4244.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2897/4245.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2897/4245.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2897/4246.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2897/4246.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2897/4247.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2897/4247.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2898/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2898/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2898/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2898/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2899/4242.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2899/4242.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2899/4243.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2899/4243.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/13/2899/4244.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/13/2899/4244.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5793/8488.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5793/8488.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5793/8492.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5793/8492.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5793/8493.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5793/8493.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5794/8490.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5794/8490.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5794/8492.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5794/8492.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5795/8492.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5795/8492.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/14/5795/8493.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/14/5795/8493.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/15/11588/16979.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/15/11588/16979.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/15/11588/16982.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/15/11588/16982.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/15/11588/16984.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/15/11588/16984.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/15/11589/16979.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/15/11589/16979.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/15/11589/16984.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/15/11589/16984.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/16/23180/33962.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/16/23180/33962.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/16/23180/33964.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/16/23180/33964.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/17/46356/67927.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/17/46356/67927.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/17/46357/67925.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/17/46357/67925.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/17/46358/67926.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/17/46358/67926.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/17/46359/67928.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/17/46359/67928.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/43/64.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/43/64.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/43/65.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/43/65.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/43/66.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/43/66.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/43/67.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/43/67.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/43/68.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/43/68.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/44/67.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/44/67.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/7/44/68.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/7/44/68.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/89/130.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/89/130.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/90/127.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/90/127.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/90/128.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/90/128.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/90/129.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/90/129.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/90/130.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/90/130.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/91/126.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/91/126.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/91/127.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/91/127.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/92/128.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/92/128.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/92/130.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/92/130.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/92/132.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/92/132.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/94/138.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/94/138.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/94/139.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/94/139.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/8/94/140.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/8/94/140.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/180/262.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/180/262.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/180/263.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/180/263.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/180/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/180/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/181/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/181/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/181/266.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/181/266.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/182/262.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/182/262.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/182/263.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/182/263.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/182/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/182/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/183/263.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/183/263.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/183/264.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/183/264.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/tile-cache/9/183/265.png" beforeDir="false" afterPath="$PROJECT_DIR$/resources/tile-cache/9/183/265.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/TextUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/TextUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateSetter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/adsb/AircraftStateSetter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/test/mp3/ch/epfl/javions/gui/AircraftTableControllerTest$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/test/mp3/ch/epfl/javions/gui/AircraftTableControllerTest$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/javions/test/mp3/ch/epfl/javions/gui/AircraftTableControllerTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/test/mp3/ch/epfl/javions/gui/AircraftTableControllerTest.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftStateManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftStateManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ColorRamp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ColorRamp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/MapParameters.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/MapParameters.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/TileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/TileManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/adsb/AircraftState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftStateAccumulatorTestFinal.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/test/adsb/AircraftStateAccumulatorTestFinal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/javions/gui/AircraftTableControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/javions/gui/AircraftTableControllerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -360,24 +47,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "C:/Users/gubli/Bureau/programmation/programmes/timerEtude",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "terminal"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/gubli/Bureau/programmation/programmes/timerEtude&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="ch.epfl.javions" />
       <recent name="ch.epfl.javions.demodulation" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.AircraftTableControllerTest">
+  <component name="RunManager" selected="Application.main">
     <configuration name="AircraftTableControllerTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.gui.AircraftTableControllerTest" />
       <module name="mp3" />
@@ -420,51 +107,53 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AdsbDemodulatorTestFinal" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.gui.main" />
       <module name="mp3" />
+      <option name="PROGRAM_PARAMETERS" value="&quot;messages_20230318_0915.bin&quot;" />
+      <option name="REDIRECT_INPUT" value="true" />
+      <option name="INPUT_FILE" value="$PROJECT_DIR$/resources/samples_20230304_1442.bin" />
+      <option name="VM_PARAMETERS" value="--module-path $JFX_PATH$ --add-modules javafx.controls" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
+          <option name="PATTERN" value="ch.epfl.javions.gui.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.AdsbDemodulatorTestFinal" />
-      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AdsbDemodulatorTestFinal.adsbDemodulatorNextMessageWorksOnGivenSamples" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="AdsbDemodulationTest.AdsbDemodulationTestWithBigSampleFile" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="mp3" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ch.epfl.test.demodulation.*" />
+          <option name="PATTERN" value="ch.epfl.javions.demodulation.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="ch.epfl.test.demodulation" />
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.test.demodulation.AdsbDemodulatorTestFinal" />
-      <option name="METHOD_NAME" value="adsbDemodulatorNextMessageWorksOnGivenSamples" />
+      <option name="PACKAGE_NAME" value="ch.epfl.javions.demodulation" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.javions.demodulation.AdsbDemodulationTest" />
+      <option name="METHOD_NAME" value="AdsbDemodulationTestWithBigSampleFile" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.main" />
       <item itemvalue="Application.AircraftTableControllerTest" />
       <item itemvalue="Application.TestAircraftController" />
       <item itemvalue="Application.BaseMapControllerTest" />
-      <item itemvalue="JUnit.AdsbDemodulatorTestFinal" />
-      <item itemvalue="JUnit.AdsbDemodulatorTestFinal.adsbDemodulatorNextMessageWorksOnGivenSamples" />
+      <item itemvalue="JUnit.AdsbDemodulationTest.AdsbDemodulationTestWithBigSampleFile" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.AircraftTableControllerTest" />
-        <item itemvalue="Application.TestAircraftController" />
-        <item itemvalue="JUnit.AdsbDemodulatorTestFinal.adsbDemodulatorNextMessageWorksOnGivenSamples" />
-        <item itemvalue="JUnit.AdsbDemodulatorTestFinal" />
+        <item itemvalue="Application.main" />
         <item itemvalue="Application.BaseMapControllerTest" />
+        <item itemvalue="Application.AircraftTableControllerTest" />
+        <item itemvalue="JUnit.AdsbDemodulationTest.AdsbDemodulationTestWithBigSampleFile" />
+        <item itemvalue="Application.TestAircraftController" />
       </list>
     </recent_temporary>
   </component>
@@ -607,12 +296,9 @@
           <option name="timeStamp" value="277" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java</url>
-          <line>128</line>
-          <properties>
-            <option name="lambda-ordinal" value="-1" />
-          </properties>
-          <option name="timeStamp" value="304" />
+          <url>file://$PROJECT_DIR$/test/ch/epfl/javions/gui/AircraftTableControllerTest.java</url>
+          <line>45</line>
+          <option name="timeStamp" value="310" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

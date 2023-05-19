@@ -79,6 +79,7 @@ public final class AircraftStateManager {
         for (ObservableAircraftState state : knownPositionPlane){
             if (((actualLastTime - state.getLastMessageTimeStampNs()) / 10000000000.) >= 60){
                 knownPositionPlane.remove(state);
+                allPlaneStates.remove(state);
                 break;
             }
         }

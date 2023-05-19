@@ -112,6 +112,13 @@ public final class ObservableAircraftState implements AircraftStateSetter {
     @Override
     public void setPosition(GeoPos position) {
         this.position.set(position);
+        //if the altitude is known :
+        if (!(Math.abs(altitude.get()) < 0.00001)){
+            modifiableTrajectoryList.add(new AirbornePos(position, altitude.get()));
+        }
+
+        /*
+        this.position.set(position);
         //if the trajectory list is null or the position is different than the last position, add a new arbornePos :
         if (modifiableTrajectoryList.size() == 0){
             modifiableTrajectoryList.add(new AirbornePos(position, altitude.get()));
@@ -123,7 +130,7 @@ public final class ObservableAircraftState implements AircraftStateSetter {
         //if the last message timeStamp is the same than the actual timeStampMessage, change the last trajectory :
         if (lastMessageTimeStampNs.get() == messageBeforeTimeStamps){
             modifiableTrajectoryList.set(modifiableTrajectoryList.size() - 1, new AirbornePos(position, altitude.get()));
-        }
+        }*/
     }
 
     /**
@@ -140,10 +147,22 @@ public final class ObservableAircraftState implements AircraftStateSetter {
     @Override
     public void setAltitude(double altitude) {
         this.altitude.set(altitude);
+        if (position.get() != null){
+            if (modifiableTrajectoryList.size() == 0){
+                modifiableTrajectoryList.add(new AirbornePos(position.get(), altitude));
+            }
+            else if (lastMessageTimeStampNs.get() == messageBeforeTimeStamps){
+                modifiableTrajectoryList.set(modifiableTrajectoryList.size() - 1, new AirbornePos(position.get(), altitude));
+            }
+        }
+
+
+        /*
+        this.altitude.set(altitude);
         //if the last message timeStamp is the same than the actual timeStampMessage, change the last trajectory :
         if (lastMessageTimeStampNs.get() == messageBeforeTimeStamps){
             modifiableTrajectoryList.set(modifiableTrajectoryList.size() - 1, new AirbornePos(position.get(), altitude));
-        }
+        }*/
     }
 
     /**

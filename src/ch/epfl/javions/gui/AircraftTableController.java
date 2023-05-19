@@ -60,7 +60,6 @@ public final class AircraftTableController {
                 allAircraftStatesList.add(change.getElementAdded());
             }
             else allAircraftStatesList.remove(change.getElementRemoved());
-            //allAircraftStatesList.sort(Comparator.comparing(e -> e.getAddress().string()));
         });
 
         //set the size of the table's column :
@@ -86,6 +85,7 @@ public final class AircraftTableController {
         //take care of doubleClicking :
         tableView.setOnMouseClicked((e) -> {
             if ((e.getClickCount() == 2) && (e.getButton() == MouseButton.PRIMARY) && (aircraftStateConsumer != null)){
+                setOnDoubleClick(aircraftStateConsumer);
                 aircraftStateConsumer.accept(actualAircraftState.get());
             }
         });

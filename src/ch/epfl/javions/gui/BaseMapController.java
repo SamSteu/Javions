@@ -85,7 +85,7 @@ public final class BaseMapController {
         mapParameters.minXProperty().addListener((o, Ov, Nv) -> redrawOnNextPulse());
         mapParameters.minYProperty().addListener((o, Ov, Nv) -> redrawOnNextPulse());
         pane.widthProperty().addListener((o, oV, nV) -> redrawOnNextPulse());
-        pane.heightProperty().addListener((o, oV, nV) -> redrawIfNeeded());
+        pane.heightProperty().addListener((o, oV, nV) -> redrawOnNextPulse());
     }
 
 
@@ -113,8 +113,8 @@ public final class BaseMapController {
      * @param position to be centered
      */
     public void centerOn(GeoPos position){
-        double xInTopLeft = WebMercator.x(mapParameters.getZoom(), position.longitude()) - pane.getWidth();
-        double yInTopLeft = WebMercator.y(mapParameters.getZoom(), position.latitude()) - pane.getHeight();
+        double xInTopLeft = WebMercator.x(mapParameters.getZoom(), position.longitude()) - pane.getWidth() / 2d;
+        double yInTopLeft = WebMercator.y(mapParameters.getZoom(), position.latitude()) - pane.getHeight() / 2d;
         mapParameters.scroll(xInTopLeft - mapParameters.getMinX(), yInTopLeft - mapParameters.getMinY());
     }
 

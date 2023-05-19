@@ -1,0 +1,186 @@
+/*
+ *	Author:      Samuel Steullet
+ *	Date:        11.05.2023
+ */
+package ch.epfl.javions.gui;
+/*
+ *	Author:      Samuel Steullet
+ *	Date:        11.05.2023
+ */
+
+import ch.epfl.javions.GeoPos;
+import ch.epfl.javions.adsb.AircraftStateSetter;
+import ch.epfl.javions.adsb.Message;
+import ch.epfl.javions.adsb.MessageParser;
+import ch.epfl.javions.adsb.RawMessage;
+import ch.epfl.javions.aircraft.AircraftDatabase;
+import ch.epfl.javions.demodulation.AdsbDemodulator;
+import javafx.animation.AnimationTimer;
+import javafx.application.Application;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.geometry.Orientation;
+import javafx.scene.Scene;
+import javafx.scene.control.SplitPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
+import java.io.BufferedInputStream;
+import java.io.DataInputStream;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.file.Path;
+import java.util.concurrent.ConcurrentLinkedDeque;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.function.Consumer;
+
+public final class main extends Application {
+    private static final String BASE_AIRCRAFT = "/aircraft.zip";
+    private static final int INITIAL_ZOOM = 8;
+    private static final int INITIAL_X = 33530;
+    private static final int INITIAL_Y = 23070;
+    private static final int MIN_WIDTH_FOR_WINDOW = 800;
+    private static final int MIN_HEIGHT_FOR_WINDOW = 600;
+    private static final String MEMORY_DISK = "tile-cache";
+    private static final String SERVER_NAME = "tile.openstreetmap.org";
+    private SplitPane mainPane;
+    private boolean isReadByRadio;
+    private long startTime = 0;
+    private boolean programIsRunning = true;
+    private ObjectProperty<ObservableAircraftState> actualAircraftState;
+    private ConcurrentLinkedQueue<RawMessage> sharedQueue;
+    public static void main(String[] args) {launch(args);}
+    public void start(Stage primaryStage) throws URISyntaxException, IOException {
+        actualAircraftState = new SimpleObjectProperty<>();
+
+        //create database :
+        URL u = getClass().getResource(BASE_AIRCRAFT);
+        assert u != null;
+        Path p = Path.of(u.toURI());
+        AircraftDatabase dataBase = new AircraftDatabase(p.toString());
+
+
+        TileManager tileManager = new TileManager(Path.of(MEMORY_DISK), SERVER_NAME);
+        MapParameters mapParameters = new MapParameters(INITIAL_ZOOM, INITIAL_X, INITIAL_Y);
+        AircraftStateManager stateManager = new AircraftStateManager(dataBase);
+
+        AircraftController aircraftController = new AircraftController(mapParameters, stateManager.states(), actualAircraftState);
+        BaseMapController mapController = new BaseMapController(tileManager, mapParameters);
+        StatusLineController lineController = new StatusLineController();
+        AircraftTableController  tableController = new AircraftTableController(stateManager.states(), actualAircraftState);
+
+
+
+        //resize the window and set the title :
+        primaryStage.setMinWidth(MIN_WIDTH_FOR_WINDOW);
+        primaryStage.setMinHeight(MIN_HEIGHT_FOR_WINDOW);
+        primaryStage.setTitle("Javions");
+
+
+        sharedQueue = new ConcurrentLinkedQueue<>();
+
+        //create stackPane containing the pane of the map and the aircraft :
+        StackPane stackPane = new StackPane(mapController.pane(), aircraftController.pane());
+
+        //creates the borderPane containing the pane of the table controller and the line status :
+        BorderPane borderPane = new BorderPane();
+        borderPane.setCenter(tableController.pane());
+        borderPane.setTop(lineController.pane());
+
+
+        mainPane = new SplitPane(stackPane, borderPane);
+        //set the main pane to vertical
+        mainPane.setOrientation(Orientation.VERTICAL);
+
+        primaryStage.setScene(new Scene(mainPane));
+        primaryStage.show();
+
+
+        //when there is no parameters passed at the execution of the program, the System.in input is read :
+        if (getParameters().getRaw().size() == 0){
+            isReadByRadio = true;
+        }
+        //if a parameter is passed, the demodulator reads from the file name passed in argument :
+        else {
+            isReadByRadio = false;
+        }
+
+        tableController.setOnDoubleClick(aircraftState -> mapController.centerOn(aircraftState.getPosition()));
+
+        new Thread(() -> {
+            try {startAdsbThread();}
+            catch (IOException | InterruptedException e) {throw new RuntimeException(e);}
+        }).start();
+
+
+        new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                try {
+                    if (sharedQueue.size() != 0){
+                        Message m;
+                        if ((m = MessageParser.parse(sharedQueue.poll())) != null){
+                            stateManager.updateWithMessage(m);
+                            lineController.messageCountProperty().set(lineController.messageCountProperty().getValue() + 1);
+                            lineController.aircraftCountProperty().bind(Bindings.createIntegerBinding(() -> stateManager.states().size(), stateManager.states()));
+                        }
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                    //clear the planes if needed :
+                stateManager.purge();
+            }
+        }.start();
+    }
+
+    private void startAdsbThread() throws IOException, InterruptedException {
+
+        startTime = System.currentTimeMillis();
+        long actualTime;
+
+        RawMessage actualMessage;
+        if (!isReadByRadio){
+            try (DataInputStream inputStream = new DataInputStream(
+                    new BufferedInputStream(
+                            new FileInputStream("resources/" + getParameters().getRaw().get(0))))){
+                boolean notAtTheEnd = true;
+                byte[] bytes = new byte[RawMessage.LENGTH];
+
+                long timeInFile;
+
+                while (notAtTheEnd){
+                    timeInFile = inputStream.readLong();
+                    actualTime = System.currentTimeMillis();
+
+                    if (actualTime - startTime < timeInFile / 1000000){
+                        Thread.sleep(((timeInFile / 1000000)) - actualTime + startTime);
+                    }
+
+                    int numberBytesRead = inputStream.readNBytes(bytes, 0, RawMessage.LENGTH);
+                    if (numberBytesRead != RawMessage.LENGTH){
+                        notAtTheEnd = false;
+                    }
+                    else {
+                        RawMessage message;
+                        if ((message = RawMessage.of(timeInFile, bytes)) != null){
+                            sharedQueue.add(message);
+                        }
+                    }
+                }
+            }
+        }
+        else{
+            AdsbDemodulator demodulator = new AdsbDemodulator(System.in);
+            while ((actualMessage = demodulator.nextMessage()) != null){
+                sharedQueue.add(actualMessage);
+            }
+        }
+
+        programIsRunning = false;
+    }
+}

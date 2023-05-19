@@ -141,7 +141,7 @@ public final class AircraftController {
         ));
 
         //create mouse event :
-        labelIconGroup.setOnMouseClicked((e) -> stateOfActualPlane.set(aircraftState));
+        labelIconGroup.setOnMouseClicked(e -> stateOfActualPlane.set(aircraftState));
 
         //create the icon group
         iconGroup(aircraftState, labelIconGroup);
@@ -184,11 +184,15 @@ public final class AircraftController {
             identifiactionPlane = aircraftState.getAddress().string();
         }
 
-        //bind the text with the altitude and the speed :
+        //bind the text with the altitude and the speed
+        //if the altitude or the velocity or the two are equal to 0, the speed or altitude is not defined
+        //so we need to write a "?" instead of the value :
         textLabel.textProperty().bind(Bindings.createStringBinding(() ->
-                        String.format("%s" + "\n" + "%.0f km/h" + "\u2002" + "%.0f mètres",
-                                identifiactionPlane, Units.convert(aircraftState.getVelocity(),
-                                        Units.Speed.METER_PER_SECOND, Units.Speed.KILOMETER_PER_HOUR), aircraftState.getAltitude()),
+                        String.format("%s" + "\n" + (Math.abs(aircraftState.getVelocity()) < 0.00000001 ? "%s km/h" : "%.0f km/h")
+                                        + "\u2002" + (Math.abs(aircraftState.getAltitude()) < 0.00000001 ? "%s m" : "%.0f m"),
+                                identifiactionPlane, (Math.abs(aircraftState.getVelocity()) < 0.00000001 ? "?" :
+                                        Units.convert(aircraftState.getVelocity(), Units.Speed.METER_PER_SECOND, Units.Speed.KILOMETER_PER_HOUR)),
+                                (Math.abs(aircraftState.getAltitude()) < 0.00000001 ? "?" : aircraftState.getAltitude())),
                             aircraftState.altitudeProperty(), aircraftState.velocityProperty()));
 
         //bind the rectangle with the height and width of the text :

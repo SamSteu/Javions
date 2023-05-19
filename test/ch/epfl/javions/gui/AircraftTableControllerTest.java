@@ -42,6 +42,7 @@ public final class AircraftTableControllerTest extends Application {
             byte[] bytes = new byte[RawMessage.LENGTH];
             while (true) {
                 long timeStampNs = s.readLong();
+                System.out.println(timeStampNs);
                 int bytesRead = s.readNBytes(bytes, 0, bytes.length);
                 assert bytesRead == RawMessage.LENGTH;
                 messageList.add(RawMessage.of(timeStampNs, bytes));
