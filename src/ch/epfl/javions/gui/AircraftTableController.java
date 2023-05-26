@@ -4,8 +4,10 @@
  */
 package ch.epfl.javions.gui;
 /*
- *	Author:      Samuel Steullet
+ *	Author:      Samuel Steullet, Dàniel Hliva
  *	Date:        07.05.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import ch.epfl.javions.Units;
@@ -27,6 +29,10 @@ import java.util.Comparator;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+/**
+ * class that take care of the table containing all the planes. Creates all
+ * the bindings necessary to update this table with the states of the planes.
+ */
 public final class AircraftTableController {
     private static final int WIDTH_PREF_OACI = 60;
     private static final int WIDTH_PREF_CALLSIGN = 70;
@@ -34,6 +40,9 @@ public final class AircraftTableController {
     private static final int WIDTH_PREF_MODEL = 230;
     private static final int WIDTH_PREF_TYPE_DESIGNATOR = 50;
     private static final int WIDTH_PREF_DESCRIPTION = 70;
+    private static final int DOUBLE_CLICK = 2;
+    private static final int MAX_LONGITUDE_LATITUDE_DIGIT = 4;
+    private static final int MAX_ALTITUDE_VELOCITY_DIGIT = 0;
     private ObservableSet<ObservableAircraftState> allAircraftStates;
     private ObjectProperty<ObservableAircraftState> actualAircraftState;
     private final TableView<ObservableAircraftState> tableView;
@@ -41,6 +50,8 @@ public final class AircraftTableController {
     private Consumer<ObservableAircraftState> aircraftStateConsumer;
 
     /**
+     * add the bindings necessary to update the table (observable set of aircraft states,
+     * selected aircraft state, double click)
      * @param allAircraftStates : observable set of aircraft states
      * @param actualAircraftState : property that contains the selected aircraft
      */
@@ -84,7 +95,8 @@ public final class AircraftTableController {
 
         //take care of doubleClicking :
         tableView.setOnMouseClicked((e) -> {
-            if ((e.getClickCount() == 2) && (e.getButton() == MouseButton.PRIMARY) && (aircraftStateConsumer != null) && (actualAircraftState != null)){
+            if ((e.getClickCount() == DOUBLE_CLICK) && (e.getButton() == MouseButton.PRIMARY) &&
+                    (aircraftStateConsumer != null) && (actualAircraftState != null)){
                 aircraftStateConsumer.accept(actualAircraftState.get());
             }
         });
@@ -104,7 +116,8 @@ public final class AircraftTableController {
         createOneStringColumn(WIDTH_PREF_CALLSIGN, f -> f.callSignProperty().map(g -> f.getCallSign().string()), "Indicatif");
 
         //Creates the register column :
-        createOneStringColumn(WIDTH_PREF_REGISTRATION, f -> new ReadOnlyObjectWrapper<>(f.getRegistration() == null ? null : f.getRegistration().string()), "Immatriculation");
+        createOneStringColumn(WIDTH_PREF_REGISTRATION, f -> new ReadOnlyObjectWrapper<>(f.getRegistration() == null ?
+                null : f.getRegistration().string()), "Immatriculation");
 
         //Creates the model column :
         createOneStringColumn(WIDTH_PREF_MODEL, f -> new ReadOnlyObjectWrapper<>(f.getModel()), "Modèle");
@@ -139,18 +152,18 @@ public final class AircraftTableController {
      */
     private void createDoubleColumn() {
         //creates longitude column :
-        createOneDoubleColumn(4, "Longitude (°)", f -> f.positionProperty().map(g -> f.getPosition().longitude()),
+        createOneDoubleColumn(MAX_LONGITUDE_LATITUDE_DIGIT, "Longitude (°)", f -> f.positionProperty().map(g -> f.getPosition().longitude()),
                 Units.Angle.RADIAN, Units.Angle.DEGREE);
 
         //creates latitude column :
-        createOneDoubleColumn(4, "Latitude (°)", f -> f.positionProperty().map(g -> f.getPosition().latitude()),
+        createOneDoubleColumn(MAX_LONGITUDE_LATITUDE_DIGIT, "Latitude (°)", f -> f.positionProperty().map(g -> f.getPosition().latitude()),
                 Units.Angle.RADIAN, Units.Angle.DEGREE);
 
         //creates altitude column :
-        createOneDoubleColumn(0, "Altitude (m)", f -> f.altitudeProperty().map(g -> f.getAltitude()), 1, 1);
+        createOneDoubleColumn(MAX_ALTITUDE_VELOCITY_DIGIT, "Altitude (m)", f -> f.altitudeProperty().map(g -> f.getAltitude()), 1, 1);
 
         //creates velocity column :
-        createOneDoubleColumn(0, "Vitesse (km/h)", f -> f.velocityProperty().map(g -> f.getVelocity()),
+        createOneDoubleColumn(MAX_ALTITUDE_VELOCITY_DIGIT, "Vitesse (km/h)", f -> f.velocityProperty().map(g -> f.getVelocity()),
                 Units.Speed.METER_PER_SECOND, Units.Speed.KILOMETER_PER_HOUR);
     }
 
@@ -172,8 +185,8 @@ public final class AircraftTableController {
         column.setCellValueFactory(e -> {
             StringProperty longitudeStringProperty = new SimpleStringProperty();
             longitudeStringProperty.bind(Bindings.createStringBinding(() ->
-                            numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)).equals("0") ? null :
-                                    numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)),
+                            numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)).equals("0") ?
+                                    null : numberFormatter.format(Units.convert(function.apply(e.getValue()).getValue(), convertFrom, convertTo)),
                     function.apply(e.getValue()))
             );
             return longitudeStringProperty;
@@ -195,6 +208,10 @@ public final class AircraftTableController {
      */
     public TableView pane(){return tableView;}
 
+    /**
+     * set the consumer attribute to the consumer passed in argument
+     * @param aircraftStateConsumer : new consumer
+     */
     public void setOnDoubleClick(Consumer<ObservableAircraftState> aircraftStateConsumer){
         this.aircraftStateConsumer = aircraftStateConsumer;
     }

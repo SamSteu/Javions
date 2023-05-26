@@ -4,12 +4,12 @@
  */
 package ch.epfl.javions.gui;
 /*
- *	Author:      Samuel Steullet
- *	Date:        11.05.2023
+ *	Author:      Samuel Steullet, Dàniel Hliva
+ *	Date:        11.05.
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
-import ch.epfl.javions.GeoPos;
-import ch.epfl.javions.adsb.AircraftStateSetter;
 import ch.epfl.javions.adsb.Message;
 import ch.epfl.javions.adsb.MessageParser;
 import ch.epfl.javions.adsb.RawMessage;
@@ -34,28 +34,53 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.function.Consumer;
 
+/**
+ * main class that contains the map, the table controller and the line seperating the 2.
+ * This class also creates a separate Thread that read the messages
+ */
 public final class main extends Application {
     private static final String BASE_AIRCRAFT = "/aircraft.zip";
     private static final int INITIAL_ZOOM = 8;
-    private static final int INITIAL_X = 33530;
-    private static final int INITIAL_Y = 23070;
+    private static final int INITIAL_X = 33_530;
+    private static final int INITIAL_Y = 23_070;
     private static final int MIN_WIDTH_FOR_WINDOW = 800;
     private static final int MIN_HEIGHT_FOR_WINDOW = 600;
+    private static final int DELAY_BETWEEN_PURGE = 1;
+    private static final int DIVISOR_FROM_PS_TO_MS = 1_000_000;
     private static final String MEMORY_DISK = "tile-cache";
     private static final String SERVER_NAME = "tile.openstreetmap.org";
     private SplitPane mainPane;
     private boolean isReadByRadio;
     private long startTime = 0;
-    private boolean programIsRunning = true;
     private ObjectProperty<ObservableAircraftState> actualAircraftState;
     private long lastTimePurge;
     private boolean alreadyPurged = false;
     private ConcurrentLinkedQueue<RawMessage> sharedQueue;
+
+    /**
+     * launch the arguments, if there is no arguments, launch from the System.in (radio), if
+     * there is, launch from the file placed in the first index of the arguments
+     * @param args to launch
+     */
     public static void main(String[] args) {launch(args);}
+
+    /**
+     * method that creates all the classes used to create the application (tileManager,
+     * AircraftDataBase, mapParameters, stateManager, aircraftController, baseMapController,
+     * statusLineController, aircraftTableController).
+     * Create also a ConcurrentLinkedQueue that is shared between the main thread and the demodulator thread
+     * used to store the messages
+     * Start the demodulator thread
+     * Create an animation
+     * @param primaryStage the primary stage for this application, onto which
+     * the application scene can be set.
+     * Applications may create other stages, if needed, but they will not be
+     * primary stages.
+     * @throws URISyntaxException
+     * @throws IOException
+     */
     public void start(Stage primaryStage) throws URISyntaxException, IOException {
         actualAircraftState = new SimpleObjectProperty<>();
 
@@ -126,7 +151,9 @@ public final class main extends Application {
         adbsThread.setDaemon(true);
         adbsThread.start();
 
-
+        /**
+        * anonymous class that updates the messages and the stateLineController
+        */
         new AnimationTimer() {
             @Override
             public void handle(long now) {
@@ -147,20 +174,28 @@ public final class main extends Application {
                     alreadyPurged = true;
                 }
                 //clear the planes if needed :
-                if ((System.currentTimeMillis() - lastTimePurge) / 1000 >= 1){
+                if ((System.currentTimeMillis() - lastTimePurge) / 1000d >= DELAY_BETWEEN_PURGE){
                     stateManager.purge();
                     lastTimePurge = System.currentTimeMillis();
-                    numberPurged++;
                 }
             }
         }.start();
     }
 
+    /**
+     * method that reads the messages from the radio or from the file depending on the
+     * arguments passed in the args.
+     * If the method reads the messages from the file, wait the right amount of time to
+     * represent the reality
+     * @throws IOException
+     * @throws InterruptedException
+     */
     private void startAdsbThread() throws IOException, InterruptedException {
 
         startTime = System.currentTimeMillis();
         long actualTime;
 
+        //read from the file :
         RawMessage actualMessage;
         if (!isReadByRadio){
             try (DataInputStream inputStream = new DataInputStream(
@@ -175,8 +210,9 @@ public final class main extends Application {
                     timeInFile = inputStream.readLong();
                     actualTime = System.currentTimeMillis();
 
-                    if (actualTime - startTime < timeInFile / 1000000){
-                        Thread.sleep(((timeInFile / 1000000)) - actualTime + startTime);
+                    //sleep the right amount of time :
+                    if (actualTime - startTime < timeInFile / DIVISOR_FROM_PS_TO_MS){
+                        Thread.sleep(((timeInFile / DIVISOR_FROM_PS_TO_MS)) - actualTime + startTime);
                     }
 
                     int numberBytesRead = inputStream.readNBytes(bytes, 0, RawMessage.LENGTH);
@@ -192,13 +228,12 @@ public final class main extends Application {
                 }
             }
         }
+        //read from the radio :
         else{
             AdsbDemodulator demodulator = new AdsbDemodulator(System.in);
             while ((actualMessage = demodulator.nextMessage()) != null){
                 sharedQueue.add(actualMessage);
             }
         }
-
-        programIsRunning = false;
     }
 }

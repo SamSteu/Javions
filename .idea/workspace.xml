@@ -6,13 +6,18 @@
   <component name="ChangeListManager">
     <list default="true" id="d0965f43-d0d5-4277-888d-a525a9e48e92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftTableController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/AircraftTableController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState$AirbornePos.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/ObservableAircraftState.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main$1.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/javions/production/mp3/ch/epfl/javions/gui/main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftIcon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftIcon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftStateManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftStateManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftTableController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/BaseMapController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ColorRamp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ColorRamp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/MapParameters.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/MapParameters.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/ObservableAircraftState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/StatusLineController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/StatusLineController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/TileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/TileManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ch/epfl/javions/gui/main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/javions/gui/main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,17 +46,17 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "C:/Users/gubli/Bureau/programmation/programmes/timerEtude",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "terminal"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/gubli/Bureau/programmation/programmes/timerEtude&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="ch.epfl.javions" />
@@ -283,11 +288,6 @@
           <url>file://$PROJECT_DIR$/test/ch/epfl/test/adsb/CprDecoderTestFinal.java</url>
           <line>36</line>
           <option name="timeStamp" value="262" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/ch/epfl/javions/gui/AircraftController.java</url>
-          <line>72</line>
-          <option name="timeStamp" value="277" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/test/ch/epfl/javions/gui/AircraftTableControllerTest.java</url>

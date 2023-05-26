@@ -4,8 +4,10 @@
  */
 package ch.epfl.javions.gui;
 /*
- *	Author:      Samuel Steullet
+ *	Author:      Samuel Steullet, Dàniel Hliva
  *	Date:        26.04.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
  */
 
 import ch.epfl.javions.Math2;
@@ -14,10 +16,17 @@ import javafx.beans.property.*;
 
 import java.util.Vector;
 
+/**
+ * class that represents the visible part of the map, it contains a zoom property,
+ * a property for the x position of the top left corner of the visible map and for
+ * the y position of the top left corner of the visible map
+ */
 public final class MapParameters {
     private IntegerProperty zoom;
     private DoubleProperty minX;        //minX and minY are the coordinates of the up left corner
     private DoubleProperty minY;
+    private static final int MIN_ZOOM_LEVEL = 6;
+    private static final int MAX_ZOOM_LEVEL = 19;
 
     /**
      * @param zoom of the map
@@ -26,7 +35,7 @@ public final class MapParameters {
      * @throws IllegalArgumentException if the zoom is smaller than 6 or bigger than 19
      */
     public MapParameters(int zoom, double minX, double minY){
-        Preconditions.checkArgument((zoom >= 6) && (zoom <= 19));
+        Preconditions.checkArgument((zoom >= MIN_ZOOM_LEVEL) && (zoom <= MAX_ZOOM_LEVEL));
         this.zoom = new SimpleIntegerProperty(zoom);
         this.minX = new SimpleDoubleProperty(minX);
         this.minY = new SimpleDoubleProperty(minY);
@@ -38,22 +47,21 @@ public final class MapParameters {
      * else set the zoom to the zoom value added to the deltaZoom
      * change the minX and minY to keep the top left corner at the same place
      * @param deltaZoom to be added to the actual zoom
+     * @throws IllegalArgumentException if min is bigger than max
      */
     public void changeZoomLevel(int deltaZoom){
-        Math2.clamp(6, zoom.get() + deltaZoom, 19);
+        Math2.clamp(MIN_ZOOM_LEVEL, zoom.get() + deltaZoom, MAX_ZOOM_LEVEL);
         zoom.set(zoom.get() + deltaZoom);
         if (deltaZoom > 0){
             scroll(minX.get(), minY.get());
-            //scroll(Math.scalb(minX.get(), deltaZoom), Math.scalb(minY.get(), deltaZoom));
         }
         else if (deltaZoom < 0){
             scroll(-minX.get() / 2., -minY.get() / 2.);
-            //scroll(-Math.scalb(minX.get(), deltaZoom), -Math.scalb(minY.get(), -deltaZoom));
         }
     }
 
     /**
-     * translate the top left corner from it's initial position to it's initial position added to the
+     * translate the top left corner from its initial position to it's initial position added to the
      * vector components passed in argument
      * @param x component of the vector
      * @param y component of the vector
@@ -64,7 +72,7 @@ public final class MapParameters {
     }
 
     /**
-     * @return the zoom property
+     * @return the zoom property in readOnly mode
      */
     public ReadOnlyIntegerProperty zoomProperty(){
         return zoom;
@@ -78,7 +86,7 @@ public final class MapParameters {
     }
 
     /**
-     * @return the minX property
+     * @return the minX property in readOnly mode
      */
     public ReadOnlyDoubleProperty minXProperty(){
         return minX;
@@ -92,7 +100,7 @@ public final class MapParameters {
     }
 
     /**
-     * @return the minY property
+     * @return the minY property in readOnly mode
      */
     public ReadOnlyDoubleProperty minYProperty(){
         return minY;

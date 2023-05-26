@@ -47,6 +47,7 @@ public final class ColorRamp {
     private LinkedHashMap<Double, Color> colorMap;
     private final double distanceBetweenColor;
     private final int numberOfColor;
+    private static final int MIN_NUMBER_COLOR = 2;
 
     /**
      * space all the colors entered in argument in the value of a map, connect these colors to
@@ -57,7 +58,7 @@ public final class ColorRamp {
      */
     public ColorRamp(Color... color){
         numberOfColor = color.length;
-        Preconditions.checkArgument(numberOfColor >= 2);
+        Preconditions.checkArgument(numberOfColor >= MIN_NUMBER_COLOR);
         distanceBetweenColor = 1 / (double)(numberOfColor - 1);
         colorMap = new LinkedHashMap<>(numberOfColor, 0.75f, false);
         double number = 0;
@@ -82,7 +83,7 @@ public final class ColorRamp {
             return colorMap.get(iterator.next());
         }
         //if the number is bigger than 1, return the last color :
-        if (number >= 1){
+        else if (number >= 1){
             Color c = null;
             for (int i = 0 ; i < numberOfColor ; i++){
                 if (i == numberOfColor - 1){

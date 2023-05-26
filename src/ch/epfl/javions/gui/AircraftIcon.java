@@ -1,5 +1,10 @@
 package ch.epfl.javions.gui;
-
+/*
+ *	Author:      Samuel Steullet, Dàniel Hliva
+ *	Date:        23.04.2023
+ *  Samuel Steullet SCIPER      363873
+ *  Dàniel Hliva SCIPER         364034
+ */
 import ch.epfl.javions.aircraft.AircraftDescription;
 import ch.epfl.javions.aircraft.AircraftTypeDesignator;
 import ch.epfl.javions.aircraft.WakeTurbulenceCategory;
@@ -9,6 +14,9 @@ import java.util.Map;
 
 import static ch.epfl.javions.aircraft.WakeTurbulenceCategory.HEAVY;
 
+/**
+ * class that represents the different icons possible for the planes
+ */
 public enum AircraftIcon {
     AIRLINER("""
             M 0.01 14.75 c -0.26 0 -0.74 -0.71 -0.86 -1.41 l -3.33 0.86 L -4.5
@@ -149,6 +157,10 @@ public enum AircraftIcon {
     private final boolean canRotate;
     private final String svgPath;
 
+    /**
+     * @param canRotate : boolean that tells if the icon can (and must) rotate
+     * @param svgPath of the icon
+     */
     AircraftIcon(boolean canRotate, String svgPath) {
         this.canRotate = canRotate;
         this.svgPath = svgPath;
@@ -402,6 +414,13 @@ public enum AircraftIcon {
         return Map.copyOf(map);
     }
 
+    /**
+     * @param typeDesignator of the plane
+     * @param typeDescription of the plane
+     * @param category of the plane
+     * @param wakeTurbulenceCategory of the plane
+     * @return the icon that have the characteristics of the plane
+     */
     public static AircraftIcon iconFor(AircraftTypeDesignator typeDesignator,
                                        AircraftDescription typeDescription,
                                        int category,
@@ -443,10 +462,16 @@ public enum AircraftIcon {
         };
     }
 
+    /**
+     * @return if the icon can rotate (and must)
+     */
     public boolean canRotate() {
         return canRotate;
     }
 
+    /**
+     * @return the plane's svg path
+     */
     public String svgPath() {
         return svgPath;
     }
